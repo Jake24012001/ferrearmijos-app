@@ -1,0 +1,84 @@
+import { Request, Response } from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { Usuario } from '../Models';
+import { obtenerSecreto } from '../Middleware/auth.middleware';
+import { ErrorNegocio, responderError } from '../Services/inventario.service';
+
+const ROL_NOMBRE: Record<number, string> = {
+  1: 'admin',
+  2: 'vendedor',
+  3: 'bodeguero',
+};
+
+const publico = (u: Usuario) => ({
+  id: u.id,
+  nombre: u.nombre,
+  email: u.email,
+  rol_id: u.rol_id,
+  rol: ROL_NOMBRE[u.rol_id] ?? 'vendedor',
+  sucursal_id: u.sucursal_id,
+  activo: u.activo,
+});
+
+export async function login(req: Request, res: Response): Promise<void> {
+  try {
+    const email = String(req.body.email).trim().toLowerCase();
+    const usuario = await Usuario.findOne({ where: { email } });
+    const ok = usuario && (await bcrypt.compare(req.body.password, usuario.password_hash));
+    if (!usuario || !ok) throw new ErrorNegocio('Correo o contraseña incorrectos', 401);
+
+    const token = jwt.sign(
+      { id: usuario.id, email: usuario.email, rol_id: usuario.rol_id },
+      obtenerSecreto(),
+      { expiresIn: '8h' }
+    );
+    res.json({ token, usuario: publico(usuario) });
+  } catch (e) {
+    responderError(res, e);
+  }
+}
+
+export async function crear(req: Request, res: Response): Promise<void> {
+  try {
+    const email = String(req.body.email).trim().toLowerCase();
+    if (await Usuario.findOne({ where: { email } }))
+      throw new ErrorNegocio('Ya existe un usuario con ese correo', 409);
+
+    const validRoles = [1, 2, 3];
+    const rol_id = validRoles.includes(Number(req.body.rol_id))
+      ? Number(req.body.rol_id)
+      : req.body.rol === 'admin' ? 1 : 2;
+
+    const usuario = await Usuario.create({
+      nombre: String(req.body.nombre).trim(),
+      email,
+      password_hash: await bcrypt.hash(req.body.password, 10),
+      rol_id,
+      activo: true,
+      sucursal_id: req.body.sucursal_id ? Number(req.body.sucursal_id) : undefined,
+    });
+    res.status(201).json(publico(usuario));
+  } catch (e) {
+    responderError(res, e);
+  }
+}
+
+export async function listar(_req: Request, res: Response): Promise<void> {
+  try {
+    const usuarios = await Usuario.findAll({ order: [['nombre', 'ASC']] });
+    res.json(usuarios.map(publico));
+  } catch (e) {
+    responderError(res, e);
+  }
+}
+
+export async function perfil(req: Request, res: Response): Promise<void> {
+  try {
+    const usuario = await Usuario.findByPk(req.usuario!.id);
+    if (!usuario) throw new ErrorNegocio('Usuario no encontrado', 404);
+    res.json(publico(usuario));
+  } catch (e) {
+    responderError(res, e);
+  }
+}

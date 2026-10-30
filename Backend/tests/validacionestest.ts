@@ -1,45 +1,51 @@
-import { test } from 'node:test';
-import assert from 'node:assert/strict';
-import { validarProducto, esEnteroPositivo } from '../src/validaciones';
-import type { ProductoInput } from '../src/types';
+import assert from 'assert';
+import {
+  validarProducto,
+  validarUsuario,
+  validarLogin,
+  validarVenta,
+} from '../src/Middleware/validaciones.middleware';
 
-const productoValido: ProductoInput = {
-  codigo: 'CEM-001',
-  nombre: 'Cemento',
-  categoria: 'Construcción',
-  precio_compra: 7.5,
-  precio_venta: 9
-};
+// Uso: npx ts-node tests/validacionestest.ts
+let pasadas = 0;
+function prueba(nombre: string, fn: () => void) {
+  fn();
+  pasadas++;
+  console.log(`  ok  ${nombre}`);
+}
 
-test('acepta un producto válido', () => {
-  assert.equal(validarProducto(productoValido), null);
+prueba('producto válido', () => {
+  assert.strictEqual(validarProducto({ nombre: 'Martillo', precio: 8.5, stock: 10 }).valido, true);
 });
-
-test('rechaza un producto sin nombre', () => {
-  assert.match(
-    validarProducto({ ...productoValido, nombre: ' ' }) ?? '',
-    /nombre/i
+prueba('producto con precio 0 es inválido', () => {
+  assert.strictEqual(validarProducto({ nombre: 'Martillo', precio: 0, stock: 10 }).valido, false);
+});
+prueba('producto con stock negativo es inválido', () => {
+  assert.strictEqual(validarProducto({ nombre: 'Martillo', precio: 5, stock: -1 }).valido, false);
+});
+prueba('usuario con correo mal escrito es inválido', () => {
+  assert.strictEqual(
+    validarUsuario({ nombre: 'Ana', email: 'ana', password: '123456' }).valido,
+    false
   );
 });
-
-test('rechaza precios negativos', () => {
-  assert.match(
-    validarProducto({ ...productoValido, precio_compra: -1 }) ?? '',
-    /negativos/i
+prueba('usuario con contraseña corta es inválido', () => {
+  assert.strictEqual(
+    validarUsuario({ nombre: 'Ana', email: 'ana@mail.com', password: '123' }).valido,
+    false
   );
 });
-
-test('rechaza precios que no son números', () => {
-  assert.match(
-    validarProducto({ ...productoValido, precio_compra: 'abc' }) ?? '',
-    /números válidos/i
-  );
+prueba('login válido', () => {
+  assert.strictEqual(validarLogin({ email: 'a@b.com', password: 'x' }).valido, true);
+});
+prueba('venta sin items es inválida', () => {
+  assert.strictEqual(validarVenta({ items: [] }).valido, false);
+});
+prueba('venta con cantidad 0 es inválida', () => {
+  assert.strictEqual(validarVenta({ items: [{ productoId: 1, cantidad: 0 }] }).valido, false);
+});
+prueba('venta válida', () => {
+  assert.strictEqual(validarVenta({ items: [{ productoId: 1, cantidad: 2 }] }).valido, true);
 });
 
-test('acepta únicamente identificadores enteros positivos', () => {
-  assert.equal(esEnteroPositivo(5), true);
-  assert.equal(esEnteroPositivo('5'), true);
-  assert.equal(esEnteroPositivo(0), false);
-  assert.equal(esEnteroPositivo(-1), false);
-  assert.equal(esEnteroPositivo('abc'), false);
-});
+console.log(`\n${pasadas} pruebas pasaron`);
