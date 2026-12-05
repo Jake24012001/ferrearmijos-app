@@ -8,15 +8,15 @@ export function crearHtmlModalNuevoProducto(): string {
       <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden max-h-[92vh] flex flex-col">
         
         <!-- Header del Modal -->
-        <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-4 sm:p-5 flex justify-between items-center">
+        <div class="bg-gradient-to-r from-emerald-900 via-green-900 to-emerald-800 text-white p-4 sm:p-5 flex justify-between items-center">
           <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-amber-500 text-blue-950 flex items-center justify-center font-black text-lg">➕</span>
+            <span class="w-8 h-8 rounded-xl bg-orange-500 text-emerald-950 flex items-center justify-center font-black text-lg">➕</span>
             <div>
               <h2 class="text-base sm:text-lg font-black leading-tight">Registrar Nuevo Producto</h2>
-              <p class="text-[11px] text-blue-200">Se agregará al catálogo y al inventario de PostgreSQL</p>
+              <p class="text-[11px] text-emerald-200">Se agregará al catálogo y al inventario de PostgreSQL</p>
             </div>
           </div>
-          <button id="btn-cerrar-modal" class="text-blue-200 hover:text-white p-1 text-xl font-bold leading-none">&times;</button>
+          <button id="btn-cerrar-modal" class="text-emerald-200 hover:text-white p-1 text-xl font-bold leading-none">&times;</button>
         </div>
 
         <!-- Formulario -->
@@ -32,7 +32,7 @@ export function crearHtmlModalNuevoProducto(): string {
               <input 
                 type="text" 
                 id="nuevo-prod-codigo" 
-                class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold focus:ring-2 focus:ring-blue-600 focus:outline-none" 
+                class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none" 
                 placeholder="PROD-001" 
                 required 
               />
@@ -44,7 +44,7 @@ export function crearHtmlModalNuevoProducto(): string {
               </label>
               <select 
                 id="nuevo-prod-categoria" 
-                class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
               >
                 <option value="1">Herramientas</option>
                 <option value="2">Construcción</option>
@@ -62,7 +62,7 @@ export function crearHtmlModalNuevoProducto(): string {
             <input 
               type="text" 
               id="nuevo-prod-nombre" 
-              class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" 
+              class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" 
               placeholder="Ej. Taladro Percutor 1/2 pulgada" 
               required 
             />
@@ -75,7 +75,7 @@ export function crearHtmlModalNuevoProducto(): string {
             <input 
               type="text" 
               id="nuevo-prod-descripcion" 
-              class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" 
+              class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" 
               placeholder="Ej. Potencia 650W, velocidad variable" 
             />
           </div>
@@ -90,7 +90,7 @@ export function crearHtmlModalNuevoProducto(): string {
                 step="0.01" 
                 min="0" 
                 id="nuevo-prod-precio-compra" 
-                class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none" 
+                class="w-full bg-slate-50 border border-slate-300 px-3 py-2 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" 
                 placeholder="0.00" 
               />
             </div>
@@ -112,8 +112,8 @@ export function crearHtmlModalNuevoProducto(): string {
           </div>
 
           <!-- Sucursal y Stock Inicial -->
-          <div class="bg-blue-50/50 p-3 rounded-2xl border border-blue-100 space-y-2.5">
-            <span class="text-[11px] font-black uppercase text-blue-900 block">
+          <div class="bg-emerald-50/50 p-3 rounded-2xl border border-emerald-100 space-y-2.5">
+            <span class="text-[11px] font-black uppercase text-emerald-900 block">
               📦 Inventario Inicial
             </span>
 
@@ -123,7 +123,7 @@ export function crearHtmlModalNuevoProducto(): string {
               </label>
               <select 
                 id="nuevo-prod-sucursal" 
-                class="w-full bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                class="w-full bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"
               >
                 <option value="">Todas las sucursales</option>
               </select>
@@ -139,7 +139,7 @@ export function crearHtmlModalNuevoProducto(): string {
                   min="0" 
                   id="nuevo-prod-stock" 
                   value="15" 
-                  class="w-full bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold focus:ring-2 focus:ring-blue-600 focus:outline-none" 
+                  class="w-full bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none" 
                   required 
                 />
               </div>
@@ -153,7 +153,7 @@ export function crearHtmlModalNuevoProducto(): string {
                   min="1" 
                   id="nuevo-prod-stock-minimo" 
                   value="5" 
-                  class="w-full bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold focus:ring-2 focus:ring-blue-600 focus:outline-none" 
+                  class="w-full bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none" 
                   required 
                 />
               </div>
@@ -173,7 +173,7 @@ export function crearHtmlModalNuevoProducto(): string {
             <button 
               type="submit" 
               id="btn-guardar-producto" 
-              class="flex-1 bg-blue-700 hover:bg-blue-800 text-white py-2.5 rounded-xl font-bold text-xs shadow-md transition active:scale-[0.99] flex justify-center items-center gap-1.5"
+              class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl font-bold text-xs shadow-md transition active:scale-[0.99] flex justify-center items-center gap-1.5"
             >
               <span>Guardar Producto</span>
               <span>💾</span>

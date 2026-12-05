@@ -114,7 +114,7 @@ async function cargarPedidos() {
           <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="font-black text-blue-900 text-sm sm:text-base font-mono">Pedido #${p.id}</span>
+                <span class="font-black text-emerald-900 text-sm sm:text-base font-mono">Pedido #${p.id}</span>
                 <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full capitalize">
                   ${p.estado || 'Pagado'}
                 </span>

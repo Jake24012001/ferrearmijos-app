@@ -14,8 +14,8 @@ export function crearNavbar(vistaActiva: Vista): string {
           onclick="window.cambiarVista('${vista}')" 
           class="px-4 py-1.5 rounded-lg transition flex items-center gap-2 ${
             vistaActiva === vista
-              ? 'bg-amber-500 text-blue-950 font-bold shadow'
-              : 'text-blue-100 hover:bg-blue-800/50'
+              ? 'bg-orange-500 text-emerald-950 font-bold shadow'
+              : 'text-emerald-100 hover:bg-emerald-800/50'
           }"
         >
           ${icono} ${texto}
@@ -28,7 +28,7 @@ export function crearNavbar(vistaActiva: Vista): string {
       ? `<button 
           onclick="window.cambiarVista('${vista}')" 
           class="flex flex-col items-center flex-1 py-1 transition ${
-            vistaActiva === vista ? 'text-blue-700 font-bold' : 'text-gray-500 hover:text-gray-800'
+            vistaActiva === vista ? 'text-emerald-700 font-bold' : 'text-gray-500 hover:text-gray-800'
           }"
         >
           <span class="text-xl">${icono}</span>
@@ -38,15 +38,15 @@ export function crearNavbar(vistaActiva: Vista): string {
 
   return `
     <!-- Barra Superior -->
-    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-800 text-white shadow-lg sticky top-0 z-30">
+    <header class="bg-gradient-to-r from-emerald-900 via-green-900 to-emerald-800 text-white shadow-lg sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         <div class="flex items-center space-x-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center shadow text-blue-950 font-black text-xl">
+          <div class="w-9 h-9 rounded-xl bg-orange-500 flex items-center justify-center shadow text-emerald-950 font-black text-xl">
             🔨
           </div>
           <div>
             <span class="font-extrabold text-lg sm:text-xl tracking-wide block leading-tight">FerreArmijos</span>
-            <span class="text-[11px] text-blue-200 block font-medium">App Móvil de Gestión</span>
+            <span class="text-[11px] text-emerald-200 block font-medium">App Móvil de Gestión</span>
           </div>
         </div>
 
@@ -74,9 +74,9 @@ export function crearNavbar(vistaActiva: Vista): string {
       </div>
 
       <!-- Nav Desktop -->
-      <nav class="hidden md:flex border-t border-blue-800/60 bg-blue-950/40 px-4 py-1.5 justify-center gap-4 text-sm font-medium">
-        ${btnNav('ventas',    '🛒', 'Nueva Venta',       permisos.verNavVentas)}
-        ${btnNav('productos', '📦', 'Inventario',         permisos.verNavProductos)}
+      <nav class="hidden md:flex border-t border-emerald-800/60 bg-emerald-950/40 px-4 py-1.5 justify-center gap-4 text-sm font-medium">
+        ${btnNav('ventas',    '🛒', 'Nueva Venta',      permisos.verNavVentas)}
+        ${btnNav('productos', '📦', 'Inventario',        permisos.verNavProductos)}
         ${btnNav('historial', '📋', 'Historial de Ventas',permisos.verNavHistorial)}
         ${btnNav('usuarios',  '👥', 'Gestión de Usuarios',permisos.verNavUsuarios)}
       </nav>
@@ -84,7 +84,7 @@ export function crearNavbar(vistaActiva: Vista): string {
 
     <!-- Bottom Nav Móvil (solo pestañas habilitadas para el rol) -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl z-40 py-1.5 px-3 flex justify-around items-center">
-      ${btnMobile('ventas',    '🛒', 'Venta',     permisos.verNavVentas)}
+      ${btnMobile('ventas',    '🛒', 'Venta',    permisos.verNavVentas)}
       ${btnMobile('productos', '📦', 'Inventario',permisos.verNavProductos)}
       ${btnMobile('historial', '📋', 'Historial', permisos.verNavHistorial)}
       ${btnMobile('usuarios',  '👥', 'Usuarios',  permisos.verNavUsuarios)}

@@ -31,14 +31,14 @@ export async function renderProductos(container: HTMLElement) {
 
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-slate-600 hidden sm:inline">Sucursal:</span>
-            <select id="inv-select-sucursal" class="bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-blue-600 focus:outline-none shadow-sm">
+            <select id="inv-select-sucursal" class="bg-white border border-slate-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-600 focus:outline-none shadow-sm">
               <option value="">Cargando...</option>
             </select>
 
             ${permisos.puedeCrearProductos ? `
               <button 
                 id="btn-inv-nuevo-prod" 
-                class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-1.5"
+                class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-1.5"
                 title="Registrar nuevo producto"
               >
                 <span>➕</span>
@@ -53,11 +53,11 @@ export async function renderProductos(container: HTMLElement) {
           <button 
             id="tab-inv-general" 
             class="flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition text-center flex justify-center items-center gap-2 ${
-              pestanaActiva === 'inventario' ? 'bg-blue-800 text-white shadow' : 'text-slate-600 hover:bg-slate-100'
+              pestanaActiva === 'inventario' ? 'bg-emerald-800 text-white shadow' : 'text-slate-600 hover:bg-slate-100'
             }"
           >
             <span>📋 Existencias en Sucursal</span>
-            <span id="badge-total-stock" class="text-[10px] bg-blue-900/60 text-white px-2 py-0.5 rounded-full font-bold">0</span>
+            <span id="badge-total-stock" class="text-[10px] bg-emerald-950/60 text-white px-2 py-0.5 rounded-full font-bold">0</span>
           </button>
 
           ${permisos.puedeVerStockBajo ? `
@@ -80,7 +80,7 @@ export async function renderProductos(container: HTMLElement) {
             type="text" 
             id="inv-buscar-input" 
             placeholder="Buscar por nombre o código de producto..." 
-            class="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-sm"
+            class="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-sm"
           />
         </div>
 
@@ -109,7 +109,7 @@ export async function renderProductos(container: HTMLElement) {
   const tabGeneral = document.getElementById('tab-inv-general')!;
   tabGeneral.addEventListener('click', () => {
     pestanaActiva = 'inventario';
-    tabGeneral.className = 'flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition text-center flex justify-center items-center gap-2 bg-blue-800 text-white shadow';
+    tabGeneral.className = 'flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition text-center flex justify-center items-center gap-2 bg-emerald-800 text-white shadow';
     const tabAlertas = document.getElementById('tab-inv-alertas');
     if (tabAlertas) tabAlertas.className = 'flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition text-center flex justify-center items-center gap-2 text-slate-600 hover:bg-slate-100';
     renderizarContenido();
