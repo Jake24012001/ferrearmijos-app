@@ -1,0 +1,150 @@
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+}
+
+.encabezado {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+ion-toolbar {
+  --background: #08783d;
+  --color: #ffffff;
+  --min-height: 120px;
+  padding: 0 30px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 30px 0 10px;
+}
+
+.logo {
+  display: block;
+  width: 285px;
+  height: 95px;
+  object-fit: contain;
+}
+
+.informacion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  padding-left: 28px;
+}
+
+.etiqueta {
+  color: #c9ebd6;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 7px;
+}
+
+.informacion h1 {
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.informacion p {
+  color: #e1f2e7;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.acciones ion-button {
+  --color: #ffffff;
+  --background: rgba(255, 255, 255, 0.08);
+  --background-hover: rgba(255, 255, 255, 0.18);
+  --border-radius: 12px;
+  width: 46px;
+  height: 46px;
+}
+
+.acciones ion-icon {
+  font-size: 25px;
+}
+
+@media (max-width: 700px) {
+  ion-toolbar {
+    --min-height: 85px;
+    padding: 0 10px;
+  }
+
+  .marca {
+    margin: 0 12px 0 0;
+  }
+
+  .logo {
+    width: 160px;
+    height: 65px;
+  }
+
+  .informacion {
+    padding-left: 12px;
+  }
+
+  .informacion h1 {
+    font-size: 17px;
+  }
+
+  .informacion p {
+    font-size: 11px;
+  }
+
+  .etiqueta {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .acciones {
+    gap: 0;
+  }
+
+  .acciones ion-button {
+    width: 36px;
+  }
+}
+
+@media (max-width: 440px) {
+  .informacion {
+    display: none;
+  }
+
+  .logo {
+    width: 145px;
+  }
+}
+.boton-menu {
+  --color: #08783d;
+  --background: #ffffff;
+  --background-hover: #e8f5ec;
+  --border-radius: 10px;
+
+  width: 42px;
+  height: 42px;
+
+  margin-right: 12px;
+}
+

@@ -1,0 +1,126 @@
+
+:host {
+  font-family: 'Inter', sans-serif;
+}
+
+.menu-principal {
+  --width: 290px;
+  --background: #ffffff;
+}
+
+.menu-toolbar {
+  --background: #08783d;
+  --color: #ffffff;
+  --min-height: 115px;
+}
+
+.menu-marca {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 17px;
+}
+
+.menu-marca img {
+  width: 105px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.menu-marca h2 {
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.menu-marca span {
+  color: #d9eee1;
+  font-size: 11px;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 15px;
+  padding: 15px;
+  background: #f0f7f2;
+  border-radius: 12px;
+}
+
+.perfil ion-icon {
+  font-size: 38px;
+  color: #08783d;
+}
+
+.perfil div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.perfil strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #183629;
+}
+
+.perfil span {
+  font-size: 11px;
+  color: #738078;
+}
+
+.titulo-menu {
+  color: #87948b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 15px 23px 8px;
+}
+
+ion-list {
+  padding: 0 12px;
+}
+
+ion-item {
+  --background: transparent;
+  --background-hover: #edf6f0;
+  --color: #44534a;
+  --border-radius: 9px;
+  --min-height: 47px;
+
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+ion-item ion-icon {
+  color: #08783d;
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+ion-item ion-label {
+  font-family: 'Inter', sans-serif;
+}
+
+.pie-menu {
+  margin: 25px 18px 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e8eee9;
+  text-align: center;
+}
+
+.pie-menu p {
+  color: #08783d;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.pie-menu span {
+  color: #89958d;
+  font-size: 10px;
+}
