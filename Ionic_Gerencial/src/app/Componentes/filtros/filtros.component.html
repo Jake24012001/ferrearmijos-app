@@ -1,1 +1,52 @@
-<p>filtros works!</p>
+
+<div class="contenedor-filtros">
+
+  <div class="titulo-filtros">
+    <div class="icono-filtro">
+      <ion-icon name="filter-outline"></ion-icon>
+    </div>
+
+    <div class="texto-filtro">
+      <h3>Filtros</h3>
+      <p>Organiza y encuentra información</p>
+    </div>
+  </div>
+
+  <div class="controles-filtros">
+
+    <div class="campo-filtro">
+      <ion-label>{{ etiqueta }}</ion-label>
+
+      <ion-select
+        [value]="valorSeleccionado"
+        (ionChange)="cambiarFiltro($event)"
+        interface="popover"
+        placeholder="Seleccionar">
+
+        @for (opcion of opciones; track opcion) {
+          <ion-select-option [value]="opcion">
+            {{ opcion }}
+          </ion-select-option>
+        }
+
+      </ion-select>
+    </div>
+
+    <ion-button
+      fill="outline"
+      class="boton-limpiar"
+      (click)="limpiarFiltro()">
+
+      <ion-icon
+        slot="start"
+        name="refresh-outline">
+      </ion-icon>
+
+      Limpiar
+
+    </ion-button>
+
+  </div>
+
+</div>
+

@@ -1,11 +1,11 @@
 
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import {
   IonMenu,
   IonHeader,
   IonToolbar,
-  IonTitle,
   IonContent,
   IonList,
   IonItem,
@@ -25,8 +25,7 @@ import {
   personOutline,
   businessOutline,
   barChartOutline,
-  settingsOutline,
-  logOutOutline
+  settingsOutline
 } from 'ionicons/icons';
 
 @Component({
@@ -35,10 +34,11 @@ import {
   styleUrls: ['./menu-lateral.component.scss'],
   standalone: true,
   imports: [
+    RouterLink,
+    RouterLinkActive,
     IonMenu,
     IonHeader,
     IonToolbar,
-    IonTitle,
     IonContent,
     IonList,
     IonItem,
@@ -59,8 +59,7 @@ export class MenuLateralComponent {
       personOutline,
       businessOutline,
       barChartOutline,
-      settingsOutline,
-      logOutOutline
+      settingsOutline
     });
   }
 

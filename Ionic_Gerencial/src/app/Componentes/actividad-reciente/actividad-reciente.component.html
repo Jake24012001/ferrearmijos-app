@@ -1,0 +1,161 @@
+
+<ion-card class="tarjeta-actividad">
+
+  <!-- ENCABEZADO -->
+
+  <ion-card-header>
+
+    <div class="encabezado-actividad">
+
+      <div class="titulo-seccion">
+
+        <span class="etiqueta-seccion">
+          MOVIMIENTOS DEL SISTEMA
+        </span>
+
+        <ion-card-title>
+          Actividad reciente
+        </ion-card-title>
+
+        <p class="subtitulo">
+          Consulta las últimas operaciones realizadas
+        </p>
+
+      </div>
+
+      <div class="icono-encabezado">
+        <ion-icon name="pulse-outline"></ion-icon>
+      </div>
+
+    </div>
+
+    <div class="resumen-actividad">
+
+      <div class="indicador-actualizacion">
+        <span class="punto-activo"></span>
+        <span>Registro de actividades</span>
+      </div>
+
+      <ion-badge color="success">
+        {{ actividades.length }} movimientos
+      </ion-badge>
+
+    </div>
+
+  </ion-card-header>
+
+  <!-- LISTA DE ACTIVIDADES -->
+
+  <ion-card-content>
+
+    <div class="lista-actividades">
+
+      <div
+        class="actividad-item"
+        *ngFor="let actividad of actividades; let i = index"
+        [style.animation-delay]="(i * 0.12) + 's'">
+
+        <!-- LÍNEA DE TIEMPO -->
+
+        <div class="columna-tiempo">
+
+          <div
+            class="icono-actividad"
+            [ngClass]="'icono-' + actividad.color">
+
+            <ion-icon [name]="actividad.icono"></ion-icon>
+
+          </div>
+
+          <div
+            class="linea-tiempo"
+            *ngIf="i !== actividades.length - 1">
+          </div>
+
+        </div>
+
+        <!-- INFORMACIÓN -->
+
+        <div class="contenido-actividad">
+
+          <div class="informacion-principal">
+
+            <div class="texto-actividad">
+
+              <h3>
+                {{ actividad.titulo }}
+              </h3>
+
+              <p>
+                {{ actividad.detalle }}
+              </p>
+
+            </div>
+
+            <div class="fecha-actividad">
+
+              <ion-icon name="time-outline"></ion-icon>
+
+              <span>
+                {{ actividad.fecha }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="pie-actividad">
+
+            <span
+              class="etiqueta-tipo"
+              [ngClass]="'tipo-' + actividad.color">
+
+              {{ actividad.tipo }}
+
+            </span>
+
+            <span class="estado-actividad">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              Registrado
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ESTADO VACÍO -->
+
+      <div
+        class="sin-actividades"
+        *ngIf="actividades.length === 0">
+
+        <ion-icon name="pulse-outline"></ion-icon>
+
+        <h3>Sin movimientos recientes</h3>
+
+        <p>Las nuevas actividades aparecerán aquí.</p>
+
+      </div>
+
+    </div>
+
+    <!-- PIE DE TARJETA -->
+
+    <div class="pie-tarjeta">
+
+      <span>
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Sistema de seguimiento
+      </span>
+
+      <span class="cantidad-registros">
+        {{ actividades.length }} registros
+      </span>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

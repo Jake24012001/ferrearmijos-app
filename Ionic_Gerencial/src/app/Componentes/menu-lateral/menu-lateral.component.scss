@@ -124,3 +124,14 @@ ion-item ion-label {
   color: #89958d;
   font-size: 10px;
 }
+
+ion-item.seleccionado {
+  --background: #eaf5ee;
+  --color: #08783d;
+
+  font-weight: 700;
+
+  ion-icon {
+    color: #08783d;
+  }
+}

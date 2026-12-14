@@ -36,3 +36,26 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap');
+
+ion-modal.modal-producto {
+  --width: 570px;
+  --height: auto;
+  --max-height: 90%;
+  --border-radius: 22px;
+  --backdrop-opacity: 0.58;
+}
+
+ion-modal.modal-producto::part(content) {
+  height: auto;
+  max-height: 90vh;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  ion-modal.modal-producto {
+    --width: calc(100% - 20px);
+    --max-height: 94%;
+    --border-radius: 18px;
+  }
+}

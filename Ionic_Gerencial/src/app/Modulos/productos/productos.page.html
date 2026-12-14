@@ -1,13 +1,55 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>productos</ion-title>
+    <ion-title>Gestión de productos</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">productos</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="contenedor-productos">
+
+    <div class="encabezado-pagina">
+      <span class="etiqueta">GESTIÓN DE INVENTARIO</span>
+
+      <h1>Productos</h1>
+
+      <p>
+        Consulta y administra los productos registrados en el sistema.
+      </p>
+    </div>
+
+    <!-- BUSCADOR -->
+
+    <app-buscador
+      placeholder="Buscar productos por nombre o código..."
+      (buscar)="buscarProductos($event)">
+    </app-buscador>
+
+    <!-- CONFIRMACIÓN DE BÚSQUEDA -->
+
+    <div
+      class="resultado-busqueda"
+      *ngIf="terminoBusqueda.trim().length > 0">
+
+      <p>
+        Texto ingresado:
+        <strong>{{ terminoBusqueda }}</strong>
+      </p>
+
+    </div>
+
+    <div class="mensaje-inicial">
+      <ion-icon name="cube-outline"></ion-icon>
+
+      <h3>Consulta de productos</h3>
+
+      <p>
+        Utiliza el buscador para escribir el nombre o código
+        del producto que deseas encontrar.
+      </p>
+    </div>
+
+  </div>
+
 </ion-content>

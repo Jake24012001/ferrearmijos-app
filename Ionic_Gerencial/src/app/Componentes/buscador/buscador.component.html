@@ -1,1 +1,30 @@
-<p>buscador works!</p>
+
+<div class="contenedor-buscador">
+
+  <div class="encabezado-buscador">
+    <div class="icono-buscador">
+      <ion-icon name="search-outline"></ion-icon>
+    </div>
+
+    <div class="texto-buscador">
+      <h3>Buscar información</h3>
+      <p>Encuentra rápidamente lo que necesitas</p>
+    </div>
+  </div>
+
+  <ion-searchbar
+    [placeholder]="placeholder"
+    [value]="valor"
+    (ionInput)="buscarTexto($event)"
+    debounce="300"
+    animated="true"
+    show-clear-button="focus"
+    class="buscador">
+  </ion-searchbar>
+
+  <div class="ayuda-buscador">
+    <span class="punto-verde"></span>
+    Búsqueda rápida dentro del sistema
+  </div>
+
+</div>

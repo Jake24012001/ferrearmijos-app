@@ -28,6 +28,7 @@
 
     <div class="perfil">
       <ion-icon name="person-circle-outline"></ion-icon>
+
       <div>
         <strong>Administrador</strong>
         <span>Panel de administración</span>
@@ -39,65 +40,120 @@
     <ion-list lines="none">
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/home"
+          routerLinkActive="seleccionado"
+          [routerLinkActiveOptions]="{ exact: true }">
+
           <ion-icon name="home-outline" slot="start"></ion-icon>
           <ion-label>Inicio</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/usuarios"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="people-outline" slot="start"></ion-icon>
           <ion-label>Usuarios</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/productos"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="cube-outline" slot="start"></ion-icon>
           <ion-label>Productos</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/inventario"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="layers-outline" slot="start"></ion-icon>
           <ion-label>Inventario</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/ventas"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="cart-outline" slot="start"></ion-icon>
           <ion-label>Ventas</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/clientes"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="person-outline" slot="start"></ion-icon>
           <ion-label>Clientes</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/proveedores"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="business-outline" slot="start"></ion-icon>
           <ion-label>Proveedores</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/sucursales"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="business-outline" slot="start"></ion-icon>
           <ion-label>Sucursales</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="false">
-        <ion-item button detail="false">
+        <ion-item
+          button
+          detail="false"
+          routerLink="/reportes"
+          routerLinkActive="seleccionado">
+
           <ion-icon name="bar-chart-outline" slot="start"></ion-icon>
           <ion-label>Reportes</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 
@@ -109,8 +165,10 @@
 
       <ion-menu-toggle auto-hide="false">
         <ion-item button detail="false">
+
           <ion-icon name="settings-outline" slot="start"></ion-icon>
           <ion-label>Configuración</ion-label>
+
         </ion-item>
       </ion-menu-toggle>
 

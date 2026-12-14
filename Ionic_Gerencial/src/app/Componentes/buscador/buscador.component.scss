@@ -1,0 +1,133 @@
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+.contenedor-buscador {
+  width: 100%;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e8f0eb;
+  border-radius: 19px;
+  box-shadow: 0 5px 20px rgba(24, 60, 45, 0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.contenedor-buscador:hover {
+  box-shadow: 0 10px 27px rgba(24, 60, 45, 0.09);
+  transform: translateY(-2px);
+}
+
+/* ENCABEZADO */
+
+.encabezado-buscador {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 17px;
+}
+
+.icono-buscador {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  border-radius: 13px;
+  background: #e7f5ec;
+  color: #078044;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.contenedor-buscador:hover .icono-buscador {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.icono-buscador ion-icon {
+  font-size: 22px;
+}
+
+.texto-buscador h3 {
+  margin: 0;
+  color: #183c2d;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.texto-buscador p {
+  margin: 5px 0 0;
+  color: #89958e;
+  font-size: 12px;
+}
+
+/* CAMPO DE BÚSQUEDA */
+
+.buscador {
+  --background: #f7faf8;
+  --color: #263b2e;
+  --placeholder-color: #929e96;
+  --icon-color: #078044;
+  --clear-button-color: #078044;
+  --border-radius: 13px;
+  --box-shadow: none;
+
+  padding: 0;
+  border: 1px solid #e5ece7;
+  border-radius: 13px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.buscador:focus-within {
+  border-color: #078044;
+  box-shadow: 0 0 0 4px rgba(8, 128, 68, 0.10);
+}
+
+/* AYUDA */
+
+.ayuda-buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: #8a968f;
+  font-size: 11px;
+}
+
+.punto-verde {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a05d;
+  box-shadow: 0 0 0 3px rgba(22, 160, 93, 0.10);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .contenedor-buscador {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .texto-buscador h3 {
+    font-size: 14px;
+  }
+
+  .texto-buscador p {
+    font-size: 11px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

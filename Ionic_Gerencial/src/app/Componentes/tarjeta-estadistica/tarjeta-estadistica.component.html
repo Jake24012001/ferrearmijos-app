@@ -1,1 +1,33 @@
-<p>tarjeta-estadistica works!</p>
+
+<ion-card class="tarjeta-estadistica">
+
+  <ion-card-content>
+
+    <div class="contenido-tarjeta">
+
+      <div class="informacion">
+        <p class="titulo">{{ titulo }}</p>
+
+        <h2 class="valor">{{ valor }}</h2>
+
+        <p class="descripcion">
+          {{ descripcion }}
+        </p>
+      </div>
+
+      <div
+        class="contenedor-icono"
+        [class.icono-verde]="color === 'verde'"
+        [class.icono-naranja]="color === 'naranja'"
+        [class.icono-azul]="color === 'azul'"
+        [class.icono-morado]="color === 'morado'">
+
+        <ion-icon [name]="icono"></ion-icon>
+
+      </div>
+
+    </div>
+
+  </ion-card-content>
+
+</ion-card>

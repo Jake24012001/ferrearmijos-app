@@ -4,13 +4,86 @@
 <app-header></app-header>
 
 <ion-content id="main-content" class="pagina-inicio">
+
   <main class="contenido-inicio">
 
-    <span class="etiqueta-inicio">PANEL PRINCIPAL</span>
+    <!-- Encabezado del panel -->
+    <section class="bienvenida">
 
-    <h1>Bienvenido a FerreArmijos</h1>
+      <span class="etiqueta-inicio">
+        PANEL PRINCIPAL
+      </span>
 
-    <p>Sistema de gestión empresarial</p>
+      <h1>Bienvenido a FerreArmijos</h1>
 
+      <p>Sistema de gestión empresarial</p>
+
+    </section>
+
+    <!-- Sección de estadísticas -->
+    <section class="seccion-estadisticas">
+
+      <div class="encabezado-seccion">
+        <div>
+          <h2>Resumen general</h2>
+          <p>Información general del sistema</p>
+        </div>
+      </div>
+
+      <div class="contenedor-estadisticas">
+
+        <!-- Productos -->
+        <app-tarjeta-estadistica
+          titulo="Productos"
+          valor="150"
+          descripcion="Productos registrados"
+          icono="cube-outline"
+          color="verde">
+        </app-tarjeta-estadistica>
+
+        <!-- Usuarios -->
+        <app-tarjeta-estadistica
+          titulo="Usuarios"
+          valor="12"
+          descripcion="Usuarios registrados"
+          icono="people-outline"
+          color="azul">
+        </app-tarjeta-estadistica>
+
+        <!-- Ventas -->
+        <app-tarjeta-estadistica
+          titulo="Ventas"
+          valor="85"
+          descripcion="Ventas registradas"
+          icono="cart-outline"
+          color="naranja">
+        </app-tarjeta-estadistica>
+
+        <!-- Ingresos -->
+        <app-tarjeta-estadistica
+          titulo="Ingresos"
+          valor="$2,500"
+          descripcion="Ingresos ilustrativos"
+          icono="cash-outline"
+          color="morado">
+        </app-tarjeta-estadistica>
+
+      </div>
+
+    </section>
+    <!-- Actividad reciente -->
+<section class="seccion-actividad">
+
+  <app-actividad-reciente></app-actividad-reciente>
+
+</section>
+<!-- Productos con bajo inventario -->
+<section class="seccion-inventario">
+
+  <app-productos-bajo-inventario></app-productos-bajo-inventario>
+
+</section>
   </main>
+  
+
 </ion-content>

@@ -1,0 +1,237 @@
+
+<ion-card class="tarjeta-inventario">
+
+  <!-- ENCABEZADO -->
+
+  <ion-card-header>
+
+    <div class="encabezado-inventario">
+
+      <div>
+        <ion-card-title>
+          Productos con bajo inventario
+        </ion-card-title>
+
+        <p class="subtitulo">
+          Selecciona un producto para consultar sus detalles
+        </p>
+      </div>
+
+      <div class="icono-alerta">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+      </div>
+
+    </div>
+
+  </ion-card-header>
+
+  <!-- LISTA DE PRODUCTOS -->
+
+  <ion-card-content>
+
+    <ion-list>
+
+      <ion-item
+        button
+        detail="true"
+        lines="none"
+        *ngFor="let producto of productos"
+        (click)="abrirDetalle(producto)">
+
+        <div class="icono-producto" slot="start">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+
+        <ion-label>
+          <h3>{{ producto.nombre }}</h3>
+          <p>{{ producto.categoria }}</p>
+        </ion-label>
+
+        <div class="informacion-stock" slot="end">
+
+          <strong>
+            {{ producto.stock }} unidades
+          </strong>
+
+          <ion-badge [color]="obtenerColor(producto.stock)">
+            {{ obtenerEstado(producto.stock) }}
+          </ion-badge>
+
+          <small>
+            Mínimo: {{ producto.minimo }}
+          </small>
+
+        </div>
+
+      </ion-item>
+
+    </ion-list>
+
+  </ion-card-content>
+
+</ion-card>
+
+
+<!-- VENTANA EMERGENTE CENTRADA -->
+
+<ion-modal
+  class="modal-producto"
+  [isOpen]="productoSeleccionado !== null"
+  [backdropDismiss]="true"
+  (didDismiss)="cerrarDetalle()">
+
+  <ng-template>
+
+    <div
+      class="ventana-modal"
+      *ngIf="productoSeleccionado as producto">
+
+      <!-- ENCABEZADO DEL MODAL -->
+
+      <div class="modal-encabezado">
+
+        <div class="modal-icono">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+
+        <button
+          class="boton-cerrar"
+          type="button"
+          aria-label="Cerrar ventana"
+          (click)="cerrarDetalle()">
+
+          <ion-icon name="close-outline"></ion-icon>
+
+        </button>
+
+      </div>
+
+      <!-- CONTENIDO DEL MODAL -->
+
+      <div class="modal-contenido">
+
+        <!-- IMAGEN DEL PRODUCTO DESDE INTERNET -->
+
+        <div class="contenedor-imagen-producto">
+
+          <img
+            [src]="producto.imagen"
+            [alt]="producto.nombre"
+            class="imagen-producto-modal"
+            loading="lazy"
+          />
+
+          <span class="etiqueta-imagen">
+            {{ producto.categoria }}
+          </span>
+
+        </div>
+
+        <!-- INFORMACIÓN PRINCIPAL -->
+
+        <span class="etiqueta-modal">
+          DETALLE DEL PRODUCTO
+        </span>
+
+        <h2>
+          {{ producto.nombre }}
+        </h2>
+
+        <p class="codigo-producto">
+          Código: {{ producto.codigo }}
+        </p>
+
+        <div class="estado-modal">
+
+          <ion-badge [color]="obtenerColor(producto.stock)">
+            {{ obtenerEstado(producto.stock) }}
+          </ion-badge>
+
+        </div>
+
+        <!-- DESCRIPCIÓN -->
+
+        <div class="bloque-detalle">
+
+          <h3>Descripción</h3>
+
+          <p>
+            {{ producto.descripcion }}
+          </p>
+
+        </div>
+
+        <!-- INFORMACIÓN DEL INVENTARIO -->
+
+        <div class="bloque-detalle">
+
+          <h3>Información del inventario</h3>
+
+          <div class="datos-producto">
+
+            <div class="dato">
+              <span>Categoría</span>
+              <strong>{{ producto.categoria }}</strong>
+            </div>
+
+            <div class="dato">
+              <span>Existencias actuales</span>
+              <strong>{{ producto.stock }} unidades</strong>
+            </div>
+
+            <div class="dato">
+              <span>Stock mínimo</span>
+              <strong>{{ producto.minimo }} unidades</strong>
+            </div>
+
+            <div class="dato">
+              <span>Unidades faltantes para el mínimo</span>
+
+              <strong>
+                {{ obtenerFaltantes(producto.stock, producto.minimo) }}
+                unidades
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- RECOMENDACIÓN -->
+
+        <div class="recomendacion-modal">
+
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+          <div>
+
+            <strong>Recomendación</strong>
+
+            <p>
+              {{ producto.recomendacion }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- BOTÓN CERRAR -->
+
+        <button
+          class="boton-modal"
+          type="button"
+          (click)="cerrarDetalle()">
+
+          Cerrar detalles
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </ng-template>
+
+</ion-modal>
+

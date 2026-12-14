@@ -1,0 +1,79 @@
+
+.tarjeta-estadistica {
+  margin: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #edf1ee;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-estadistica:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.09);
+}
+
+.contenido-tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.informacion {
+  min-width: 0;
+}
+
+.titulo {
+  color: #718078;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.valor {
+  color: #183c2d;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.descripcion {
+  color: #8a9990;
+  font-size: 12px;
+  margin: 0;
+}
+
+.contenedor-icono {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contenedor-icono ion-icon {
+  font-size: 27px;
+}
+
+.icono-verde {
+  background: #e5f5eb;
+  color: #078044;
+}
+
+.icono-naranja {
+  background: #fff0df;
+  color: #e77b20;
+}
+
+.icono-azul {
+  background: #e5f0ff;
+  color: #2875cf;
+}
+
+.icono-morado {
+  background: #f0eaff;
+  color: #8055c9;
+}
