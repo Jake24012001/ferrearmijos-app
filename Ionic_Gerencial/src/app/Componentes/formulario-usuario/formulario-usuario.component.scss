@@ -1,0 +1,160 @@
+
+.formulario-usuario {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+  width: 100%;
+}
+
+.formulario-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+
+  h2 {
+    color: #183b2b;
+    font-size: 21px;
+    font-weight: 750;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: #829087;
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.icono-encabezado {
+  width: 52px;
+  height: 52px;
+  background: #e6f4eb;
+  color: #19834a;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 26px;
+  }
+}
+
+.seccion-formulario {
+  margin-bottom: 26px;
+
+  h3 {
+    color: #234b35;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 17px;
+  }
+}
+
+.campos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo {
+  min-width: 0;
+
+  ion-label {
+    display: block;
+    color: #526359;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  ion-item {
+    --background: #f8faf8;
+    --border-color: #e3eae4;
+    --border-radius: 10px;
+    --border-width: 1px;
+    --min-height: 49px;
+    --padding-start: 12px;
+    border-radius: 10px;
+
+    ion-icon {
+      color: #43865b;
+      font-size: 19px;
+    }
+
+    ion-input,
+    ion-select {
+      color: #263d2e;
+      font-size: 13px;
+      --placeholder-color: #a0aaa3;
+    }
+  }
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.estado-usuario {
+  background: #f3f9f4;
+  border: 1px solid #e0ede3;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+
+  h3 {
+    color: #234b35;
+    font-size: 14px;
+    margin: 0 0 5px;
+    font-weight: 700;
+  }
+
+  p {
+    color: #829087;
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  ion-button {
+    --border-radius: 9px;
+    font-size: 12px;
+    font-weight: 650;
+    height: 43px;
+    text-transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .formulario-usuario {
+    padding: 16px;
+  }
+
+  .campos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
+  }
+
+  .acciones-formulario {
+    flex-direction: column-reverse;
+
+    ion-button {
+      width: 100%;
+      margin: 0;
+    }
+  }
+}

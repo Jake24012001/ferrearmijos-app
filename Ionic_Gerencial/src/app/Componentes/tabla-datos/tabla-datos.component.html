@@ -1,1 +1,115 @@
-<p>tabla-datos works!</p>
+
+<div class="contenedor-tabla">
+
+  <div class="encabezado-tabla">
+    <div class="titulo-seccion">
+      <div class="icono-tabla">
+        <ion-icon name="cube-outline"></ion-icon>
+      </div>
+
+      <div>
+        <h3>{{ titulo }}</h3>
+        <p>Administra y consulta los productos registrados</p>
+      </div>
+    </div>
+
+    <div class="contador-registros">
+      <ion-icon name="layers-outline"></ion-icon>
+      {{ datos.length }} registros
+    </div>
+  </div>
+
+  <div class="tabla-scroll" *ngIf="datos.length > 0; else sinDatos">
+    <table>
+      <thead>
+        <tr>
+          @for (columna of columnas; track columna.clave) {
+            <th>{{ columna.titulo }}</th>
+          }
+
+          @if (mostrarAcciones) {
+            <th class="columna-acciones">ACCIONES</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (fila of datos; track $index) {
+          <tr>
+            @for (columna of columnas; track columna.clave) {
+              <td>
+                @if (columna.clave === 'estado') {
+                  <span
+                    class="estado-badge"
+                    [class.activo]="esActivo(fila[columna.clave])"
+                    [class.inactivo]="esInactivo(fila[columna.clave])">
+
+                    <span class="punto-estado"></span>
+                    {{ fila[columna.clave] }}
+                  </span>
+                } @else {
+                  <span [class.texto-destacado]="columna.clave === 'nombre'">
+                    {{ fila[columna.clave] }}
+                  </span>
+                }
+              </td>
+            }
+
+            @if (mostrarAcciones) {
+              <td class="columna-acciones">
+                <div class="acciones">
+
+                  <ion-button
+                    class="boton-ver"
+                    fill="solid"
+                    title="Ver producto"
+                    (click)="verRegistro(fila)">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </ion-button>
+
+                  <ion-button
+                    class="boton-editar"
+                    fill="solid"
+                    title="Editar producto"
+                    (click)="editarRegistro(fila)">
+                    <ion-icon name="create-outline"></ion-icon>
+                  </ion-button>
+
+                  <ion-button
+                    class="boton-eliminar"
+                    fill="solid"
+                    title="Eliminar producto"
+                    (click)="eliminarRegistro(fila)">
+                    <ion-icon name="trash-outline"></ion-icon>
+                  </ion-button>
+
+                </div>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #sinDatos>
+    <div class="estado-vacio">
+      <div class="icono-vacio">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+      </div>
+
+      <h3>No hay productos disponibles</h3>
+      <p>Cuando registres nuevos productos, aparecerán aquí.</p>
+    </div>
+  </ng-template>
+
+  <div class="pie-tabla" *ngIf="datos.length > 0">
+    <span>Mostrando {{ datos.length }} productos</span>
+
+    <span class="indicador-tabla">
+      <span class="punto-verde"></span>
+      Información actualizada
+    </span>
+  </div>
+
+</div>

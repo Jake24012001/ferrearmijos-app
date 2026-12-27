@@ -1,0 +1,91 @@
+
+<div class="detalle-usuario">
+
+  <div class="detalle-encabezado">
+    <div class="avatar-usuario">
+      <ion-icon name="person-outline"></ion-icon>
+    </div>
+
+    <div class="informacion-encabezado">
+      <h2>{{ usuario?.nombres }} {{ usuario?.apellidos }}</h2>
+      <p>Información general del usuario</p>
+    </div>
+
+    <ion-button
+      fill="clear"
+      color="medium"
+      class="boton-cerrar"
+      (click)="cerrarDetalle()">
+      <ion-icon name="close-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div class="estado-detalle">
+    <ion-chip [color]="usuario?.estado ? 'success' : 'danger'">
+      <ion-icon
+        [name]="usuario?.estado ? 'checkmark-circle-outline' : 'close-circle-outline'">
+      </ion-icon>
+      <ion-label>
+        {{ usuario?.estado ? 'Cuenta activa' : 'Cuenta inactiva' }}
+      </ion-label>
+    </ion-chip>
+  </div>
+
+  <div class="detalle-seccion">
+    <h3>Datos personales</h3>
+
+    <div class="detalle-fila">
+      <div class="detalle-icono">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+      <div>
+        <span>Nombre completo</span>
+        <strong>{{ usuario?.nombres }} {{ usuario?.apellidos }}</strong>
+      </div>
+    </div>
+
+    <div class="detalle-fila">
+      <div class="detalle-icono">
+        <ion-icon name="mail-outline"></ion-icon>
+      </div>
+      <div>
+        <span>Correo electrónico</span>
+        <strong>{{ usuario?.correo }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="detalle-seccion">
+    <h3>Información laboral</h3>
+
+    <div class="detalle-fila">
+      <div class="detalle-icono">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </div>
+      <div>
+        <span>Rol asignado</span>
+        <strong>{{ usuario?.rol }}</strong>
+      </div>
+    </div>
+
+    <div class="detalle-fila">
+      <div class="detalle-icono">
+        <ion-icon name="business-outline"></ion-icon>
+      </div>
+      <div>
+        <span>Sucursal asignada</span>
+        <strong>{{ usuario?.sucursal }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="detalle-acciones">
+    <ion-button
+      expand="block"
+      color="success"
+      (click)="cerrarDetalle()">
+      Cerrar información
+    </ion-button>
+  </div>
+
+</div>

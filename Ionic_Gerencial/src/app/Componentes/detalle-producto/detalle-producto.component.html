@@ -1,0 +1,109 @@
+<div class="fondo-detalle" *ngIf="mostrar && producto">
+
+  <ion-card class="tarjeta-detalle">
+
+    <ion-card-header>
+
+      <div class="encabezado-detalle">
+
+        <div class="icono-principal">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+
+        <div class="titulo-detalle">
+          <span>INFORMACIÓN DEL INVENTARIO</span>
+          <ion-card-title>Detalle del producto</ion-card-title>
+        </div>
+
+        <ion-button
+          fill="clear"
+          color="medium"
+          (click)="cerrar()">
+
+          <ion-icon name="close-outline"></ion-icon>
+
+        </ion-button>
+
+      </div>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <div class="producto-destacado">
+
+        <h2>{{ producto['nombre'] }}</h2>
+
+        <p>Código: {{ producto['codigo'] }}</p>
+
+        <ion-badge
+          [color]="producto['estado'] === 'Activo' ? 'success' : 'medium'">
+          {{ producto['estado'] }}
+        </ion-badge>
+
+      </div>
+
+      <div class="datos-producto">
+
+        <div class="dato">
+          <ion-icon name="pricetag-outline"></ion-icon>
+          <div>
+            <span>Categoría</span>
+            <strong>{{ producto['categoria'] }}</strong>
+          </div>
+        </div>
+
+        <div class="dato">
+          <ion-icon name="cash-outline"></ion-icon>
+          <div>
+            <span>Precio</span>
+            <strong>{{ producto['precio'] }}</strong>
+          </div>
+        </div>
+
+        <div class="dato">
+          <ion-icon name="layers-outline"></ion-icon>
+          <div>
+            <span>Existencias</span>
+            <strong>{{ producto['stock'] }}</strong>
+          </div>
+        </div>
+
+        <div class="dato">
+          <ion-icon
+            [name]="producto['estado'] === 'Activo'
+              ? 'checkmark-circle-outline'
+              : 'alert-circle-outline'">
+          </ion-icon>
+          <div>
+            <span>Estado</span>
+            <strong>{{ producto['estado'] }}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="descripcion-producto">
+
+        <h3>Descripción</h3>
+
+        <p>
+          {{ producto['descripcion'] || 'No hay descripción registrada.' }}
+        </p>
+
+      </div>
+
+      <ion-button
+        expand="block"
+        color="success"
+        (click)="cerrar()">
+
+        Cerrar detalle
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</div>

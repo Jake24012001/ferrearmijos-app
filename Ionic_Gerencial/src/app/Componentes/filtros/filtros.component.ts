@@ -1,5 +1,6 @@
 
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+
 import {
   IonSelect,
   IonSelectOption,
@@ -9,6 +10,7 @@ import {
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
+
 import {
   filterOutline,
   refreshOutline
@@ -29,16 +31,20 @@ import {
 })
 export class FiltrosComponent {
 
+  // Opciones disponibles para el filtro
   @Input() opciones: string[] = [
     'Todos',
     'Activo',
     'Inactivo'
   ];
 
+  // Etiqueta del selector
   @Input() etiqueta = 'Estado';
 
+  // Valor seleccionado inicialmente
   @Input() valorSeleccionado = 'Todos';
 
+  // Evento que comunica el filtro seleccionado
   @Output() filtroChange = new EventEmitter<string>();
 
   constructor() {
@@ -48,13 +54,26 @@ export class FiltrosComponent {
     });
   }
 
+  // Cambiar el filtro seleccionado
   cambiarFiltro(evento: CustomEvent): void {
-    this.valorSeleccionado = evento.detail.value;
-    this.filtroChange.emit(this.valorSeleccionado);
+
+    const valor = evento.detail?.value ?? '';
+
+    this.valorSeleccionado = valor;
+
+    this.filtroChange.emit(valor);
   }
 
+  // Restablecer el filtro
   limpiarFiltro(): void {
-    this.valorSeleccionado = 'Todos';
-    this.filtroChange.emit('Todos');
+
+    const opcionInicial = this.opciones.includes('Todos')
+      ? 'Todos'
+      : this.opciones[0] ?? '';
+
+    this.valorSeleccionado = opcionInicial;
+
+    this.filtroChange.emit(opcionInicial);
   }
+
 }

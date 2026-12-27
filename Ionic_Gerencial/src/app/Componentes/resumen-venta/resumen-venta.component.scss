@@ -1,0 +1,68 @@
+
+.tarjeta-resumen {
+  background: #ffffff;
+  border: 1px solid #e7eee8;
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30, 70, 45, 0.08);
+  }
+}
+
+.resumen-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.icono-resumen {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #e5f3e9;
+  color: #19834a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.etiqueta {
+  background: #f0f7f2;
+  color: #398052;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.resumen-informacion {
+  p {
+    color: #849187;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  h2 {
+    color: #193d2b;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .descripcion {
+    color: #9aa59d;
+    font-size: 11px;
+  }
+}

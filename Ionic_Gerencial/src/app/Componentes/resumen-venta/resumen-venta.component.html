@@ -1,0 +1,32 @@
+
+<div class="tarjeta-resumen">
+
+  <div class="resumen-superior">
+
+    <div class="icono-resumen">
+      <ion-icon [name]="icono"></ion-icon>
+    </div>
+
+    <span class="etiqueta">Indicador</span>
+
+  </div>
+
+  <div class="resumen-informacion">
+
+    <p>{{ titulo }}</p>
+
+    <h2>
+      @if (tipo === 'dinero') {
+        {{ valor | currency:'USD' }}
+      } @else {
+        {{ cantidad }}
+      }
+    </h2>
+
+    <span class="descripcion">
+      {{ descripcion }}
+    </span>
+
+  </div>
+
+</div>

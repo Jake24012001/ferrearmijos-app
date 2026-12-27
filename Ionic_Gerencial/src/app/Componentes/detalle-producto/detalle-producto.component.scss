@@ -1,0 +1,146 @@
+:host {
+  display: block;
+}
+
+.fondo-detalle {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(12, 30, 19, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.tarjeta-detalle {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90%;
+  overflow-y: auto;
+  border-radius: 20px;
+  margin: 0;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+ion-card-header {
+  padding: 22px;
+}
+
+.encabezado-detalle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.icono-principal {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #e8f5ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 26px;
+    color: #16834a;
+  }
+}
+
+.titulo-detalle {
+  flex: 1;
+
+  span {
+    color: #16834a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  ion-card-title {
+    margin-top: 6px;
+    color: #183c29;
+    font-size: 19px;
+    font-weight: 800;
+  }
+}
+
+.producto-destacado {
+  padding: 20px;
+  border-radius: 14px;
+  background: #f1f8f3;
+  margin-bottom: 20px;
+
+  h2 {
+    color: #183c29;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: #748579;
+    font-size: 13px;
+  }
+}
+
+.datos-producto {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #e8eee9;
+  border-radius: 12px;
+
+  ion-icon {
+    color: #16834a;
+    font-size: 23px;
+  }
+
+  span {
+    display: block;
+    color: #87948b;
+    font-size: 11px;
+  }
+
+  strong {
+    display: block;
+    color: #263b2e;
+    font-size: 13px;
+    margin-top: 5px;
+  }
+}
+
+.descripcion-producto {
+  margin: 20px 0;
+
+  h3 {
+    color: #183c29;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  p {
+    color: #748579;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+ion-button {
+  --border-radius: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .datos-producto {
+    grid-template-columns: 1fr;
+  }
+}

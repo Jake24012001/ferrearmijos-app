@@ -1,0 +1,109 @@
+
+<div class="detalle-proveedor" *ngIf="proveedor">
+
+  <div class="detalle-encabezado">
+    <div class="identidad-proveedor">
+      <div class="icono-proveedor">
+        <ion-icon name="business-outline"></ion-icon>
+      </div>
+
+      <div>
+        <h2>{{ proveedor.nombre }}</h2>
+        <p>Información general del proveedor</p>
+      </div>
+    </div>
+
+    <button class="boton-cerrar" (click)="cerrarDetalle()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="estado-proveedor">
+    <span class="indicador"
+      [class.activo]="proveedor.estado"
+      [class.inactivo]="!proveedor.estado">
+    </span>
+
+    {{ proveedor.estado ? 'Proveedor activo' : 'Proveedor inactivo' }}
+  </div>
+
+  <div class="seccion-detalle">
+    <h3>Datos de identificación</h3>
+
+    <div class="datos-grid">
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </div>
+        <div>
+          <small>RUC o identificación</small>
+          <strong>{{ proveedor.ruc }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <div>
+          <small>Persona de contacto</small>
+          <strong>{{ proveedor.contacto }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="mail-outline"></ion-icon>
+        </div>
+        <div>
+          <small>Correo electrónico</small>
+          <strong>{{ proveedor.correo }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="call-outline"></ion-icon>
+        </div>
+        <div>
+          <small>Teléfono</small>
+          <strong>{{ proveedor.telefono }}</strong>
+        </div>
+      </div>
+
+      <div class="dato dato-completo">
+        <div class="dato-icono">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+        <div>
+          <small>Dirección</small>
+          <strong>{{ proveedor.direccion || 'No especificada' }}</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="seccion-detalle">
+    <h3>Sucursales atendidas</h3>
+
+    <div class="sucursales-lista">
+      <span class="sucursal-etiqueta" *ngFor="let sucursal of proveedor.sucursales">
+        <ion-icon name="storefront-outline"></ion-icon>
+        {{ sucursal }}
+      </span>
+
+      <span *ngIf="proveedor.sucursales.length === 0">
+        Sin sucursales asignadas
+      </span>
+    </div>
+  </div>
+
+  <div class="acciones-detalle">
+    <ion-button color="medium" fill="outline" (click)="cerrarDetalle()">
+      Cerrar
+    </ion-button>
+  </div>
+
+</div>

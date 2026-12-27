@@ -1,0 +1,184 @@
+<ion-card class="tarjeta-formulario">
+
+  <ion-card-header>
+    <div class="encabezado-formulario">
+      <div>
+        <span class="etiqueta-formulario">INVENTARIO</span>
+
+        <ion-card-title>
+          {{ producto ? 'Editar producto' : 'Nuevo producto' }}
+        </ion-card-title>
+
+        <p>Completa la información del producto.</p>
+      </div>
+
+      <div class="icono-formulario">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </div>
+    </div>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <form (ngSubmit)="guardarProducto()">
+
+      <div class="grupo-campos">
+
+        <div class="campo">
+          <ion-item>
+            <ion-label position="stacked">Código del producto *</ion-label>
+            <ion-input
+              [(ngModel)]="formulario.codigo"
+              name="codigo"
+              placeholder="Ej. PR006"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="campo">
+          <ion-item>
+            <ion-label position="stacked">Nombre del producto *</ion-label>
+            <ion-input
+              [(ngModel)]="formulario.nombre"
+              name="nombre"
+              placeholder="Nombre del producto"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="campo">
+          <ion-item>
+            <ion-label position="stacked">Categoría *</ion-label>
+            <ion-select
+              [(ngModel)]="formulario.categoria"
+              name="categoria"
+              placeholder="Seleccionar categoría"
+              interface="popover"
+              required>
+
+              <ion-select-option value="Herramientas">
+                Herramientas
+              </ion-select-option>
+
+              <ion-select-option value="Construcción">
+                Construcción
+              </ion-select-option>
+
+              <ion-select-option value="Pinturas">
+                Pinturas
+              </ion-select-option>
+
+              <ion-select-option value="Electricidad">
+                Electricidad
+              </ion-select-option>
+
+              <ion-select-option value="Plomería">
+                Plomería
+              </ion-select-option>
+
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <div class="campo">
+          <ion-item>
+            <ion-label position="stacked">Precio *</ion-label>
+            <ion-input
+              [(ngModel)]="formulario.precio"
+              name="precio"
+              type="number"
+              min="0"
+              placeholder="0.00"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="campo">
+          <ion-item>
+            <ion-label position="stacked">Existencias *</ion-label>
+            <ion-input
+              [(ngModel)]="formulario.stock"
+              name="stock"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="Cantidad disponible"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="campo">
+          <ion-item>
+            <ion-label position="stacked">Estado</ion-label>
+            <ion-select
+              [(ngModel)]="formulario.estado"
+              name="estado"
+              interface="popover">
+
+              <ion-select-option value="Activo">
+                Activo
+              </ion-select-option>
+
+              <ion-select-option value="Inactivo">
+                Inactivo
+              </ion-select-option>
+
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <div class="campo campo-completo">
+          <ion-item>
+            <ion-label position="stacked">Descripción</ion-label>
+            <ion-textarea
+              [(ngModel)]="formulario.descripcion"
+              name="descripcion"
+              placeholder="Describe las características del producto..."
+              rows="4"
+              autoGrow="true">
+            </ion-textarea>
+          </ion-item>
+        </div>
+
+      </div>
+
+      <div class="acciones-formulario">
+
+        <ion-button
+          type="button"
+          fill="outline"
+          color="medium"
+          (click)="cancelarFormulario()">
+
+          <ion-icon
+            slot="start"
+            name="close-outline">
+          </ion-icon>
+
+          Cancelar
+        </ion-button>
+
+        <ion-button
+          type="submit"
+          color="success">
+
+          <ion-icon
+            slot="start"
+            name="checkmark-outline">
+          </ion-icon>
+
+          {{ producto ? 'Actualizar producto' : 'Guardar producto' }}
+
+        </ion-button>
+
+      </div>
+
+    </form>
+
+  </ion-card-content>
+
+</ion-card>

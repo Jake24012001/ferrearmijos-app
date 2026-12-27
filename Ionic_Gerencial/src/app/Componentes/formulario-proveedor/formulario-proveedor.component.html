@@ -1,0 +1,112 @@
+
+<div class="formulario-proveedor">
+
+  <div class="formulario-encabezado">
+    <div class="icono-encabezado">
+      <ion-icon name="business-outline"></ion-icon>
+    </div>
+
+    <div>
+      <h2>{{ proveedor ? 'Editar proveedor' : 'Nuevo proveedor' }}</h2>
+      <p>Ingresa la información del proveedor.</p>
+    </div>
+  </div>
+
+  <div class="formulario-grid">
+
+    <div class="campo">
+      <label>Nombre de la empresa *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ej. Distribuidora Nacional"
+        [(ngModel)]="formulario.nombre">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>RUC o identificación *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Número de identificación"
+        [(ngModel)]="formulario.ruc">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Persona de contacto *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Nombre del contacto"
+        [(ngModel)]="formulario.contacto">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Correo electrónico *</label>
+      <ion-input
+        type="email"
+        fill="outline"
+        placeholder="proveedor@correo.com"
+        [(ngModel)]="formulario.correo">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Teléfono *</label>
+      <ion-input
+        type="tel"
+        fill="outline"
+        placeholder="Número de teléfono"
+        [(ngModel)]="formulario.telefono">
+      </ion-input>
+    </div>
+
+    <div class="campo campo-completo">
+      <label>Dirección</label>
+      <ion-input
+        fill="outline"
+        placeholder="Dirección del proveedor"
+        [(ngModel)]="formulario.direccion">
+      </ion-input>
+    </div>
+
+    <div class="campo campo-completo">
+      <label>Sucursales que atiende *</label>
+      <ion-select
+        fill="outline"
+        interface="popover"
+        placeholder="Seleccionar sucursales"
+        multiple="true"
+        [(ngModel)]="formulario.sucursales">
+
+        <ion-select-option value="Machala">Machala</ion-select-option>
+        <ion-select-option value="Pasaje">Pasaje</ion-select-option>
+
+      </ion-select>
+      <small>Puede seleccionar una o ambas sucursales.</small>
+    </div>
+
+    <div class="campo campo-completo estado-campo">
+      <div>
+        <label>Estado del proveedor</label>
+        <p>Indica si el proveedor está activo.</p>
+      </div>
+
+      <ion-toggle [(ngModel)]="formulario.estado"></ion-toggle>
+    </div>
+
+  </div>
+
+  <div class="acciones-formulario">
+    <ion-button fill="outline" color="medium" (click)="cancelarFormulario()">
+      <ion-icon name="close-outline" slot="start"></ion-icon>
+      Cancelar
+    </ion-button>
+
+    <ion-button color="success" (click)="guardarProveedor()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      {{ proveedor ? 'Guardar cambios' : 'Registrar proveedor' }}
+    </ion-button>
+  </div>
+
+</div>

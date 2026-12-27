@@ -9,47 +9,153 @@
 
   <div class="contenedor-productos">
 
+    <!-- ENCABEZADO -->
     <div class="encabezado-pagina">
-      <span class="etiqueta">GESTIÓN DE INVENTARIO</span>
+
+      <span class="etiqueta">
+        GESTIÓN DE INVENTARIO
+      </span>
 
       <h1>Productos</h1>
 
       <p>
         Consulta y administra los productos registrados en el sistema.
       </p>
-    </div>
 
-    <!-- BUSCADOR -->
+      <!-- BOTÓN NUEVO PRODUCTO -->
+      <ion-button
+        class="boton-nuevo"
+        color="success"
+        (click)="nuevoProducto()">
 
-    <app-buscador
-      placeholder="Buscar productos por nombre o código..."
-      (buscar)="buscarProductos($event)">
-    </app-buscador>
+        <ion-icon name="add-outline" slot="start"></ion-icon>
 
-    <!-- CONFIRMACIÓN DE BÚSQUEDA -->
+        Nuevo producto
 
-    <div
-      class="resultado-busqueda"
-      *ngIf="terminoBusqueda.trim().length > 0">
-
-      <p>
-        Texto ingresado:
-        <strong>{{ terminoBusqueda }}</strong>
-      </p>
+      </ion-button>
 
     </div>
 
-    <div class="mensaje-inicial">
-      <ion-icon name="cube-outline"></ion-icon>
+    <!-- DETALLE DEL PRODUCTO -->
+    <app-detalle-producto
+      [producto]="productoSeleccionado"
+      [mostrar]="mostrarDetalle"
+      [cerrar]="cerrarDetalle.bind(this)">
+    </app-detalle-producto>
 
-      <h3>Consulta de productos</h3>
+    <!-- FORMULARIO -->
+    <app-formulario-producto
+      *ngIf="mostrarFormulario"
+      [producto]="productoEditar"
+      (guardar)="guardarProducto($event)"
+      (cancelar)="cancelarFormulario()">
+    </app-formulario-producto>
 
-      <p>
-        Utiliza el buscador para escribir el nombre o código
-        del producto que deseas encontrar.
-      </p>
+    <!-- LISTADO DE PRODUCTOS -->
+    <div *ngIf="!mostrarFormulario && !mostrarDetalle">
+
+      <!-- BUSCADOR -->
+      <app-buscador
+        placeholder="Buscar productos por nombre o código..."
+        (buscar)="buscarProductos($event)">
+      </app-buscador>
+
+      <!-- FILTROS -->
+      <app-filtros
+        [etiqueta]="'Estado del producto'"
+        [opciones]="['Todos', 'Activo', 'Inactivo']"
+        [valorSeleccionado]="estadoSeleccionado"
+        (filtroChange)="filtrarProductos($event)">
+      </app-filtros>
+
+      <!-- INFORMACIÓN DE RESULTADOS -->
+      <div class="informacion-resultados">
+
+        <div>
+          <span class="cantidad-resultados">
+            {{ productosFiltrados.length }}
+          </span>
+
+          <span class="texto-resultados">
+            productos encontrados
+          </span>
+        </div>
+
+        <span class="estado-actual">
+          {{ estadoSeleccionado }}
+        </span>
+
+      </div>
+
+      <!-- TABLA -->
+      <app-tabla-datos
+        titulo="Inventario de productos"
+        [datos]="productosFiltrados"
+        (ver)="verProducto($event)"
+        (editar)="editarProducto($event)"
+        (eliminar)="eliminarProducto($event)">
+      </app-tabla-datos>
+
+      <!-- MENSAJE INFORMATIVO -->
+      <div class="mensaje-inicial">
+
+        <div class="icono-producto">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+
+        <h3>Gestión de inventario</h3>
+
+        <p>
+          Utiliza el buscador y los filtros para encontrar
+          rápidamente los productos registrados.
+        </p>
+
+      </div>
+
     </div>
 
   </div>
+  <!-- Ventana emergente para confirmar eliminación -->
+<div class="modal-eliminar" *ngIf="mostrarConfirmacionEliminar">
+
+  <div class="fondo-modal" (click)="cancelarEliminar()"></div>
+
+  <div class="contenido-modal">
+
+    <div class="icono-advertencia">
+      <ion-icon name="trash-outline"></ion-icon>
+    </div>
+
+    <h2>¿Eliminar producto?</h2>
+
+    <p>
+      ¿Estás segura de que deseas eliminar
+      <strong>{{ productoEliminar?.['nombre'] }}</strong>?
+    </p>
+
+    <span class="mensaje-advertencia">
+      Esta acción no se puede deshacer.
+    </span>
+
+    <div class="acciones-modal">
+
+      <ion-button
+        fill="outline"
+        color="medium"
+        (click)="cancelarEliminar()">
+        Cancelar
+      </ion-button>
+
+      <ion-button
+        color="danger"
+        (click)="confirmarEliminar()">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Sí, eliminar
+      </ion-button>
+
+    </div>
+
+  </div>
+</div>
 
 </ion-content>

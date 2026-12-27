@@ -5,14 +5,24 @@
   font-family: 'Inter', sans-serif;
 }
 
+/* Contenedor principal */
 .contenedor-filtros {
   background: #ffffff;
   border: 1px solid #e9eee9;
   border-radius: 15px;
   padding: 20px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+
+  animation: aparecer 0.5s ease;
 }
 
+.contenedor-filtros:hover {
+  box-shadow: 0 7px 20px rgba(8, 120, 61, 0.08);
+  border-color: #d4e8da;
+}
+
+/* Encabezado */
 .titulo-filtros {
   display: flex;
   align-items: center;
@@ -20,14 +30,19 @@
   margin-bottom: 20px;
 }
 
+/* Icono */
 .icono-filtro {
   width: 43px;
   height: 43px;
+  min-width: 43px;
   border-radius: 12px;
   background: #eaf5ee;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  transition: all 0.3s ease;
 
   ion-icon {
     font-size: 23px;
@@ -35,7 +50,14 @@
   }
 }
 
+.contenedor-filtros:hover .icono-filtro {
+  transform: rotate(-5deg) scale(1.05);
+  background: #dff0e5;
+}
+
+/* Textos */
 .texto-filtro {
+
   h3 {
     margin: 0;
     font-family: 'Montserrat', sans-serif;
@@ -49,8 +71,10 @@
     font-size: 12px;
     color: #929b95;
   }
+
 }
 
+/* Controles */
 .controles-filtros {
   display: flex;
   align-items: flex-end;
@@ -58,6 +82,7 @@
   flex-wrap: wrap;
 }
 
+/* Campo */
 .campo-filtro {
   flex: 1;
   min-width: 180px;
@@ -73,28 +98,74 @@
   ion-select {
     width: 100%;
     min-height: 44px;
+
     border: 1px solid #e0e8e2;
     border-radius: 10px;
+
     --padding-start: 12px;
     --padding-end: 12px;
+
+    --placeholder-color: #929b95;
+    --placeholder-opacity: 1;
+
     color: #263b2e;
     font-size: 14px;
+
+    transition: all 0.3s ease;
   }
+
+  ion-select:focus {
+    border-color: #08783d;
+    box-shadow: 0 0 0 3px rgba(8, 120, 61, 0.08);
+  }
+
 }
 
+/* Botón limpiar */
 .boton-limpiar {
   --color: #08783d;
   --border-color: #08783d;
   --border-radius: 10px;
+
+  --background: #ffffff;
   --background-hover: #eaf5ee;
+  --background-activated: #dcefe2;
+
   height: 44px;
   margin: 0;
+
   font-size: 13px;
   font-weight: 600;
   text-transform: none;
+
+  transition: all 0.3s ease;
 }
 
+.boton-limpiar:hover {
+  --background: #eaf5ee;
+  transform: translateY(-2px);
+}
+
+.boton-limpiar ion-icon {
+  font-size: 17px;
+}
+
+/* Animación */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Adaptación para celulares */
 @media (max-width: 576px) {
+
   .contenedor-filtros {
     padding: 15px;
   }
@@ -106,9 +177,11 @@
 
   .campo-filtro {
     width: 100%;
+    min-width: 100%;
   }
 
   .boton-limpiar {
     width: 100%;
   }
+
 }

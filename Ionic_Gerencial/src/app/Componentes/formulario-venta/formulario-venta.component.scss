@@ -1,0 +1,202 @@
+
+.formulario-venta {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+
+  h2 {
+    color: #193d2b;
+    font-size: 21px;
+    font-weight: 750;
+    margin: 0 0 5px;
+  }
+
+  p {
+    color: #87948b;
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+.icono-encabezado {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #e5f3e9;
+  color: #19834a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 27px;
+  }
+}
+
+.seccion {
+  margin-bottom: 27px;
+
+  h3 {
+    color: #234b35;
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0 0 17px;
+  }
+}
+
+.campos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.campo,
+.producto-campo {
+  min-width: 0;
+
+  ion-label {
+    display: block;
+    color: #526359;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 7px;
+  }
+
+  ion-item {
+    --background: #f8faf8;
+    --border-color: #e3eae4;
+    --border-radius: 9px;
+    --border-width: 1px;
+    --min-height: 46px;
+    border-radius: 9px;
+  }
+}
+
+.titulo-productos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+
+  ion-button {
+    text-transform: none;
+  }
+}
+
+.producto-item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(75px, 0.7fr) minmax(110px, 1fr) 42px;
+  gap: 12px;
+  align-items: end;
+  background: #f8faf8;
+  border: 1px solid #e6ede7;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.producto-eliminar {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 3px;
+}
+
+.resumen-venta {
+  background: #f1f8f3;
+  border: 1px solid #e1ede4;
+  border-radius: 13px;
+  padding: 18px;
+  max-width: 420px;
+  margin-left: auto;
+
+  h3 {
+    color: #234b35;
+    font-size: 14px;
+    margin: 0 0 17px;
+  }
+}
+
+.resumen-fila,
+.resumen-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+  font-size: 13px;
+
+  span {
+    color: #77867b;
+  }
+
+  strong {
+    color: #304638;
+  }
+}
+
+.resumen-total {
+  border-top: 1px solid #d8e6db;
+  padding-top: 14px;
+  margin-bottom: 0;
+
+  span,
+  strong {
+    color: #176b3c;
+    font-size: 17px;
+    font-weight: 800;
+  }
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+
+  ion-button {
+    --border-radius: 9px;
+    text-transform: none;
+    font-weight: 650;
+  }
+}
+
+@media (max-width: 700px) {
+  .campos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .producto-item {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .producto-campo:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .producto-eliminar {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 450px) {
+  .formulario-venta {
+    padding: 15px;
+  }
+
+  .acciones {
+    flex-direction: column-reverse;
+
+    ion-button {
+      width: 100%;
+      margin: 0;
+    }
+  }
+}

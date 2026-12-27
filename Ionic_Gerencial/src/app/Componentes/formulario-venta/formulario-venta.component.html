@@ -1,0 +1,187 @@
+
+<div class="formulario-venta">
+
+  <div class="encabezado">
+    <div class="icono-encabezado">
+      <ion-icon name="cart-outline"></ion-icon>
+    </div>
+    <div>
+      <h2>Registrar venta</h2>
+      <p>Complete la información de la operación comercial.</p>
+    </div>
+  </div>
+
+  <section class="seccion">
+    <h3>Información de la venta</h3>
+
+    <div class="campos-grid">
+
+      <div class="campo">
+        <ion-label>Número de venta *</ion-label>
+        <ion-item>
+          <ion-input
+            [(ngModel)]="formulario.numero"
+            placeholder="Ej. VTA-001">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="campo">
+        <ion-label>Fecha *</ion-label>
+        <ion-item>
+          <ion-input
+            type="date"
+            [(ngModel)]="formulario.fecha">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="campo">
+        <ion-label>Cliente *</ion-label>
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input
+            [(ngModel)]="formulario.cliente"
+            placeholder="Nombre del cliente">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="campo">
+        <ion-label>Vendedor *</ion-label>
+        <ion-item>
+          <ion-input
+            [(ngModel)]="formulario.vendedor"
+            placeholder="Nombre del vendedor">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="campo">
+        <ion-label>Sucursal *</ion-label>
+        <ion-item>
+          <ion-icon name="business-outline" slot="start"></ion-icon>
+          <ion-select
+            [(ngModel)]="formulario.sucursal"
+            placeholder="Seleccione">
+
+            <ion-select-option value="Machala">Machala</ion-select-option>
+            <ion-select-option value="Pasaje">Pasaje</ion-select-option>
+
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <div class="campo">
+        <ion-label>Método de pago *</ion-label>
+        <ion-item>
+          <ion-icon name="cash-outline" slot="start"></ion-icon>
+          <ion-select
+            [(ngModel)]="formulario.metodoPago"
+            placeholder="Seleccione">
+
+            <ion-select-option value="Efectivo">Efectivo</ion-select-option>
+            <ion-select-option value="Transferencia">Transferencia</ion-select-option>
+            <ion-select-option value="Tarjeta">Tarjeta</ion-select-option>
+
+          </ion-select>
+        </ion-item>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="titulo-productos">
+      <h3>Productos de la venta</h3>
+
+      <ion-button
+        size="small"
+        fill="outline"
+        color="success"
+        (click)="agregarProducto()">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Agregar
+      </ion-button>
+    </div>
+
+    @for (producto of formulario.productos; track $index) {
+      <div class="producto-item">
+
+        <div class="producto-campo">
+          <ion-label>Producto</ion-label>
+          <ion-item>
+            <ion-input
+              [(ngModel)]="producto.nombre"
+              placeholder="Nombre del producto">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="producto-campo">
+          <ion-label>Cantidad</ion-label>
+          <ion-item>
+            <ion-input
+              type="number"
+              min="1"
+              [(ngModel)]="producto.cantidad">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="producto-campo">
+          <ion-label>Precio unitario</ion-label>
+          <ion-item>
+            <ion-input
+              type="number"
+              min="0"
+              [(ngModel)]="producto.precio">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="producto-eliminar">
+          <ion-button
+            fill="clear"
+            color="danger"
+            (click)="eliminarProducto($index)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+      </div>
+    }
+  </section>
+
+  <section class="resumen-venta">
+    <h3>Resumen de la venta</h3>
+
+    <div class="resumen-fila">
+      <span>Subtotal</span>
+      <strong>{{ subtotal | currency:'USD' }}</strong>
+    </div>
+
+    <div class="resumen-fila">
+      <span>IVA (15% referencial)</span>
+      <strong>{{ iva | currency:'USD' }}</strong>
+    </div>
+
+    <div class="resumen-total">
+      <span>Total</span>
+      <strong>{{ total | currency:'USD' }}</strong>
+    </div>
+  </section>
+
+  <div class="acciones">
+    <ion-button fill="outline" color="medium" (click)="cancelarFormulario()">
+      <ion-icon name="close-outline" slot="start"></ion-icon>
+      Cancelar
+    </ion-button>
+
+    <ion-button color="success" (click)="enviarFormulario()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Guardar venta
+    </ion-button>
+  </div>
+
+</div>

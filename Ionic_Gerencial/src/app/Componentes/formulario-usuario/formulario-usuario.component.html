@@ -1,0 +1,162 @@
+
+<div class="formulario-usuario">
+
+  <div class="formulario-encabezado">
+    <div class="icono-encabezado">
+      <ion-icon name="person-outline"></ion-icon>
+    </div>
+
+    <div>
+      <h2>{{ modoEdicion ? 'Editar usuario' : 'Nuevo usuario' }}</h2>
+      <p>Completa la información del usuario del sistema.</p>
+    </div>
+  </div>
+
+  <div class="seccion-formulario">
+    <h3>Información personal</h3>
+
+    <div class="campos-grid">
+
+      <div class="campo">
+        <ion-label>Nombres *</ion-label>
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input
+            [(ngModel)]="formulario.nombres"
+            placeholder="Ingrese los nombres">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="campo">
+        <ion-label>Apellidos *</ion-label>
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input
+            [(ngModel)]="formulario.apellidos"
+            placeholder="Ingrese los apellidos">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="campo campo-completo">
+        <ion-label>Correo electrónico *</ion-label>
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input
+            type="email"
+            [(ngModel)]="formulario.correo"
+            placeholder="usuario@correo.com">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="campo campo-completo">
+        <ion-label>
+          Contraseña {{ modoEdicion ? '(opcional)' : '*' }}
+        </ion-label>
+        <ion-item>
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input
+            type="password"
+            [(ngModel)]="formulario.contrasena"
+            placeholder="Ingrese una contraseña">
+          </ion-input>
+        </ion-item>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="seccion-formulario">
+    <h3>Asignación y permisos</h3>
+
+    <div class="campos-grid">
+
+      <div class="campo campo-completo">
+        <ion-label>Rol del usuario *</ion-label>
+        <ion-item>
+          <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+          <ion-select
+            [(ngModel)]="formulario.rol"
+            placeholder="Seleccione un rol"
+            interface="popover">
+
+            <ion-select-option value="Gerente principal">
+              Gerente principal
+            </ion-select-option>
+
+            <ion-select-option value="Gerente de sucursal">
+              Gerente de sucursal
+            </ion-select-option>
+
+            <ion-select-option value="Vendedor">
+              Vendedor
+            </ion-select-option>
+
+            <ion-select-option value="Bodeguero">
+              Bodeguero
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+      </div>
+
+      @if (!esGerentePrincipal) {
+        <div class="campo campo-completo">
+          <ion-label>Sucursal asignada *</ion-label>
+          <ion-item>
+            <ion-icon name="business-outline" slot="start"></ion-icon>
+            <ion-select
+              [(ngModel)]="formulario.sucursal"
+              placeholder="Seleccione una sucursal"
+              interface="popover">
+
+              <ion-select-option value="Machala">
+                Machala
+              </ion-select-option>
+
+              <ion-select-option value="Pasaje">
+                Pasaje
+              </ion-select-option>
+
+            </ion-select>
+          </ion-item>
+        </div>
+      }
+
+    </div>
+  </div>
+
+  <div class="estado-usuario">
+    <div>
+      <h3>Estado de la cuenta</h3>
+      <p>Permitir que el usuario tenga una cuenta activa.</p>
+    </div>
+
+    <ion-toggle
+      [(ngModel)]="formulario.estado"
+      color="success">
+    </ion-toggle>
+  </div>
+
+  <div class="acciones-formulario">
+
+    <ion-button
+      fill="outline"
+      color="medium"
+      (click)="cancelarFormulario()">
+      <ion-icon name="close-outline" slot="start"></ion-icon>
+      Cancelar
+    </ion-button>
+
+    <ion-button
+      color="success"
+      (click)="enviarFormulario()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      {{ modoEdicion ? 'Guardar cambios' : 'Registrar usuario' }}
+    </ion-button>
+
+  </div>
+
+</div>

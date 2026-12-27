@@ -1,0 +1,19 @@
+
+<div class="tarjeta-rol" [ngClass]="claseColor">
+
+  <div class="tarjeta-superior">
+    <div class="icono-rol">
+      <ion-icon [name]="icono"></ion-icon>
+    </div>
+
+    <ion-badge color="light">
+      {{ cantidad }} usuarios
+    </ion-badge>
+  </div>
+
+  <div class="informacion-rol">
+    <h3>{{ rol }}</h3>
+    <p>{{ descripcion }}</p>
+  </div>
+
+</div>

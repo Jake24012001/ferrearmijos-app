@@ -1,0 +1,185 @@
+
+.detalle-proveedor {
+  padding: 24px;
+  background: #fff;
+  border-radius: 18px;
+}
+
+.detalle-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.identidad-proveedor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  h2 {
+    margin: 0;
+    color: #173c2c;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #849188;
+    font-size: 13px;
+  }
+}
+
+.icono-proveedor {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: #e8f5ed;
+  color: #198754;
+
+  ion-icon {
+    font-size: 27px;
+  }
+}
+
+.boton-cerrar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #f1f5f2;
+  color: #52645a;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 21px;
+  }
+}
+
+.estado-proveedor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #eff8f1;
+  color: #198754;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.indicador {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  &.activo {
+    background: #198754;
+  }
+
+  &.inactivo {
+    background: #dc3545;
+  }
+}
+
+.seccion-detalle {
+  margin-top: 22px;
+
+  h3 {
+    margin-bottom: 16px;
+    color: #244534;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.datos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #edf1ee;
+  border-radius: 12px;
+  min-width: 0;
+
+  small {
+    display: block;
+    margin-bottom: 5px;
+    color: #89968e;
+    font-size: 11px;
+  }
+
+  strong {
+    display: block;
+    color: #34483c;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.dato-completo {
+  grid-column: 1 / -1;
+}
+
+.dato-icono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: #f0f7f2;
+  color: #198754;
+
+  ion-icon {
+    font-size: 19px;
+  }
+}
+
+.sucursales-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #829087;
+  font-size: 13px;
+}
+
+.sucursal-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #edf7f0;
+  color: #247447;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.acciones-detalle {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+  .datos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dato-completo {
+    grid-column: auto;
+  }
+}

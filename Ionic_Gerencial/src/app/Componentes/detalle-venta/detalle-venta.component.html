@@ -1,0 +1,125 @@
+
+<div class="detalle-venta">
+
+  <div class="encabezado">
+    <div class="icono-encabezado">
+      <ion-icon name="receipt-outline"></ion-icon>
+    </div>
+
+    <div class="titulo">
+      <h2>Detalle de venta</h2>
+      <p>Comprobante: {{ venta?.numero }}</p>
+    </div>
+
+    <ion-button fill="clear" color="medium" (click)="cerrarDetalle()">
+      <ion-icon name="close-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div class="estado">
+    <ion-chip [color]="venta?.estado === 'Completada' ? 'success' : 'warning'">
+      <ion-label>{{ venta?.estado }}</ion-label>
+    </ion-chip>
+  </div>
+
+  <section class="seccion">
+    <h3>Información general</h3>
+
+    <div class="datos-grid">
+
+      <div class="dato">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <div>
+          <span>Fecha</span>
+          <strong>{{ venta?.fecha }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <ion-icon name="person-outline"></ion-icon>
+        <div>
+          <span>Cliente</span>
+          <strong>{{ venta?.cliente }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <ion-icon name="person-outline"></ion-icon>
+        <div>
+          <span>Vendedor</span>
+          <strong>{{ venta?.vendedor }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <ion-icon name="business-outline"></ion-icon>
+        <div>
+          <span>Sucursal</span>
+          <strong>{{ venta?.sucursal }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <ion-icon name="cash-outline"></ion-icon>
+        <div>
+          <span>Método de pago</span>
+          <strong>{{ venta?.metodoPago }}</strong>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h3>Productos vendidos</h3>
+
+    <div class="tabla-productos">
+
+      <div class="fila encabezado-tabla">
+        <span>Producto</span>
+        <span>Cantidad</span>
+        <span>Precio</span>
+        <span>Total</span>
+      </div>
+
+      @for (producto of venta?.productos ?? []; track $index) {
+        <div class="fila">
+          <span>{{ producto.nombre }}</span>
+          <span>{{ producto.cantidad }}</span>
+          <span>{{ producto.precio | currency:'USD' }}</span>
+          <strong>
+            {{ producto.cantidad * producto.precio | currency:'USD' }}
+          </strong>
+        </div>
+      }
+
+    </div>
+  </section>
+
+  <section class="resumen">
+    <h3>Resumen económico</h3>
+
+    <div class="resumen-fila">
+      <span>Subtotal</span>
+      <strong>{{ subtotal | currency:'USD' }}</strong>
+    </div>
+
+    <div class="resumen-fila">
+      <span>IVA (15% referencial)</span>
+      <strong>{{ iva | currency:'USD' }}</strong>
+    </div>
+
+    <div class="total">
+      <span>Total de venta</span>
+      <strong>{{ total | currency:'USD' }}</strong>
+    </div>
+  </section>
+
+  <div class="acciones">
+    <ion-button expand="block" color="success" (click)="cerrarDetalle()">
+      Cerrar detalle
+    </ion-button>
+  </div>
+
+</div>
+

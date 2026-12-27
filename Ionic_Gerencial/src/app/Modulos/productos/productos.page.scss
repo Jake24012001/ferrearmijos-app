@@ -1,98 +1,169 @@
 
+/* CONTENEDOR PRINCIPAL */
 
-ion-content {
-  --background: #f3f7f4;
+.contenedor-productos {
+  padding: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  animation: aparecer 0.5s ease;
 }
+
+/* TOOLBAR */
 
 ion-toolbar {
   --background: #08783d;
   --color: #ffffff;
+  --border-width: 0;
 }
 
-.contenedor-productos {
-  width: 100%;
-  max-width: 1250px;
-  margin: 0 auto;
-  padding: 35px 25px;
+ion-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
 }
+
+/* ENCABEZADO */
 
 .encabezado-pagina {
-  margin-bottom: 28px;
+  margin-bottom: 5px;
 }
 
 .etiqueta {
-  color: #078044;
+  display: inline-block;
+  background: #eaf5ee;
+  color: #08783d;
+
+  padding: 7px 12px;
+  border-radius: 20px;
+
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .encabezado-pagina h1 {
-  color: #183c2d;
+  margin: 13px 0 7px;
+
+  color: #183c29;
+  font-family: 'Montserrat', sans-serif;
+
   font-size: 30px;
   font-weight: 800;
-  margin: 10px 0;
 }
 
 .encabezado-pagina p {
-  color: #849189;
-  font-size: 14px;
   margin: 0;
+
+  color: #7b8980;
+  font-size: 14px;
   line-height: 1.6;
 }
 
-.resultado-busqueda {
-  margin-top: 18px;
-  padding: 14px 17px;
-  border-radius: 12px;
-  background: #e5f5eb;
-  border: 1px solid #ccebd8;
-  color: #08783d;
+/* RESULTADO DE BÚSQUEDA */
+
+.resultado-busqueda,
+.resultado-filtro {
+  background: #eaf5ee;
+  border: 1px solid #d5eadb;
+
+  border-radius: 10px;
+  padding: 12px 16px;
+
   animation: aparecer 0.3s ease;
 }
 
-.resultado-busqueda p {
+.resultado-busqueda p,
+.resultado-filtro p {
   margin: 0;
+  color: #526157;
   font-size: 13px;
 }
 
-.mensaje-inicial {
-  margin-top: 28px;
-  padding: 45px 20px;
-  text-align: center;
-  background: #ffffff;
-  border: 1px solid #e8f0eb;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(24, 60, 45, 0.05);
+.resultado-busqueda strong,
+.resultado-filtro strong {
+  color: #08783d;
 }
 
-.mensaje-inicial ion-icon {
-  font-size: 48px;
-  color: #078044;
-  background: #e5f5eb;
-  padding: 15px;
-  border-radius: 17px;
+/* MENSAJE INICIAL */
+
+.mensaje-inicial {
+  background: #ffffff;
+
+  border: 1px dashed #cbded0;
+  border-radius: 16px;
+
+  padding: 45px 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  transition: all 0.3s ease;
 }
+
+.mensaje-inicial:hover {
+  border-color: #08783d;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(8, 120, 61, 0.06);
+}
+
+/* ICONO */
+
+.icono-producto {
+  width: 65px;
+  height: 65px;
+
+  background: #eaf5ee;
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 15px;
+
+  ion-icon {
+    color: #08783d;
+    font-size: 32px;
+  }
+}
+
+/* TEXTOS DEL MENSAJE */
 
 .mensaje-inicial h3 {
-  color: #183c2d;
-  font-size: 18px;
-  font-weight: 800;
-  margin-top: 18px;
+  color: #183c29;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+
+  margin: 0 0 8px;
 }
 
 .mensaje-inicial p {
-  color: #849189;
+  color: #929b95;
+
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
+
   max-width: 420px;
-  margin: 0 auto;
+  margin: 0;
 }
+
+/* ANIMACIONES */
 
 @keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
   }
 
   to {
@@ -101,9 +172,13 @@ ion-toolbar {
   }
 }
 
-@media (max-width: 600px) {
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
   .contenedor-productos {
-    padding: 24px 15px;
+    padding: 18px;
+    gap: 18px;
   }
 
   .encabezado-pagina h1 {
@@ -111,6 +186,182 @@ ion-toolbar {
   }
 
   .mensaje-inicial {
-    padding: 35px 15px;
+    padding: 35px 18px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .contenedor-productos {
+    padding: 14px;
+  }
+
+  .encabezado-pagina h1 {
+    font-size: 23px;
+  }
+
+}
+
+/* INFORMACIÓN DE RESULTADOS */
+
+.informacion-resultados {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 5px 2px;
+}
+
+.cantidad-resultados {
+  color: #08783d;
+  font-size: 20px;
+  font-weight: 800;
+  margin-right: 7px;
+}
+
+.texto-resultados {
+  color: #7b8980;
+  font-size: 13px;
+}
+
+.estado-actual {
+  background: #eaf5ee;
+  color: #08783d;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .informacion-resultados {
+    align-items: flex-start;
+  }
+}
+.boton-nuevo {
+  --border-radius: 10px;
+  font-weight: 700;
+  margin-top: 15px;
+  height: 43px;
+}
+/* Fondo de la ventana emergente */
+.modal-eliminar {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.fondo-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+/* Contenedor principal */
+.contenido-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: aparecerModal 0.25s ease-out;
+}
+
+/* Icono */
+.icono-advertencia {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #fff1f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 36px;
+    color: #dc3545;
+  }
+}
+
+/* Título */
+.contenido-modal h2 {
+  color: #1f2937;
+  font-size: 23px;
+  font-weight: 750;
+  margin: 0 0 12px;
+}
+
+/* Descripción */
+.contenido-modal p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+
+  strong {
+    color: #1f2937;
+  }
+}
+
+/* Advertencia */
+.mensaje-advertencia {
+  display: block;
+  color: #dc3545;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* Botones */
+.acciones-modal {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  ion-button {
+    flex: 1;
+    height: 45px;
+    font-weight: 650;
+    --border-radius: 10px;
+  }
+}
+
+/* Animación */
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 480px) {
+  .contenido-modal {
+    padding: 26px 18px;
+  }
+
+  .acciones-modal {
+    flex-direction: column-reverse;
+
+    ion-button {
+      width: 100%;
+      margin: 0;
+    }
   }
 }

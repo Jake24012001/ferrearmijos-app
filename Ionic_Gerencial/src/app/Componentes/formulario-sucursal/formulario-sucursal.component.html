@@ -1,0 +1,91 @@
+
+<div class="formulario-sucursal">
+
+  <div class="encabezado">
+    <div class="icono">
+      <ion-icon name="business-outline"></ion-icon>
+    </div>
+
+    <div>
+      <h2>{{ sucursal ? 'Editar sucursal' : 'Configurar sucursal' }}</h2>
+      <p>Información de la sede de FerreArmijos.</p>
+    </div>
+  </div>
+
+  <div class="formulario-grid">
+
+    <div class="campo">
+      <label>Nombre de la sucursal *</label>
+      <ion-select
+        fill="outline"
+        interface="popover"
+        [(ngModel)]="formulario.nombre">
+
+        <ion-select-option value="Machala">Machala</ion-select-option>
+        <ion-select-option value="Pasaje">Pasaje</ion-select-option>
+
+      </ion-select>
+    </div>
+
+    <div class="campo">
+      <label>Teléfono *</label>
+      <ion-input
+        type="tel"
+        fill="outline"
+        placeholder="Teléfono de la sucursal"
+        [(ngModel)]="formulario.telefono">
+      </ion-input>
+    </div>
+
+    <div class="campo campo-completo">
+      <label>Dirección *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Dirección de la sucursal"
+        [(ngModel)]="formulario.direccion">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Correo electrónico</label>
+      <ion-input
+        type="email"
+        fill="outline"
+        placeholder="sucursal@ferrearmijos.com"
+        [(ngModel)]="formulario.correo">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Gerente responsable *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Nombre del gerente"
+        [(ngModel)]="formulario.gerente">
+      </ion-input>
+    </div>
+
+    <div class="campo campo-completo estado">
+      <div>
+        <label>Estado de la sucursal</label>
+        <p>Indica si la sucursal está operativa.</p>
+      </div>
+
+      <ion-toggle [(ngModel)]="formulario.estado"></ion-toggle>
+    </div>
+
+  </div>
+
+  <div class="acciones">
+    <ion-button fill="outline" color="medium" (click)="cancelarFormulario()">
+      <ion-icon name="close-outline" slot="start"></ion-icon>
+      Cancelar
+    </ion-button>
+
+    <ion-button color="success" (click)="guardarSucursal()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Guardar sucursal
+    </ion-button>
+  </div>
+
+</div>
