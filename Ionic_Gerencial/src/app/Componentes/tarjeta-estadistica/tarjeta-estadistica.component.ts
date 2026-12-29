@@ -1,17 +1,16 @@
 
 import { Component, Input } from '@angular/core';
-import {
-  IonCard,
-  IonCardContent,
-  IonIcon
-} from '@ionic/angular';
-
+import { CommonModule } from '@angular/common';
+import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
+
 import {
-  cubeOutline,
+  cashOutline,
   peopleOutline,
-  cartOutline,
-  cashOutline
+  cubeOutline,
+  businessOutline,
+  trendingUpOutline,
+  receiptOutline
 } from 'ionicons/icons';
 
 @Component({
@@ -20,25 +19,27 @@ import {
   styleUrls: ['./tarjeta-estadistica.component.scss'],
   standalone: true,
   imports: [
-    IonCard,
-    IonCardContent,
+    CommonModule,
     IonIcon
   ]
 })
 export class TarjetaEstadisticaComponent {
 
-  @Input() titulo: string = 'Estadística';
-  @Input() valor: string = '0';
-  @Input() descripcion: string = 'Sin información';
-  @Input() icono: string = 'cube-outline';
-  @Input() color: string = 'verde';
+  @Input() titulo = 'Indicador';
+  @Input() valor: string | number = 0;
+  @Input() descripcion = '';
+  @Input() icono = 'receipt-outline';
+  @Input() color = 'verde';
+  @Input() tendencia = '';
 
   constructor() {
     addIcons({
-      cubeOutline,
+      cashOutline,
       peopleOutline,
-      cartOutline,
-      cashOutline
+      cubeOutline,
+      businessOutline,
+      trendingUpOutline,
+      receiptOutline
     });
   }
 }

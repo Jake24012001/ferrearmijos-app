@@ -1,0 +1,62 @@
+
+<div class="selector-fechas">
+
+  <div class="encabezado">
+    <div class="icono">
+      <ion-icon name="calendar-outline"></ion-icon>
+    </div>
+
+    <div>
+      <h3>Filtrar reportes</h3>
+      <p>Selecciona el período que deseas consultar.</p>
+    </div>
+  </div>
+
+  <div class="filtros">
+
+    <div class="campo">
+      <label>Fecha inicial</label>
+
+      <ion-input
+        type="date"
+        fill="outline"
+        [(ngModel)]="fechaInicio">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Fecha final</label>
+
+      <ion-input
+        type="date"
+        fill="outline"
+        [(ngModel)]="fechaFin"
+        [min]="fechaInicio">
+      </ion-input>
+    </div>
+
+    <div class="acciones">
+
+      <ion-button
+        color="success"
+        (click)="aplicarFiltro()"
+        [disabled]="!fechaInicio || !fechaFin || fechaInicio > fechaFin">
+
+        <ion-icon name="search-outline" slot="start"></ion-icon>
+        Consultar
+      </ion-button>
+
+      <ion-button
+        color="medium"
+        fill="outline"
+        (click)="limpiarFiltro()">
+
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        Limpiar
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</div>

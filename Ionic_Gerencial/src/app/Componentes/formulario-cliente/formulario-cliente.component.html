@@ -1,0 +1,110 @@
+
+<div class="formulario-cliente">
+
+  <div class="encabezado">
+    <div class="icono-encabezado">
+      <ion-icon name="person-add-outline"></ion-icon>
+    </div>
+
+    <div>
+      <h2>{{ cliente ? 'Editar cliente' : 'Registrar cliente' }}</h2>
+      <p>Completa los datos personales y de contacto.</p>
+    </div>
+  </div>
+
+  <div class="formulario-grid">
+
+    <div class="campo">
+      <label>Nombres *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ingrese los nombres"
+        [(ngModel)]="formulario.nombres">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Apellidos *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ingrese los apellidos"
+        [(ngModel)]="formulario.apellidos">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Tipo de identificación *</label>
+      <ion-select
+        fill="outline"
+        interface="popover"
+        [(ngModel)]="formulario.tipoIdentificacion">
+
+        <ion-select-option value="Cédula">Cédula</ion-select-option>
+        <ion-select-option value="RUC">RUC</ion-select-option>
+        <ion-select-option value="Pasaporte">Pasaporte</ion-select-option>
+
+      </ion-select>
+    </div>
+
+    <div class="campo">
+      <label>Número de identificación *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Número de identificación"
+        [(ngModel)]="formulario.identificacion">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Teléfono *</label>
+      <ion-input
+        type="tel"
+        fill="outline"
+        placeholder="Número de teléfono"
+        [(ngModel)]="formulario.telefono">
+      </ion-input>
+    </div>
+
+    <div class="campo">
+      <label>Correo electrónico</label>
+      <ion-input
+        type="email"
+        fill="outline"
+        placeholder="cliente@correo.com"
+        [(ngModel)]="formulario.correo">
+      </ion-input>
+    </div>
+
+    <div class="campo campo-completo">
+      <label>Dirección</label>
+      <ion-input
+        fill="outline"
+        placeholder="Dirección del cliente"
+        [(ngModel)]="formulario.direccion">
+      </ion-input>
+    </div>
+
+    <div class="campo campo-completo estado-campo">
+      <div>
+        <label>Estado del cliente</label>
+        <p>Indica si el registro se encuentra activo.</p>
+      </div>
+
+      <ion-toggle [(ngModel)]="formulario.estado"></ion-toggle>
+    </div>
+
+  </div>
+
+  <div class="acciones">
+    <ion-button fill="outline" color="medium" (click)="cancelarFormulario()">
+      <ion-icon name="close-outline" slot="start"></ion-icon>
+      Cancelar
+    </ion-button>
+
+    <ion-button color="success" (click)="guardarCliente()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      {{ cliente ? 'Guardar cambios' : 'Registrar cliente' }}
+    </ion-button>
+  </div>
+
+</div>

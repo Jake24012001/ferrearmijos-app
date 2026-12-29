@@ -1,0 +1,101 @@
+
+.selector-fechas {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #edf1ee;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(25, 60, 40, 0.04);
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+
+  h3 {
+    margin: 0;
+    color: #173c2c;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #89968e;
+    font-size: 12px;
+  }
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: #e8f5ed;
+  color: #198754;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 15px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    color: #34483c;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  ion-input {
+    --background: #f8faf9;
+    --border-color: #dce6df;
+    --border-radius: 10px;
+    --highlight-color-focused: #198754;
+    font-size: 13px;
+  }
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 850px) {
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .acciones {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 550px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones {
+    grid-column: auto;
+    flex-direction: column;
+
+    ion-button {
+      width: 100%;
+      margin: 0;
+    }
+  }
+}

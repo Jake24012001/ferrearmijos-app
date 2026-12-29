@@ -1,33 +1,23 @@
 
-<ion-card class="tarjeta-estadistica">
+<div class="tarjeta-estadistica" [ngClass]="'tema-' + color">
 
-  <ion-card-content>
+  <div class="parte-superior">
 
-    <div class="contenido-tarjeta">
-
-      <div class="informacion">
-        <p class="titulo">{{ titulo }}</p>
-
-        <h2 class="valor">{{ valor }}</h2>
-
-        <p class="descripcion">
-          {{ descripcion }}
-        </p>
-      </div>
-
-      <div
-        class="contenedor-icono"
-        [class.icono-verde]="color === 'verde'"
-        [class.icono-naranja]="color === 'naranja'"
-        [class.icono-azul]="color === 'azul'"
-        [class.icono-morado]="color === 'morado'">
-
-        <ion-icon [name]="icono"></ion-icon>
-
-      </div>
-
+    <div class="informacion">
+      <span class="titulo">{{ titulo }}</span>
+      <h2>{{ valor }}</h2>
+      <p>{{ descripcion }}</p>
     </div>
 
-  </ion-card-content>
+    <div class="icono-estadistica">
+      <ion-icon [name]="icono"></ion-icon>
+    </div>
 
-</ion-card>
+  </div>
+
+  <div class="parte-inferior" *ngIf="tendencia">
+    <ion-icon name="trending-up-outline"></ion-icon>
+    <span>{{ tendencia }}</span>
+  </div>
+
+</div>

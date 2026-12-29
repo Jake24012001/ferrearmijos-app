@@ -1,0 +1,90 @@
+
+<div class="detalle-cliente" *ngIf="cliente">
+
+  <div class="encabezado">
+
+    <div class="identidad">
+      <div class="icono-cliente">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+
+      <div>
+        <h2>{{ cliente.nombres }} {{ cliente.apellidos }}</h2>
+        <p>Información general del cliente</p>
+      </div>
+    </div>
+
+    <button class="boton-cerrar" (click)="cerrarDetalle()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+  </div>
+
+  <div class="estado"
+       [class.activo]="cliente.estado"
+       [class.inactivo]="!cliente.estado">
+
+    <span class="punto"></span>
+    {{ cliente.estado ? 'Cliente activo' : 'Cliente inactivo' }}
+
+  </div>
+
+  <div class="seccion">
+    <h3>Información personal y contacto</h3>
+
+    <div class="datos-grid">
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="card-outline"></ion-icon>
+        </div>
+
+        <div>
+          <small>{{ cliente.tipoIdentificacion }}</small>
+          <strong>{{ cliente.identificacion }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="call-outline"></ion-icon>
+        </div>
+
+        <div>
+          <small>Teléfono</small>
+          <strong>{{ cliente.telefono }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="mail-outline"></ion-icon>
+        </div>
+
+        <div>
+          <small>Correo electrónico</small>
+          <strong>{{ cliente.correo || 'No especificado' }}</strong>
+        </div>
+      </div>
+
+      <div class="dato">
+        <div class="dato-icono">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+
+        <div>
+          <small>Dirección</small>
+          <strong>{{ cliente.direccion || 'No especificada' }}</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="acciones">
+    <ion-button color="medium" fill="outline" (click)="cerrarDetalle()">
+      Cerrar
+    </ion-button>
+  </div>
+
+</div>

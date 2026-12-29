@@ -1,0 +1,52 @@
+
+<div class="contenedor-grafico">
+
+  <div class="encabezado-grafico">
+    <div>
+      <h2>{{ titulo }}</h2>
+      <p>{{ subtitulo }}</p>
+    </div>
+
+    <div class="etiqueta-grafico">
+      <span class="punto-verde"></span>
+      Ventas
+    </div>
+  </div>
+
+  <div class="area-grafico" *ngIf="datos.length > 0; else sinDatos">
+
+    <div class="barras">
+
+      <div class="grupo-barra" *ngFor="let dato of datos">
+
+        <div class="valor-barra">
+          {{ formatearValor(dato.valor) }}
+        </div>
+
+        <div class="contenedor-barra">
+          <div
+            class="barra"
+            [style.height.%]="obtenerAltura(dato.valor)"
+            [title]="formatearValor(dato.valor)">
+          </div>
+        </div>
+
+        <span class="etiqueta-barra">
+          {{ dato.etiqueta }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <ng-template #sinDatos>
+    <div class="estado-vacio">
+      <span class="icono-vacio">📊</span>
+      <h3>No hay información disponible</h3>
+      <p>Los datos del gráfico aparecerán cuando se carguen los reportes.</p>
+    </div>
+  </ng-template>
+
+</div>

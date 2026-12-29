@@ -1,13 +1,248 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>usuarios</ion-title>
+    <ion-title>
+      <div class="titulo-toolbar">
+        <ion-icon name="people-outline"></ion-icon>
+        Gestión de usuarios
+      </div>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">usuarios</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="contenedor-usuarios">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-pagina">
+
+      <div>
+        <span class="etiqueta-superior">ADMINISTRACIÓN</span>
+        <h1>Usuarios del sistema</h1>
+        <p>Administra los usuarios, roles y sucursales de FerreArmijos.</p>
+      </div>
+
+      <ion-button
+        class="boton-agregar"
+        (click)="abrirFormulario()">
+
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Nuevo usuario
+
+      </ion-button>
+
+    </div>
+
+    <!-- TARJETAS DE ROLES -->
+    <div class="tarjetas-roles">
+
+      <app-tarjeta-rol
+        rol="Gerente principal"
+        [cantidad]="cantidadPorRol.principal"
+        descripcion="Administración general">
+      </app-tarjeta-rol>
+
+      <app-tarjeta-rol
+        rol="Gerente de sucursal"
+        [cantidad]="cantidadPorRol.gerente"
+        descripcion="Gestión de sucursales">
+      </app-tarjeta-rol>
+
+      <app-tarjeta-rol
+        rol="Vendedor"
+        [cantidad]="cantidadPorRol.vendedor"
+        descripcion="Gestión de ventas">
+      </app-tarjeta-rol>
+
+      <app-tarjeta-rol
+        rol="Bodeguero"
+        [cantidad]="cantidadPorRol.bodeguero"
+        descripcion="Control de inventario">
+      </app-tarjeta-rol>
+
+    </div>
+
+    <!-- LISTADO -->
+    <div class="panel-usuarios">
+
+      <div class="encabezado-tabla">
+
+        <div>
+          <h2>Listado de usuarios</h2>
+          <p>Consulta y administra los usuarios registrados.</p>
+        </div>
+
+        <span class="contador">
+          {{ usuariosFiltrados.length }} usuarios
+        </span>
+
+      </div>
+
+      <!-- BUSCADOR -->
+      <div class="zona-busqueda">
+
+        <ion-searchbar
+          [(ngModel)]="busqueda"
+          placeholder="Buscar por nombre, correo, rol o sucursal..."
+          animated="true"
+          show-clear-button="focus">
+        </ion-searchbar>
+
+      </div>
+
+      <!-- TABLA -->
+      <div class="tabla-responsive">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Correo electrónico</th>
+              <th>Rol</th>
+              <th>Sucursal</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let usuario of usuariosFiltrados">
+
+              <td>
+                <div class="usuario-identidad">
+
+                  <div class="avatar">
+                    {{ usuario.nombres.charAt(0) }}
+                  </div>
+
+                  <div>
+                    <strong>
+                      {{ usuario.nombres }} {{ usuario.apellidos }}
+                    </strong>
+                    <small>Usuario del sistema</small>
+                  </div>
+
+                </div>
+              </td>
+
+              <td>{{ usuario.correo }}</td>
+
+              <td>
+                <span class="rol-etiqueta">
+                  {{ usuario.rol }}
+                </span>
+              </td>
+
+              <td>{{ usuario.sucursal }}</td>
+
+              <td>
+                <ion-badge
+                  [color]="usuario.estado ? 'success' : 'medium'">
+
+                  {{ usuario.estado ? 'Activo' : 'Inactivo' }}
+
+                </ion-badge>
+              </td>
+
+              <td>
+
+                <div class="acciones">
+
+                  <ion-button
+                    fill="clear"
+                    color="primary"
+                    title="Ver detalles"
+                    (click)="verDetalle(usuario)">
+
+                    <ion-icon name="eye-outline"></ion-icon>
+
+                  </ion-button>
+
+                  <ion-button
+                    fill="clear"
+                    color="warning"
+                    title="Editar usuario"
+                    (click)="editarUsuario(usuario)">
+
+                    <ion-icon name="create-outline"></ion-icon>
+
+                  </ion-button>
+
+                  <ion-button
+                    fill="clear"
+                    color="danger"
+                    title="Eliminar usuario"
+                    (click)="eliminarUsuario(usuario)">
+
+                    <ion-icon name="trash-outline"></ion-icon>
+
+                  </ion-button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+            <tr *ngIf="usuariosFiltrados.length === 0">
+
+              <td colspan="6">
+
+                <div class="sin-resultados">
+
+                  <ion-icon name="people-outline"></ion-icon>
+
+                  <h3>No hay usuarios registrados</h3>
+
+                  <p>Agrega un usuario o modifica tu búsqueda.</p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FORMULARIO DE USUARIO -->
+  <div class="capa-modal" *ngIf="mostrarFormulario">
+
+    <div class="contenido-modal">
+
+      <app-formulario-usuario
+        [usuario]="usuarioSeleccionado"
+        [modoEdicion]="!!usuarioSeleccionado"
+        (guardar)="guardarUsuario($event)"
+        (cancelar)="cancelarFormulario()">
+      </app-formulario-usuario>
+
+    </div>
+
+  </div>
+
+  <!-- DETALLE DE USUARIO -->
+  <div class="capa-modal" *ngIf="mostrarDetalle">
+
+    <div class="contenido-modal">
+
+      <app-detalle-usuario
+        [usuario]="usuarioSeleccionado"
+        (cerrar)="cerrarDetalle()">
+      </app-detalle-usuario>
+
+    </div>
+
+  </div>
+
 </ion-content>
