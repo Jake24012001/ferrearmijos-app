@@ -66,6 +66,12 @@ Abre en el teléfono `http://IP-DE-TU-PC:4200`. La app usa ese mismo host para c
 
 El login y los módulos principales de `Ionic_Gerencial` consumen la API; el backend y las rutas del frontend aplican permisos por rol. Reportes usa ventas guardadas. El panel de inicio aún muestra indicadores, actividad y alertas de ejemplo. La última verificación de ejecución no pudo llegar a PostgreSQL en `localhost:5432` (`ETIMEDOUT`), así que falta validar los flujos con la base activa. El backend ahora exige un `JWT_SECRET` privado de 32 caracteres o más al iniciar.
 
+### Productos activos e inactivos
+
+La pantalla **Gestión de productos** ofrece los filtros `Todos`, `Activo` e `Inactivo`. Para incluir productos inactivos, el frontend consulta `GET /api/productos?incluir_inactivos=1`; sin ese parámetro, la API conserva el filtro predeterminado y devuelve solo productos activos. Desactivar un producto cambia su estado a inactivo, no lo borra físicamente de la base de datos.
+
+**Pendiente:** aunque los productos inactivos ya aparecen en la lista, el endpoint actual de actualización solo permite editar productos activos. Para reactivar un producto desde la interfaz, se debe permitir su actualización en el backend o agregar una acción específica de reactivación.
+
 ## Estructura
 
 ```text
