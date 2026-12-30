@@ -28,6 +28,7 @@
           <input
             type="email"
             name="correo"
+            autocomplete="username"
             [(ngModel)]="correo"
             placeholder="nombre@ferrearmijos.com"
             required>
@@ -41,6 +42,7 @@
           <input
             type="password"
             name="contrasena"
+            autocomplete="current-password"
             [(ngModel)]="contrasena"
             placeholder="Ingresa tu contraseña"
             required>
@@ -51,8 +53,12 @@
         <span>Acceso seguro para personal autorizado</span>
       </div>
 
-      <button type="submit" class="boton-login">
-        Ingresar al sistema
+      @if (error) {
+        <p class="error-login" role="alert">{{ error }}</p>
+      }
+
+      <button type="submit" class="boton-login" [disabled]="cargando">
+        {{ cargando ? 'Ingresando...' : 'Ingresar al sistema' }}
         <ion-icon name="arrow-forward-outline"></ion-icon>
       </button>
 

@@ -1,6 +1,7 @@
 
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../Servicios/auth.service';
 
 import {
   IonMenu,
@@ -25,7 +26,8 @@ import {
   personOutline,
   businessOutline,
   barChartOutline,
-  settingsOutline
+  settingsOutline,
+  logOutOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -48,6 +50,8 @@ import {
   ]
 })
 export class MenuLateralComponent {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   constructor() {
     addIcons({
@@ -59,8 +63,14 @@ export class MenuLateralComponent {
       personOutline,
       businessOutline,
       barChartOutline,
-      settingsOutline
+      settingsOutline,
+      logOutOutline,
     });
+  }
+
+  cerrarSesion(): void {
+    this.auth.cerrarSesion();
+    void this.router.navigateByUrl('/login');
   }
 
 }

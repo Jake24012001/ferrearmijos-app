@@ -1,45 +1,76 @@
-<<<<<<< Updated upstream
-# Ferrearmijos-app
-Proyecto de Programacion Movil
-FerreArmijos es una aplicación orientada a la gestión y comercialización de productos ferreteros y materiales de construcción. Su objetivo es facilitar a los usuarios la consulta de productos, la gestión de compras y el acceso a la información de manera rápida y sencilla, mediante una interfaz intuitiva. El proyecto busca optimizar los procesos de venta y mejorar la experiencia de los clientes a través de herramientas tecnológicas.
-
-# Tecnologías utilizadas
-- Node.js: entorno de ejecución de JavaScript para el backend, si corresponde.
-- npm: administrador de paquetes y dependencias.
-- Git: sistema de control de versiones.
-- GitHub: plataforma de alojamiento y colaboración del código fuente.
-- Visual Studio Code: entorno de desarrollo.
-
-# Evidencias de la implementación
-Para demostrar la aplicación práctica se incorporarán capturas de pantalla de:
-- Repositorio creado en GitHub.
-- Estructura de ramas y commits.
-- Pull Request con su revisión.
-- Pipeline de GitHub Actions ejecutado correctamente.
-- Pruebas automatizadas.
-- Especificación funcional del inventario.
-- Tablero de GitHub Projects con tareas.
-- Aplicación Angular conectada a la API y a PostgreSQL.
-=======
 # FerreArmijos
 
-Backend: Node + Express + TypeScript + PostgreSQL (Sequelize)
-Frontend: Vite + React + TypeScript
+Aplicación para la gestión de ventas, productos, inventario, clientes, proveedores, sucursales y usuarios de FerreArmijos.
 
-## Backend
-1. Edita `Backend/.env` y pon tu contraseña de Postgres en DB_PASSWORD.
-2. En la carpeta Backend:
+## Aplicación principal
+
+`Ionic_Gerencial` es el frontend principal del proyecto. Está desarrollado con Angular e Ionic y contiene la interfaz gerencial que se continuará integrando con la API.
+
+`Ferrearmijosapp` es una interfaz anterior hecha con Vite y TypeScript. Se conserva como referencia, pero no es el frontend principal.
+
+## Tecnologías
+
+- Frontend principal: Angular, Ionic y TypeScript.
+- Backend: Node.js, Express y TypeScript.
+- Base de datos: PostgreSQL con Sequelize.
+- Aplicación móvil: Ionic y Capacitor.
+
+## Requisitos
+
+- Node.js y npm.
+- PostgreSQL instalado y activo.
+- Una base de datos PostgreSQL inicializada por el backend.
+
+## Configurar y ejecutar el backend
+
+1. En `Backend`, crea `.env` a partir de `.env.example` y configura las credenciales de PostgreSQL. Cambia también `JWT_SECRET` por una clave larga y privada.
+2. Instala dependencias y prepara los datos iniciales:
+
+   ```bash
+   cd Backend
    npm install
-   npm run admin     (crea la base, las tablas, el admin y productos de ejemplo)
-   npm run dev       (servidor en http://localhost:3000)
+   npm run admin
+   ```
 
-Admin: admin@ferrearmijos.com / admin123
+3. Inicia la API:
 
-## Frontend
-En la carpeta Frontend:
-   npm install
-   npm run dev       (app en http://localhost:5173)
+   ```bash
+   npm run dev
+   ```
 
-Para probar desde el celular: en Frontend/.env cambia localhost por la IP de tu PC
-(VITE_API_URL=http://192.168.x.x:3000/api) y abre http://192.168.x.x:5173 en el celular.
->>>>>>> Stashed changes
+La API queda disponible en `http://localhost:3000`. El endpoint raíz (`/`) devuelve un mensaje de estado.
+
+El comando `npm run admin` sincroniza las tablas y crea o actualiza los datos iniciales, incluido el usuario administrador `admin@ferrearmijos.com` con contraseña `admin123`. Cambia esa contraseña antes de usar el sistema fuera de desarrollo.
+
+## Ejecutar el frontend principal
+
+En otra terminal:
+
+```bash
+cd Ionic_Gerencial
+npm install
+npm start
+```
+
+Angular normalmente sirve la aplicación en `http://localhost:4200`.
+
+Para abrir esta misma interfaz desde un teléfono conectado a la misma red Wi-Fi, inicia Angular escuchando en la red local:
+
+```bash
+npm start -- --host 0.0.0.0
+```
+
+Abre en el teléfono `http://IP-DE-TU-PC:4200`. La app usa ese mismo host para intentar conectarse a la API en el puerto `3000`; permite esos puertos en el firewall de la PC si fuera necesario.
+
+## Estado actual
+
+El login de `Ionic_Gerencial` ya consume `/api/auth/login`, guarda el token y protege las rutas de la interfaz. Los permisos finos por rol y la conexión de los módulos con datos reales siguen pendientes: varias pantallas aún usan datos de demostración, que no persisten al recargar.
+
+## Estructura
+
+```text
+Backend/          API Express, modelos Sequelize y configuración PostgreSQL
+Ionic_Gerencial/  frontend principal Angular e Ionic
+Ferrearmijosapp/  frontend anterior con Vite y TypeScript
+postman/          archivos de apoyo para Postman
+```
