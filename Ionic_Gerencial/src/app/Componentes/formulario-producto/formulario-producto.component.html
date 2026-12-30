@@ -58,24 +58,8 @@
               interface="popover"
               required>
 
-              <ion-select-option value="Herramientas">
-                Herramientas
-              </ion-select-option>
-
-              <ion-select-option value="Construcción">
-                Construcción
-              </ion-select-option>
-
-              <ion-select-option value="Pinturas">
-                Pinturas
-              </ion-select-option>
-
-              <ion-select-option value="Electricidad">
-                Electricidad
-              </ion-select-option>
-
-              <ion-select-option value="Plomería">
-                Plomería
+              <ion-select-option *ngFor="let categoria of categorias" [value]="categoria.nombre">
+                {{ categoria.nombre }}
               </ion-select-option>
 
             </ion-select>
@@ -89,7 +73,7 @@
               [(ngModel)]="formulario.precio"
               name="precio"
               type="number"
-              min="0"
+              min="0.01"
               placeholder="0.00"
               required>
             </ion-input>
@@ -106,9 +90,11 @@
               min="0"
               step="1"
               placeholder="Cantidad disponible"
+              [disabled]="!!producto"
               required>
             </ion-input>
           </ion-item>
+          <small *ngIf="producto">Las existencias se administran desde el módulo Inventario.</small>
         </div>
 
         <div class="campo">

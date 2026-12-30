@@ -47,9 +47,13 @@
     <app-formulario-producto
       *ngIf="mostrarFormulario"
       [producto]="productoEditar"
+      [categorias]="categorias"
       (guardar)="guardarProducto($event)"
       (cancelar)="cancelarFormulario()">
     </app-formulario-producto>
+
+    <div *ngIf="mensajeError" class="mensaje-error" role="alert">{{ mensajeError }}</div>
+    <div *ngIf="mensajeEstado" class="mensaje-estado" role="status">{{ mensajeEstado }}</div>
 
     <!-- LISTADO DE PRODUCTOS -->
     <div *ngIf="!mostrarFormulario && !mostrarDetalle">
@@ -63,7 +67,7 @@
       <!-- FILTROS -->
       <app-filtros
         [etiqueta]="'Estado del producto'"
-        [opciones]="['Todos', 'Activo', 'Inactivo']"
+        [opciones]="['Todos', 'Activo']"
         [valorSeleccionado]="estadoSeleccionado"
         (filtroChange)="filtrarProductos($event)">
       </app-filtros>
@@ -88,7 +92,12 @@
       </div>
 
       <!-- TABLA -->
+      <div *ngIf="cargando" class="mensaje-inicial">Cargando productos...</div>
+      <div *ngIf="!cargando && productosFiltrados.length === 0" class="mensaje-inicial">
+        No hay productos para mostrar.
+      </div>
       <app-tabla-datos
+        *ngIf="!cargando && productosFiltrados.length > 0"
         titulo="Inventario de productos"
         [datos]="productosFiltrados"
         (ver)="verProducto($event)"
@@ -116,11 +125,11 @@
 
   </div>
   <!-- Ventana emergente para confirmar eliminación -->
-<div class="modal-eliminar" *ngIf="mostrarConfirmacionEliminar">
+<div class="modal-eliminar" *ngIf="mostrandoConfirmacion">
 
   <div class="fondo-modal" (click)="cancelarEliminar()"></div>
 
-  <div class="contenido-modal">
+    <div class="contenido-modal">
 
     <div class="icono-advertencia">
       <ion-icon name="trash-outline"></ion-icon>
@@ -148,9 +157,10 @@
 
       <ion-button
         color="danger"
+        [disabled]="guardando"
         (click)="confirmarEliminar()">
         <ion-icon name="trash-outline" slot="start"></ion-icon>
-        Sí, eliminar
+        {{ guardando ? 'Desactivando...' : 'Sí, desactivar' }}
       </ion-button>
 
     </div>

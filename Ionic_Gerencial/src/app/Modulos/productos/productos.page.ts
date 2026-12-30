@@ -1,30 +1,32 @@
-import { Component } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { trashOutline } from 'ionicons/icons';
-import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonIcon,
-  IonButton
-} from '@ionic/angular';
-
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonIcon, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { cubeOutline, addOutline } from 'ionicons/icons';
+import { addOutline, cubeOutline, trashOutline } from 'ionicons/icons';
+import { firstValueFrom } from 'rxjs';
 
 import { BuscadorComponent } from '../../Componentes/buscador/buscador.component';
 import { FiltrosComponent } from '../../Componentes/filtros/filtros.component';
 import { DetalleProductoComponent } from '../../Componentes/detalle-producto/detalle-producto.component';
 import {
   FormularioProductoComponent,
-  ProductoFormulario
+  ProductoFormulario,
 } from '../../Componentes/formulario-producto/formulario-producto.component';
-
+import { FilaTabla, TablaDatosComponent } from '../../Componentes/tabla-datos/tabla-datos.component';
 import {
-  TablaDatosComponent,
-  FilaTabla
-} from '../../Componentes/tabla-datos/tabla-datos.component';
+  CategoriaApi,
+  GuardarProductoApi,
+  ProductoApi,
+  ProductosService,
+} from '../../Servicios/productos.service';
+
+interface ProductoFila extends FilaTabla {
+  id: number;
+  categoriaId: number;
+  precioNumerico: number;
+  activo: boolean;
+}
 
 @Component({
   selector: 'app-productos',
@@ -38,76 +40,48 @@ import {
     IonTitle,
     IonContent,
     IonIcon,
+    IonButton,
     BuscadorComponent,
     FiltrosComponent,
     TablaDatosComponent,
     FormularioProductoComponent,
     DetalleProductoComponent,
-    IonButton,
-    IonIcon
-  ]
+  ],
 })
-export class ProductosPage {
-
-  terminoBusqueda: string = '';
-  estadoSeleccionado: string = 'Todos';
-
+export class ProductosPage implements OnInit {
+  terminoBusqueda = '';
+  estadoSeleccionado = 'Todos';
   mostrarFormulario = false;
+  mostrarDetalle = false;
+  cargando = false;
+  guardando = false;
+  mostrandoConfirmacion = false;
+  mensajeError = '';
+  mensajeEstado = '';
   productoEditar: ProductoFormulario | null = null;
- mostrarDetalle = false;
-productoSeleccionado: FilaTabla | null = null;
-  productosPrueba: FilaTabla[] = [
-    {
-      codigo: 'PR001',
-      nombre: 'Taladro eléctrico',
-      categoria: 'Herramientas',
-      descripcion: 'Taladro eléctrico para trabajos de construcción.',
-      stock: 15,
-      precio: '$45.00',
-      estado: 'Activo'
-    },
-    {
-      codigo: 'PR002',
-      nombre: 'Destornillador',
-      categoria: 'Herramientas',
-      descripcion: 'Destornillador manual.',
-      stock: 8,
-      precio: '$5.50',
-      estado: 'Activo'
-    },
-    {
-      codigo: 'PR003',
-      nombre: 'Martillo',
-      categoria: 'Construcción',
-      descripcion: 'Martillo para trabajos generales.',
-      stock: 0,
-      precio: '$12.00',
-      estado: 'Inactivo'
-    },
-    {
-      codigo: 'PR004',
-      nombre: 'Sierra eléctrica',
-      categoria: 'Herramientas',
-      descripcion: 'Sierra eléctrica para cortes.',
-      stock: 12,
-      precio: '$65.00',
-      estado: 'Activo'
-    },
-    {
-      codigo: 'PR005',
-      nombre: 'Pintura blanca',
-      categoria: 'Pinturas',
-      descripcion: 'Pintura blanca para interiores.',
-      stock: 20,
-      precio: '$18.00',
-      estado: 'Inactivo'
-    }
-  ];
+  productoSeleccionado: ProductoFila | null = null;
+  productoEliminar: ProductoFila | null = null;
+  productos: ProductoFila[] = [];
+  categorias: CategoriaApi[] = [];
 
-  constructor() {
-    addIcons({
-      cubeOutline,
-      addOutline
+  constructor(private readonly servicio: ProductosService) {
+    addIcons({ cubeOutline, addOutline, trashOutline });
+  }
+
+  ngOnInit(): void {
+    void this.cargarDatos();
+  }
+
+  get productosFiltrados(): ProductoFila[] {
+    const texto = this.terminoBusqueda.trim().toLowerCase();
+    return this.productos.filter((producto) => {
+      const coincideTexto =
+        String(producto['nombre']).toLowerCase().includes(texto) ||
+        String(producto['codigo']).toLowerCase().includes(texto);
+      const coincideEstado =
+        this.estadoSeleccionado === 'Todos' ||
+        String(producto['estado']).toLowerCase() === this.estadoSeleccionado.toLowerCase();
+      return coincideTexto && coincideEstado;
     });
   }
 
@@ -119,117 +93,170 @@ productoSeleccionado: FilaTabla | null = null;
     this.estadoSeleccionado = estado;
   }
 
-  get productosFiltrados(): FilaTabla[] {
-    return this.productosPrueba.filter(producto => {
-
-      const texto = this.terminoBusqueda.trim().toLowerCase();
-
-      const coincideBusqueda =
-        String(producto['nombre'] ?? '').toLowerCase().includes(texto) ||
-        String(producto['codigo'] ?? '').toLowerCase().includes(texto);
-
-      const coincideEstado =
-        this.estadoSeleccionado === 'Todos' ||
-        String(producto['estado'] ?? '').toLowerCase() ===
-        this.estadoSeleccionado.toLowerCase();
-
-      return coincideBusqueda && coincideEstado;
-    });
+  verProducto(fila: FilaTabla): void {
+    this.productoSeleccionado = fila as ProductoFila;
+    this.mostrarDetalle = true;
   }
-verProducto(producto: FilaTabla): void {
-  this.productoSeleccionado = producto;
-  this.mostrarDetalle = true;
-}
 
-cerrarDetalle(): void {
-  this.mostrarDetalle = false;
-  this.productoSeleccionado = null;
-}
+  cerrarDetalle(): void {
+    this.mostrarDetalle = false;
+    this.productoSeleccionado = null;
+  }
 
   nuevoProducto(): void {
+    this.mensajeError = '';
     this.productoEditar = null;
     this.mostrarFormulario = true;
   }
 
-  editarProducto(producto: FilaTabla): void {
+  editarProducto(fila: FilaTabla): void {
+    const producto = fila as ProductoFila;
+    this.mensajeError = '';
     this.productoEditar = {
-      codigo: String(producto['codigo'] ?? ''),
-      nombre: String(producto['nombre'] ?? ''),
-      categoria: String(producto['categoria'] ?? ''),
+      id: producto.id,
+      categoriaId: producto.categoriaId,
+      codigo: String(producto['codigo']),
+      nombre: String(producto['nombre']),
+      categoria: String(producto['categoria']),
       descripcion: String(producto['descripcion'] ?? ''),
-      precio: Number(
-        String(producto['precio'] ?? 0).replace('$', '')
-      ),
+      precio: producto.precioNumerico,
       stock: Number(producto['stock'] ?? 0),
-      estado: String(producto['estado'] ?? 'Activo')
+      estado: producto.activo ? 'Activo' : 'Inactivo',
     };
-
     this.mostrarFormulario = true;
   }
 
-  guardarProducto(producto: ProductoFormulario): void {
-
-    const indice = this.productosPrueba.findIndex(
-      p => p['codigo'] === this.productoEditar?.codigo
-    );
-
-    const nuevoRegistro: FilaTabla = {
-      ...producto,
-      precio: `$${Number(producto.precio).toFixed(2)}`
-    };
-
-    if (this.productoEditar && indice !== -1) {
-
-      this.productosPrueba = this.productosPrueba.map((p, i) =>
-        i === indice ? nuevoRegistro : p
-      );
-
-    } else {
-
-      const existe = this.productosPrueba.some(
-        p => p['codigo'] === producto.codigo
-      );
-
-      if (existe) {
-        alert('Ya existe un producto con ese código.');
-        return;
-      }
-
-      this.productosPrueba = [
-        ...this.productosPrueba,
-        nuevoRegistro
-      ];
+  async guardarProducto(formulario: ProductoFormulario): Promise<void> {
+    const categoria = this.categorias.find((item) => item.nombre === formulario.categoria);
+    const categoriaId = formulario.categoriaId ?? categoria?.id;
+    if (!categoriaId) {
+      this.mensajeError = 'Selecciona una categoría válida.';
+      return;
     }
 
-    this.cancelarFormulario();
+    const datos: GuardarProductoApi = {
+      codigo: formulario.codigo.trim(),
+      nombre: formulario.nombre.trim(),
+      descripcion: formulario.descripcion.trim(),
+      categoria_id: categoriaId,
+      precio_venta: Number(formulario.precio),
+      stock: Number(formulario.stock),
+      activo: formulario.estado === 'Activo',
+    };
+
+    this.guardando = true;
+    this.mensajeError = '';
+    try {
+      if (formulario.id) {
+        await firstValueFrom(this.servicio.actualizar(formulario.id, datos));
+      } else {
+        await firstValueFrom(this.servicio.crear(datos));
+      }
+      this.cancelarFormulario();
+      await this.cargarProductos();
+      this.mensajeEstado = formulario.id ? 'Producto actualizado.' : 'Producto creado.';
+    } catch (error: unknown) {
+      this.mensajeError = this.mensajeDe(error, 'No se pudo guardar el producto.');
+    } finally {
+      this.guardando = false;
+    }
   }
-mostrarConfirmacionEliminar = false;
-productoEliminar: FilaTabla | null = null;
-  eliminarProducto(producto: FilaTabla): void {
-  this.productoEliminar = producto;
-  this.mostrarConfirmacionEliminar = true;
-}
 
-cancelarEliminar(): void {
-  this.mostrarConfirmacionEliminar = false;
-  this.productoEliminar = null;
-}
+  eliminarProducto(fila: FilaTabla): void {
+    this.productoEliminar = fila as ProductoFila;
+    this.mostrandoConfirmacion = true;
+  }
 
-confirmarEliminar(): void {
-  if (!this.productoEliminar) return;
+  cancelarEliminar(): void {
+    this.productoEliminar = null;
+    this.mostrandoConfirmacion = false;
+  }
 
-  const codigo = this.productoEliminar['codigo'];
+  async confirmarEliminar(): Promise<void> {
+    const producto = this.productoEliminar;
+    if (!producto) return;
 
-  this.productosPrueba = this.productosPrueba.filter(
-    producto => producto['codigo'] !== codigo
-  );
-
-  this.cancelarEliminar();
-}
+    this.guardando = true;
+    this.mensajeError = '';
+    try {
+      await firstValueFrom(this.servicio.desactivar(producto.id));
+      this.cancelarEliminar();
+      await this.cargarProductos();
+      this.mensajeEstado = 'Producto desactivado.';
+    } catch (error: unknown) {
+      this.mensajeError = this.mensajeDe(error, 'No se pudo desactivar el producto.');
+    } finally {
+      this.guardando = false;
+    }
+  }
 
   cancelarFormulario(): void {
     this.mostrarFormulario = false;
     this.productoEditar = null;
+    this.mensajeError = '';
   }
 
+  private async cargarDatos(): Promise<void> {
+    this.cargando = true;
+    this.mensajeError = '';
+    try {
+      this.categorias = await firstValueFrom(this.servicio.listarCategorias());
+      await this.cargarProductos();
+      const sucursalId = Number(localStorage.getItem('sucursalId')) ||
+        Number(this.usuarioSucursalId());
+      if (sucursalId > 0) {
+        const inventario = await firstValueFrom(this.servicio.listarInventario(sucursalId));
+        const existencias = new Map(inventario.map((item) => [item.producto_id, item.stock]));
+        this.productos = this.productos.map((producto) => ({
+          ...producto,
+          stock: existencias.get(producto.id) ?? 0,
+        }));
+      }
+    } catch (error: unknown) {
+      this.mensajeError = this.mensajeDe(error, 'No se pudieron cargar los productos.');
+    } finally {
+      this.cargando = false;
+    }
+  }
+
+  private async cargarProductos(): Promise<void> {
+    const productos = await firstValueFrom(this.servicio.listar());
+    this.productos = productos.map((producto) => this.aFila(producto));
+  }
+
+  private aFila(producto: ProductoApi): ProductoFila {
+    const categoria = this.categorias.find((item) => item.id === producto.categoria_id);
+    const precio = Number(producto.precio_venta) || 0;
+    return {
+      id: producto.id,
+      categoriaId: producto.categoria_id,
+      precioNumerico: precio,
+      activo: producto.activo,
+      codigo: producto.codigo,
+      nombre: producto.nombre,
+      categoria: categoria?.nombre ?? `Categoría ${producto.categoria_id}`,
+      descripcion: producto.descripcion ?? '',
+      stock: '—',
+      precio: `$${precio.toFixed(2)}`,
+      estado: producto.activo ? 'Activo' : 'Inactivo',
+    };
+  }
+
+  private usuarioSucursalId(): number | null {
+    try {
+      const usuario = JSON.parse(localStorage.getItem('usuario') ?? 'null');
+      return typeof usuario?.sucursal_id === 'number' ? usuario.sucursal_id : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private mensajeDe(error: unknown, predeterminado: string): string {
+    if (error instanceof HttpErrorResponse) {
+      return error.error?.error || (error.status === 0
+        ? 'No se pudo conectar con la API. Revisa que el backend esté activo.'
+        : predeterminado);
+    }
+    return error instanceof Error ? error.message : predeterminado;
+  }
 }

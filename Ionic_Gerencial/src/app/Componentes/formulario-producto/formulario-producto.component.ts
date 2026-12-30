@@ -21,6 +21,8 @@ import { addIcons } from 'ionicons';
 import { checkmarkOutline, closeOutline } from 'ionicons/icons';
 
 export interface ProductoFormulario {
+  id?: number;
+  categoriaId?: number;
   codigo: string;
   nombre: string;
   categoria: string;
@@ -59,6 +61,8 @@ export class FormularioProductoComponent implements OnChanges {
   @Output() guardar = new EventEmitter<ProductoFormulario>();
   @Output() cancelar = new EventEmitter<void>();
 
+  @Input() categorias: { id: number; nombre: string }[] = [];
+
   formulario: ProductoFormulario = this.formularioVacio();
 
   constructor() {
@@ -94,7 +98,7 @@ export class FormularioProductoComponent implements OnChanges {
       !this.formulario.nombre.trim() ||
       !this.formulario.categoria ||
       this.formulario.precio === null ||
-      this.formulario.precio < 0 ||
+      this.formulario.precio <= 0 ||
       this.formulario.stock === null ||
       this.formulario.stock < 0
     ) {

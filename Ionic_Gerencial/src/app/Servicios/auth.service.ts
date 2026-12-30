@@ -42,6 +42,16 @@ export class AuthService {
     localStorage.removeItem('usuario');
   }
 
+  obtenerUsuarioActual(): UsuarioSesion | null {
+    const usuario = localStorage.getItem('usuario');
+    if (!usuario) return null;
+    try {
+      return JSON.parse(usuario) as UsuarioSesion;
+    } catch {
+      return null;
+    }
+  }
+
   tieneSesionValida(): boolean {
     const token = localStorage.getItem('token');
     if (!token) return false;
