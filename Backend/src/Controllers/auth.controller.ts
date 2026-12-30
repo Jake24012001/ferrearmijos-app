@@ -27,7 +27,12 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
     // Generar el Token JWT con los datos de tu nueva estructura
     const token = jwt.sign(
-      { id: usuario.id, email: usuario.email, rol_id: usuario.rol_id },
+      {
+        id: usuario.id,
+        email: usuario.email,
+        rol_id: usuario.rol_id,
+        sucursal_id: usuario.sucursal_id ?? null,
+      },
       obtenerSecreto(),
       { expiresIn: "8h" },
     );

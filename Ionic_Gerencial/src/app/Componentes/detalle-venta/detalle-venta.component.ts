@@ -52,17 +52,17 @@ export class DetalleVentaComponent {
   }
 
   get subtotal(): number {
-    return this.venta?.productos.reduce(
+    return this.venta?.subtotalRegistrado ?? this.venta?.productos.reduce(
       (total, p) => total + p.cantidad * p.precio, 0
     ) ?? 0;
   }
 
   get iva(): number {
-    return this.subtotal * 0.15;
+    return this.venta?.ivaRegistrado ?? this.subtotal * 0.15;
   }
 
   get total(): number {
-    return this.subtotal + this.iva;
+    return this.venta?.totalRegistrado ?? this.subtotal + this.iva;
   }
 
   cerrarDetalle(): void {

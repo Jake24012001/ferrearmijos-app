@@ -129,6 +129,7 @@ export interface JwtPayload {
   id: number;
   email: string;
   rol_id: number;
+  sucursal_id?: number | null;
 }
 
 export interface Resultado {

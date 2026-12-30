@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { obtenerInventarioPorSucursal, obtenerStockBajo } from '../Controllers/inventario.controller';
-import { verificarToken } from '../Middleware/auth.middleware';
+import { ajustarInventario, obtenerInventarioPorSucursal, obtenerStockBajo } from '../Controllers/inventario.controller';
+import { permitirRoles, verificarToken } from '../Middleware/auth.middleware';
 
 const router = Router();
 
@@ -9,5 +9,6 @@ router.get('/', verificarToken, obtenerInventarioPorSucursal);
 
 // GET /api/inventario/stock-bajo
 router.get('/stock-bajo', verificarToken, obtenerStockBajo);
+router.post('/ajustes', verificarToken, permitirRoles(1, 3), ajustarInventario);
 
 export default router;

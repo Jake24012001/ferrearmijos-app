@@ -25,12 +25,19 @@ import {
 } from 'ionicons/icons';
 
 export interface ProductoVenta {
+  productoId: number;
   nombre: string;
   cantidad: number;
   precio: number;
+  stock?: number;
 }
 
 export interface VentaFormulario {
+  id?: number;
+  totalRegistrado?: number;
+  subtotalRegistrado?: number;
+  ivaRegistrado?: number;
+  clienteId?: number;
   numero: string;
   fecha: string;
   cliente: string;
@@ -65,6 +72,11 @@ export class FormularioVentaComponent {
   @Output() guardar = new EventEmitter<VentaFormulario>();
   @Output() cancelar = new EventEmitter<void>();
 
+  @Input() productosDisponibles: ProductoVenta[] = [];
+  @Input() clientesDisponibles: Array<{ id: number; nombre: string }> = [];
+  @Input() vendedorActual = '';
+  @Input() sucursalActual = '';
+
   formulario: VentaFormulario = this.nuevaVenta();
 
   constructor() {
@@ -92,14 +104,13 @@ export class FormularioVentaComponent {
 
   nuevaVenta(): VentaFormulario {
     return {
+      clienteId: 1,
       numero: '',
       fecha: new Date().toISOString().slice(0, 10),
       cliente: '',
       vendedor: '',
       sucursal: '',
-      productos: [
-        { nombre: '', cantidad: 1, precio: 0 }
-      ],
+      productos: [{ productoId: 0, nombre: '', cantidad: 1, precio: 0 }],
       metodoPago: '',
       estado: 'Completada'
     };
@@ -107,10 +118,18 @@ export class FormularioVentaComponent {
 
   agregarProducto(): void {
     this.formulario.productos.push({
+      productoId: 0,
       nombre: '',
       cantidad: 1,
       precio: 0
     });
+  }
+
+  seleccionarProducto(linea: ProductoVenta, productoId: number): void {
+    const disponible = this.productosDisponibles.find((p) => p.productoId === Number(productoId));
+    linea.productoId = disponible?.productoId ?? 0;
+    linea.nombre = disponible?.nombre ?? '';
+    linea.precio = disponible?.precio ?? 0;
   }
 
   eliminarProducto(indice: number): void {
@@ -135,15 +154,11 @@ export class FormularioVentaComponent {
 
   enviarFormulario(): void {
     const productosValidos = this.formulario.productos.every(
-      p => p.nombre.trim() && p.cantidad > 0 && p.precio >= 0
+      p => p.productoId > 0 && Number.isInteger(Number(p.cantidad)) && p.cantidad > 0
     );
 
     if (
-      !this.formulario.numero.trim() ||
-      !this.formulario.fecha ||
-      !this.formulario.cliente.trim() ||
-      !this.formulario.vendedor.trim() ||
-      !this.formulario.sucursal ||
+      !this.formulario.clienteId ||
       !this.formulario.metodoPago ||
       !productosValidos
     ) {
@@ -152,6 +167,9 @@ export class FormularioVentaComponent {
 
     this.guardar.emit({
       ...this.formulario,
+      vendedor: this.vendedorActual,
+      sucursal: this.sucursalActual,
+      cliente: this.clientesDisponibles.find((c) => c.id === this.formulario.clienteId)?.nombre ?? '',
       productos: this.formulario.productos.map(p => ({ ...p }))
     });
   }

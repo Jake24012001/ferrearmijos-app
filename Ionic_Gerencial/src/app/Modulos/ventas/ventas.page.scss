@@ -282,3 +282,7 @@ ion-toolbar {
     padding: 12px;
   }
 }
+.ventas-error, .ventas-mensaje, .ventas-cargando { margin: 12px 0; padding: 13px 16px; border-radius: 10px; }
+.ventas-error { background: #fef2f2; color: #b91c1c; }
+.ventas-mensaje { background: #ecfdf5; color: #166534; }
+.ventas-cargando { color: #64748b; }

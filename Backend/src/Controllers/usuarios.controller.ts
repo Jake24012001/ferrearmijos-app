@@ -29,7 +29,12 @@ export async function login(req: Request, res: Response): Promise<void> {
     if (!usuario || !ok) throw new ErrorNegocio('Correo o contraseña incorrectos', 401);
 
     const token = jwt.sign(
-      { id: usuario.id, email: usuario.email, rol_id: usuario.rol_id },
+      {
+        id: usuario.id,
+        email: usuario.email,
+        rol_id: usuario.rol_id,
+        sucursal_id: usuario.sucursal_id ?? null,
+      },
       obtenerSecreto(),
       { expiresIn: '8h' }
     );

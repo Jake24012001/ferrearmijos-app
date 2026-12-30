@@ -197,7 +197,17 @@ export async function productosConStockBajo() {
 export async function obtenerPedidos(req: Request, res: Response) {
   try {
     const pedidos = await Pedido.findAll({
-      include: ['cliente', 'sucursal'],
+      where: req.usuario?.rol_id === 1 ? undefined : { sucursal_id: req.usuario?.sucursal_id },
+      include: [
+        'cliente',
+        'sucursal',
+        'usuario',
+        {
+          model: DetalleVenta,
+          as: 'detalles',
+          include: [{ model: Producto, as: 'producto', attributes: ['id', 'codigo', 'nombre'] }],
+        },
+      ],
       order: [['created_at', 'DESC']],
     });
     return res.json(pedidos);

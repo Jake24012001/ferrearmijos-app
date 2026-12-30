@@ -34,7 +34,8 @@ export class InventarioService {
   /**
    * Productos con stock bajo
    */
-  static async obtenerStockBajo() {
+  static async obtenerStockBajo(sucursalId?: number) {
+    const filtroSucursal = sucursalId === undefined ? '' : 'AND i.sucursal_id = :sucursalId';
     const query = `
       SELECT
         i.id,
@@ -53,10 +54,12 @@ export class InventarioService {
       LEFT JOIN sucursales s
         ON s.id = i.sucursal_id
       WHERE i.stock <= i.stock_minimo
+        ${filtroSucursal}
       ORDER BY i.stock ASC;
     `;
 
     return await sequelize.query(query, {
+      replacements: sucursalId === undefined ? {} : { sucursalId },
       type: QueryTypes.SELECT,
     });
   }

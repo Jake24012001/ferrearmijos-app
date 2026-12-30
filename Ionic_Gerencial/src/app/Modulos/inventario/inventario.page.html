@@ -1,13 +1,87 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>inventario</ion-title>
+    <ion-title>Inventario</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">inventario</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <main class="inventario-pagina">
+    <header class="inventario-encabezado">
+      <div>
+        <span>CONTROL DE EXISTENCIAS</span>
+        <h1>Inventario por sucursal</h1>
+        <p>Consulta existencias y registra entradas o salidas con su motivo.</p>
+      </div>
+      <ion-button fill="outline" (click)="cargar()">Actualizar</ion-button>
+    </header>
+
+    <ion-item class="buscador-inventario">
+      <ion-label position="stacked">Buscar producto</ion-label>
+      <ion-input [(ngModel)]="busqueda" placeholder="Nombre o código"></ion-input>
+    </ion-item>
+
+    @if (error) { <p class="inventario-error" role="alert">{{ error }}</p> }
+    @if (mensaje) { <p class="inventario-mensaje" role="status">{{ mensaje }}</p> }
+    @if (cargando) { <p class="inventario-vacio">Cargando inventario...</p> }
+
+    @if (!cargando && registrosFiltrados.length) {
+      <div class="inventario-tabla-contenedor">
+        <table class="inventario-tabla">
+          <thead>
+            <tr><th>Código</th><th>Producto</th><th>Existencias</th><th>Mínimo</th><th>Estado</th><th>Movimiento</th></tr>
+          </thead>
+          <tbody>
+            @for (registro of registrosFiltrados; track registro.id) {
+              <tr>
+                <td>{{ registro.codigo }}</td>
+                <td>{{ registro.nombre }}</td>
+                <td><strong>{{ registro.stock }}</strong></td>
+                <td>{{ registro.stock_minimo }}</td>
+                <td>
+                  @if (stockBajo.has(registro.producto_id)) {
+                    <ion-badge color="warning"><ion-icon name="alert-circle-outline"></ion-icon> Bajo</ion-badge>
+                  } @else {
+                    <ion-badge color="success">Normal</ion-badge>
+                  }
+                </td>
+                <td><ion-button size="small" fill="outline" (click)="abrirAjuste(registro)">Registrar</ion-button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!cargando && !error) {
+      <p class="inventario-vacio">No hay existencias que coincidan con la búsqueda.</p>
+    }
+
+    @if (mostrarAjuste) {
+      <section class="ajuste-inventario" aria-label="Registrar movimiento de inventario">
+        <div>
+          <h2>Registrar movimiento</h2>
+          <p>{{ productoSeleccionadoNombre }}</p>
+        </div>
+        <ion-item>
+          <ion-label position="stacked">Tipo</ion-label>
+          <ion-select [(ngModel)]="tipo">
+            <ion-select-option value="entrada">Entrada</ion-select-option>
+            <ion-select-option value="salida">Salida</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Cantidad</ion-label>
+          <ion-input type="number" min="1" step="1" [(ngModel)]="cantidad"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Motivo</ion-label>
+          <ion-input [(ngModel)]="motivo" placeholder="Ej. Recepción de proveedor"></ion-input>
+        </ion-item>
+        <div class="ajuste-acciones">
+          <ion-button fill="outline" color="medium" (click)="mostrarAjuste = false">Cancelar</ion-button>
+          <ion-button color="success" [disabled]="guardando" (click)="guardarAjuste()">
+            {{ guardando ? 'Guardando...' : 'Guardar movimiento' }}
+          </ion-button>
+        </div>
+      </section>
+    }
+  </main>
 </ion-content>

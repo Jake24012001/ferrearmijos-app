@@ -27,6 +27,10 @@
 
     </div>
 
+    @if (error) { <p class="ventas-error" role="alert">{{ error }}</p> }
+    @if (mensaje) { <p class="ventas-mensaje" role="status">{{ mensaje }}</p> }
+    @if (cargando) { <p class="ventas-cargando">Cargando ventas...</p> }
+
     <!-- INDICADORES -->
     <div class="indicadores">
 
@@ -71,6 +75,10 @@
 
         <app-formulario-venta
           [venta]="ventaSeleccionada"
+          [productosDisponibles]="productosDisponibles"
+          [clientesDisponibles]="clientesDisponibles"
+          [vendedorActual]="vendedorActual"
+          [sucursalActual]="sucursalActual"
           (guardar)="guardarVenta($event)"
           (cancelar)="cancelarFormulario()">
         </app-formulario-venta>
@@ -94,7 +102,7 @@
     }
 
     <!-- HISTORIAL DE VENTAS -->
-    @if (!mostrarFormulario && !mostrarDetalle) {
+    @if (!mostrarFormulario && !mostrarDetalle && !cargando) {
 
       <div class="contenedor-tabla">
 
@@ -212,30 +220,6 @@
                         (click)="verDetalle(venta)">
 
                         <ion-icon name="eye-outline"></ion-icon>
-
-                      </ion-button>
-
-                      <!-- EDITAR -->
-                      <ion-button
-                        fill="clear"
-                        color="success"
-                        size="small"
-                        title="Editar venta"
-                        (click)="editarVenta(venta)">
-
-                        <ion-icon name="create-outline"></ion-icon>
-
-                      </ion-button>
-
-                      <!-- ELIMINAR -->
-                      <ion-button
-                        fill="clear"
-                        color="danger"
-                        size="small"
-                        title="Eliminar venta"
-                        (click)="eliminarVenta(venta)">
-
-                        <ion-icon name="trash-outline"></ion-icon>
 
                       </ion-button>
 

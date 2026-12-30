@@ -18,11 +18,24 @@ router.get('/', verificarToken, obtenerPedidos);
 router.post('/', verificarToken, permitirRoles(1, 2), async (req: Request, res: Response) => {
   try {
     // Extraemos los datos necesarios alineados con la base de datos de Ferrearmijos
-    const { usuarioId, sucursalId, items, clienteId, metodoPago, observaciones } = req.body;
+    const { sucursalId: sucursalSolicitada, items, clienteId, metodoPago, observaciones } = req.body;
+    const usuarioId = req.usuario!.id;
+    const sucursalId = req.usuario!.rol_id === 1 && sucursalSolicitada
+      ? Number(sucursalSolicitada)
+      : Number(req.usuario!.sucursal_id);
 
     // Validaciones básicas de entrada
-    if (!usuarioId || !sucursalId || !items || !Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({ error: 'Faltan datos obligatorios (usuarioId, sucursalId, items)' });
+    if (!sucursalId || !items || !Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ error: 'La cuenta debe tener sucursal asignada y la venta requiere productos' });
+    }
+    if (items.some((item) => !Number.isInteger(Number(item.productoId)) ||
+      Number(item.productoId) < 1 || !Number.isInteger(Number(item.cantidad)) || Number(item.cantidad) < 1)) {
+      return res.status(400).json({ error: 'Cada producto requiere un ID válido y una cantidad entera mayor a cero' });
+    }
+    const metodosValidos = ['efectivo', 'tarjeta', 'transferencia', 'credito'];
+    const metodoNormalizado = String(metodoPago || 'efectivo').toLowerCase();
+    if (!metodosValidos.includes(metodoNormalizado)) {
+      return res.status(400).json({ error: 'Método de pago inválido' });
     }
 
     const pedidoId = await registrarVenta(
@@ -30,7 +43,7 @@ router.post('/', verificarToken, permitirRoles(1, 2), async (req: Request, res: 
       Number(sucursalId),
       items,
       clienteId ? Number(clienteId) : 1, // Por defecto Consumidor Final (ID 1)
-      metodoPago || 'efectivo',
+      metodoNormalizado as 'efectivo' | 'tarjeta' | 'transferencia' | 'credito',
       observaciones
     );
 
