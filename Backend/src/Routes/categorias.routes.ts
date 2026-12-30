@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { obtenerCategorias, crearCategoria } from '../Controllers/categorias.controller';
-import { verificarToken } from '../Middleware/auth.middleware';
+import { permitirRoles, verificarToken } from '../Middleware/auth.middleware';
 
 const router = Router();
 
@@ -8,6 +8,6 @@ const router = Router();
 router.get('/', verificarToken, obtenerCategorias);
 
 // POST /api/categorias - Crear categoría
-router.post('/', verificarToken, crearCategoria);
+router.post('/', verificarToken, permitirRoles(1, 3), crearCategoria);
 
 export default router;

@@ -9,6 +9,13 @@ export const authGuard: CanActivateFn = () => {
   return auth.tieneSesionValida() || router.createUrlTree(['/login']);
 };
 
+export const roleGuard = (...roles: Array<1 | 2 | 3>): CanActivateFn => () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (!auth.tieneSesionValida()) return router.createUrlTree(['/login']);
+  return auth.tieneRol(...roles) ? true : router.createUrlTree(['/acceso-denegado']);
+};
+
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);

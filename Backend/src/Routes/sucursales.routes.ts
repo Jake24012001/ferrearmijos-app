@@ -4,7 +4,7 @@ import { soloAdmin, verificarToken } from '../Middleware/auth.middleware';
 
 const router = Router();
 
-router.get('/', verificarToken, obtenerSucursales);
+router.get('/', verificarToken, soloAdmin, obtenerSucursales);
 router.post('/', verificarToken, soloAdmin, crearSucursal);
 router.put('/:id', verificarToken, soloAdmin, actualizarSucursal);
 router.delete('/:id', verificarToken, soloAdmin, desactivarSucursal);

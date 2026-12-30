@@ -11,6 +11,8 @@ export interface UsuarioSesion {
   sucursal_id: number | null;
 }
 
+export type RolId = 1 | 2 | 3;
+
 export interface RespuestaLogin {
   message: string;
   token: string;
@@ -50,6 +52,11 @@ export class AuthService {
     } catch {
       return null;
     }
+  }
+
+  tieneRol(...roles: RolId[]): boolean {
+    const usuario = this.obtenerUsuarioActual();
+    return !!usuario && roles.includes(usuario.rol_id as RolId);
   }
 
   tieneSesionValida(): boolean {

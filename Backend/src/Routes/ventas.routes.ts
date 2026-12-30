@@ -8,7 +8,7 @@ const router = Router();
  * GET /api/ventas
  * Obtiene el listado/historial de todos los pedidos
  */
-router.get('/', verificarToken, obtenerPedidos);
+router.get('/', verificarToken, permitirRoles(1, 2), obtenerPedidos);
 
 /**
  * POST /api/ventas
@@ -60,7 +60,7 @@ router.post('/', verificarToken, permitirRoles(1, 2), async (req: Request, res: 
  * GET /api/ventas/stock-bajo
  * Consulta los productos con stock bajo o igual al mínimo usando la vista SQL.
  */
-router.get('/stock-bajo', verificarToken, async (req: Request, res: Response) => {
+router.get('/stock-bajo', verificarToken, permitirRoles(1, 3), async (req: Request, res: Response) => {
   try {
     const productos = await productosConStockBajo();
     return res.json(productos);
