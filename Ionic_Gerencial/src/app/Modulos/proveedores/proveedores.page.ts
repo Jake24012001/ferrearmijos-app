@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -14,14 +14,14 @@ import { AdministracionService, ProveedorRegistro } from '../../Servicios/admini
   selector: 'app-proveedores', standalone: true, templateUrl: './proveedores.page.html', styleUrls: ['./proveedores.page.scss'],
   imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioProveedorComponent, DetalleProveedorComponent],
 })
-export class ProveedoresPage implements OnInit {
+export class ProveedoresPage {
   busqueda = ''; mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false;
   error = ''; mensaje = ''; proveedorSeleccionado: ProveedorFormulario | null = null; proveedorOriginal: ProveedorFormulario | null = null;
   proveedores: ProveedorFormulario[] = [];
   constructor(private readonly administracion: AdministracionService) {
     addIcons({ addOutline, eyeOutline, createOutline, trashOutline, businessOutline, peopleOutline, checkmarkCircleOutline, closeCircleOutline });
   }
-  ngOnInit(): void { void this.cargar(); }
+  ionViewWillEnter(): void { void this.cargar(); }
   get proveedoresFiltrados(): ProveedorFormulario[] {
     const q = this.busqueda.toLowerCase().trim();
     return this.proveedores.filter((p) => `${p.nombre} ${p.ruc} ${p.correo} ${p.telefono} ${p.direccion}`.toLowerCase().includes(q));

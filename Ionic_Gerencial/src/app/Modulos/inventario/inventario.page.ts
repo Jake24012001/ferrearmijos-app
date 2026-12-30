@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -43,7 +43,7 @@ import { InventarioRegistro, OperacionesService } from '../../Servicios/operacio
     IonSelectOption,
   ],
 })
-export class InventarioPage implements OnInit {
+export class InventarioPage {
   registros: InventarioRegistro[] = [];
   stockBajo = new Set<number>();
   sucursalId = 0;
@@ -62,7 +62,7 @@ export class InventarioPage implements OnInit {
     addIcons({ addOutline, alertCircleOutline, cubeOutline, removeOutline });
   }
 
-  ngOnInit(): void {
+  ionViewWillEnter(): void {
     try {
       const usuario = JSON.parse(localStorage.getItem('usuario') ?? 'null');
       this.sucursalId = Number(usuario?.sucursal_id) || 0;

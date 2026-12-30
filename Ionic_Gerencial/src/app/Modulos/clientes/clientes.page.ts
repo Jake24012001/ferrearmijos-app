@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -15,13 +15,13 @@ import { AdministracionService, ClienteRegistro } from '../../Servicios/administ
   selector: 'app-clientes', standalone: true, templateUrl: './clientes.page.html', styleUrls: ['./clientes.page.scss'],
   imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioClienteComponent, DetalleClienteComponent],
 })
-export class ClientesPage implements OnInit {
+export class ClientesPage {
   busqueda = ''; mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false;
   error = ''; mensaje = ''; clientes: ClienteFormulario[] = []; clienteSeleccionado: ClienteFormulario | null = null;
   constructor(private readonly administracion: AdministracionService) {
     addIcons({ addOutline, eyeOutline, createOutline, trashOutline, peopleOutline, personOutline, checkmarkCircleOutline, closeCircleOutline });
   }
-  ngOnInit(): void { void this.cargar(); }
+  ionViewWillEnter(): void { void this.cargar(); }
   get clientesFiltrados(): ClienteFormulario[] {
     const q = this.busqueda.toLowerCase().trim();
     return this.clientes.filter((c) => `${c.nombres} ${c.apellidos} ${c.identificacion} ${c.correo} ${c.telefono}`.toLowerCase().includes(q));

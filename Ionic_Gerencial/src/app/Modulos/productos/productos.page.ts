@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonIcon, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -48,7 +48,7 @@ interface ProductoFila extends FilaTabla {
     DetalleProductoComponent,
   ],
 })
-export class ProductosPage implements OnInit {
+export class ProductosPage {
   terminoBusqueda = '';
   estadoSeleccionado = 'Todos';
   mostrarFormulario = false;
@@ -68,7 +68,7 @@ export class ProductosPage implements OnInit {
     addIcons({ cubeOutline, addOutline, trashOutline });
   }
 
-  ngOnInit(): void {
+  ionViewWillEnter(): void {
     void this.cargarDatos();
   }
 

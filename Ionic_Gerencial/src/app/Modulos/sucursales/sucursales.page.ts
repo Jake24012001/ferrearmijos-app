@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -14,13 +14,13 @@ import { AdministracionService, SucursalRegistro } from '../../Servicios/adminis
   selector: 'app-sucursales', standalone: true, templateUrl: './sucursales.page.html', styleUrls: ['./sucursales.page.scss'],
   imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioSucursalComponent, DetalleSucursalComponent],
 })
-export class SucursalesPage implements OnInit {
+export class SucursalesPage {
   mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false; busqueda = '';
   error = ''; mensaje = ''; sucursalSeleccionada: SucursalFormulario | null = null; sucursales: SucursalFormulario[] = [];
   constructor(private readonly administracion: AdministracionService) {
     addIcons({ addOutline, eyeOutline, createOutline, trashOutline, businessOutline, locationOutline, checkmarkCircleOutline, closeCircleOutline });
   }
-  ngOnInit(): void { void this.cargar(); }
+  ionViewWillEnter(): void { void this.cargar(); }
   get sucursalesFiltradas(): SucursalFormulario[] {
     const q = this.busqueda.toLowerCase().trim();
     return this.sucursales.filter((s) => `${s.nombre} ${s.direccion} ${s.telefono} ${s.ciudad}`.toLowerCase().includes(q));

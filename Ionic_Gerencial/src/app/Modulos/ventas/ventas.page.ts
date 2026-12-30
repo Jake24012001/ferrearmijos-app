@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -48,7 +48,7 @@ import { OperacionesService, RegistroVentaApi } from '../../Servicios/operacione
     ResumenVentaComponent,
   ],
 })
-export class VentasPage implements OnInit {
+export class VentasPage {
   busqueda = '';
   mostrarFormulario = false;
   mostrarDetalle = false;
@@ -68,7 +68,7 @@ export class VentasPage implements OnInit {
     addIcons({ addOutline, cartOutline, cashOutline, checkmarkCircleOutline, eyeOutline, timeOutline });
   }
 
-  ngOnInit(): void { void this.cargar(); }
+  ionViewWillEnter(): void { void this.cargar(); }
 
   get ventasFiltradas(): VentaFormulario[] {
     const texto = this.busqueda.toLowerCase().trim();

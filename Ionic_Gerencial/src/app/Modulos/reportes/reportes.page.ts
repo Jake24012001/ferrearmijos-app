@@ -1,6 +1,6 @@
 
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -72,7 +72,7 @@ interface RegistroReporte {
     GraficoReportesComponent
   ]
 })
-export class ReportesPage implements OnInit {
+export class ReportesPage {
 
   filtroActual: FiltroFechas = {
     fechaInicio: '',
@@ -96,7 +96,7 @@ export class ReportesPage implements OnInit {
     });
   }
 
-  ngOnInit(): void { void this.cargar(); }
+  ionViewWillEnter(): void { void this.cargar(); }
 
   private async cargar(): Promise<void> {
     this.cargando = true;

@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -15,12 +15,12 @@ import { AdministracionService, SucursalRegistro, UsuarioRegistro } from '../../
   selector: 'app-usuarios', standalone: true, templateUrl: './usuarios.page.html', styleUrls: ['./usuarios.page.scss'],
   imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioUsuarioComponent, DetalleUsuarioComponent, TarjetaRolComponent],
 })
-export class UsuariosPage implements OnInit {
+export class UsuariosPage {
   usuarios: UsuarioFormulario[] = []; sucursales: SucursalRegistro[] = [];
   usuarioSeleccionado: UsuarioFormulario | null = null; usuarioOriginal: UsuarioFormulario | null = null;
   mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false; busqueda = ''; error = ''; mensaje = '';
   constructor(private readonly administracion: AdministracionService) { addIcons({ addOutline, peopleOutline, createOutline, eyeOutline, trashOutline, checkmarkCircleOutline, closeCircleOutline }); }
-  ngOnInit(): void { void this.cargar(); }
+  ionViewWillEnter(): void { void this.cargar(); }
   get usuariosFiltrados(): UsuarioFormulario[] {
     const texto = this.busqueda.toLowerCase().trim();
     return this.usuarios.filter((u) => `${u.nombres} ${u.apellidos} ${u.correo} ${u.rol} ${u.sucursal}`.toLowerCase().includes(texto));
