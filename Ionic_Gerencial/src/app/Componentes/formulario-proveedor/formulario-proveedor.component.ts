@@ -78,10 +78,8 @@ export class FormularioProveedorComponent implements OnChanges {
     if (
       !this.formulario.nombre.trim() ||
       !this.formulario.ruc.trim() ||
-      !this.formulario.contacto.trim() ||
       !this.formulario.correo.trim() ||
-      !this.formulario.telefono.trim() ||
-      this.formulario.sucursales.length === 0
+      !this.formulario.telefono.trim()
     ) {
       return;
     }

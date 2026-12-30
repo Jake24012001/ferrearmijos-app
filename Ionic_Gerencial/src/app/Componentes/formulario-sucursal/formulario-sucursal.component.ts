@@ -18,8 +18,7 @@ export interface SucursalFormulario {
   nombre: string;
   direccion: string;
   telefono: string;
-  correo: string;
-  gerente: string;
+  ciudad: string;
   estado: boolean;
 }
 
@@ -65,8 +64,7 @@ export class FormularioSucursalComponent implements OnChanges {
       nombre: 'Machala',
       direccion: '',
       telefono: '',
-      correo: '',
-      gerente: '',
+      ciudad: '',
       estado: true
     };
   }
@@ -75,8 +73,7 @@ export class FormularioSucursalComponent implements OnChanges {
     if (
       !this.formulario.nombre ||
       !this.formulario.direccion.trim() ||
-      !this.formulario.telefono.trim() ||
-      !this.formulario.gerente.trim()
+      !this.formulario.telefono.trim()
     ) {
       return;
     }

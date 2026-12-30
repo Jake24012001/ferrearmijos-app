@@ -1,243 +1,71 @@
-
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-import {
-  IonContent,
-  IonHeader,
-  IonTitle,
-  IonToolbar,
-  IonButton,
-  IonIcon,
-  IonSearchbar,
-  IonBadge
-} from '@ionic/angular';
-
+import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import {
-  addOutline,
-  eyeOutline,
-  createOutline,
-  trashOutline,
-  businessOutline,
-  peopleOutline,
-  checkmarkCircleOutline,
-  closeCircleOutline
-} from 'ionicons/icons';
-
-import {
-  FormularioProveedorComponent,
-  ProveedorFormulario
-} from '../../Componentes/formulario-proveedor/formulario-proveedor.component';
-
-import {
-  DetalleProveedorComponent
-} from '../../Componentes/detalle-proveedor/detalle-proveedor.component';
+import { addOutline, businessOutline, checkmarkCircleOutline, closeCircleOutline, createOutline, eyeOutline, peopleOutline, trashOutline } from 'ionicons/icons';
+import { firstValueFrom } from 'rxjs';
+import { FormularioProveedorComponent, ProveedorFormulario } from '../../Componentes/formulario-proveedor/formulario-proveedor.component';
+import { DetalleProveedorComponent } from '../../Componentes/detalle-proveedor/detalle-proveedor.component';
+import { AdministracionService, ProveedorRegistro } from '../../Servicios/administracion.service';
 
 @Component({
-  selector: 'app-proveedores',
-  standalone: true,
-  templateUrl: './proveedores.page.html',
-  styleUrls: ['./proveedores.page.scss'],
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonContent,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonButton,
-    IonIcon,
-    IonSearchbar,
-    IonBadge,
-    FormularioProveedorComponent,
-    DetalleProveedorComponent
-  ]
+  selector: 'app-proveedores', standalone: true, templateUrl: './proveedores.page.html', styleUrls: ['./proveedores.page.scss'],
+  imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioProveedorComponent, DetalleProveedorComponent],
 })
 export class ProveedoresPage implements OnInit {
-
-  busqueda = '';
-
-  mostrarFormulario = false;
-  mostrarDetalle = false;
-
-  proveedorSeleccionado: ProveedorFormulario | null = null;
-  proveedorOriginal: ProveedorFormulario | null = null;
-
-  proveedores: ProveedorFormulario[] = [
-    {
-      id: 1,
-      nombre: 'Distribuidora El Constructor',
-      ruc: '0791234567001',
-      contacto: 'Carlos Mendoza',
-      correo: 'ventas@constructor.com',
-      telefono: '0991234567',
-      direccion: 'Machala, El Oro',
-      sucursales: ['Machala', 'Pasaje'],
-      estado: true
-    },
-    {
-      id: 2,
-      nombre: 'Materiales del Sur',
-      ruc: '0792345678001',
-      contacto: 'María Torres',
-      correo: 'contacto@materialessur.com',
-      telefono: '0987654321',
-      direccion: 'Pasaje, El Oro',
-      sucursales: ['Pasaje'],
-      estado: true
-    },
-    {
-      id: 3,
-      nombre: 'Ferretería Industrial',
-      ruc: '0793456789001',
-      contacto: 'Pedro Sánchez',
-      correo: 'proveedores@industrial.com',
-      telefono: '0976543210',
-      direccion: 'Machala, El Oro',
-      sucursales: ['Machala'],
-      estado: false
-    }
-  ];
-
-  constructor() {
-    addIcons({
-      addOutline,
-      eyeOutline,
-      createOutline,
-      trashOutline,
-      businessOutline,
-      peopleOutline,
-      checkmarkCircleOutline,
-      closeCircleOutline
-    });
+  busqueda = ''; mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false;
+  error = ''; mensaje = ''; proveedorSeleccionado: ProveedorFormulario | null = null; proveedorOriginal: ProveedorFormulario | null = null;
+  proveedores: ProveedorFormulario[] = [];
+  constructor(private readonly administracion: AdministracionService) {
+    addIcons({ addOutline, eyeOutline, createOutline, trashOutline, businessOutline, peopleOutline, checkmarkCircleOutline, closeCircleOutline });
   }
-
-  ngOnInit(): void {}
-
+  ngOnInit(): void { void this.cargar(); }
   get proveedoresFiltrados(): ProveedorFormulario[] {
-    const texto = this.busqueda.toLowerCase().trim();
-
-    return this.proveedores.filter(proveedor =>
-      proveedor.nombre.toLowerCase().includes(texto) ||
-      proveedor.ruc.toLowerCase().includes(texto) ||
-      proveedor.contacto.toLowerCase().includes(texto) ||
-      proveedor.correo.toLowerCase().includes(texto) ||
-      proveedor.sucursales.some(sucursal =>
-        sucursal.toLowerCase().includes(texto)
-      )
-    );
+    const q = this.busqueda.toLowerCase().trim();
+    return this.proveedores.filter((p) => `${p.nombre} ${p.ruc} ${p.correo} ${p.telefono} ${p.direccion}`.toLowerCase().includes(q));
   }
-
-  get totalProveedores(): number {
-    return this.proveedores.length;
+  get totalProveedores(): number { return this.proveedores.length; }
+  get proveedoresActivos(): number { return this.proveedores.filter((p) => p.estado).length; }
+  get proveedoresInactivos(): number { return this.proveedores.filter((p) => !p.estado).length; }
+  get proveedoresConCorreo(): number { return this.proveedores.filter((p) => !!p.correo).length; }
+  abrirFormulario(): void { this.proveedorSeleccionado = null; this.proveedorOriginal = null; this.mostrarDetalle = false; this.mostrarFormulario = true; this.error = ''; }
+  editarProveedor(p: ProveedorFormulario): void { this.proveedorOriginal = p; this.proveedorSeleccionado = { ...p }; this.mostrarDetalle = false; this.mostrarFormulario = true; this.error = ''; }
+  verDetalle(p: ProveedorFormulario): void { this.proveedorSeleccionado = p; this.mostrarFormulario = false; this.mostrarDetalle = true; }
+  async guardarProveedor(formulario: ProveedorFormulario): Promise<void> {
+    this.guardando = true; this.error = '';
+    try {
+      await firstValueFrom(this.administracion.guardarProveedor(this.aRegistro(formulario), formulario.id));
+      this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Proveedor guardado.';
+    } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar el proveedor.'); }
+    finally { this.guardando = false; }
   }
-
-  get proveedoresActivos(): number {
-    return this.proveedores.filter(
-      proveedor => proveedor.estado
-    ).length;
+  async cambiarEstado(p: ProveedorFormulario): Promise<void> {
+    try { await firstValueFrom(this.administracion.guardarProveedor({ ...this.aRegistro(p), activo: !p.estado }, p.id)); await this.cargar(); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
   }
-
-  get proveedoresInactivos(): number {
-    return this.proveedores.filter(
-      proveedor => !proveedor.estado
-    ).length;
+  async eliminarProveedor(p: ProveedorFormulario): Promise<void> {
+    if (!p.id || !window.confirm(`¿Desactivar al proveedor ${p.nombre}?`)) return;
+    try { await firstValueFrom(this.administracion.desactivarProveedor(p.id)); await this.cargar(); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar el proveedor.'); }
   }
-
-  get proveedoresMachala(): number {
-    return this.proveedores.filter(
-      proveedor => proveedor.sucursales.includes('Machala')
-    ).length;
+  cancelarFormulario(): void { this.mostrarFormulario = false; this.proveedorSeleccionado = null; this.proveedorOriginal = null; }
+  cerrarDetalle(): void { this.mostrarDetalle = false; this.proveedorSeleccionado = null; }
+  private async cargar(): Promise<void> {
+    this.cargando = true;
+    try { this.proveedores = (await firstValueFrom(this.administracion.proveedores())).map((p) => this.aFormulario(p)); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar los proveedores.'); }
+    finally { this.cargando = false; }
   }
-
-  get proveedoresPasaje(): number {
-    return this.proveedores.filter(
-      proveedor => proveedor.sucursales.includes('Pasaje')
-    ).length;
+  private aFormulario(p: ProveedorRegistro): ProveedorFormulario {
+    return { id: p.id, nombre: p.nombre, ruc: p.ruc ?? '', contacto: '', correo: p.email ?? '', telefono: p.telefono ?? '', direccion: p.direccion ?? '', sucursales: [], estado: p.activo };
   }
-
-  abrirFormulario(): void {
-    this.proveedorSeleccionado = null;
-    this.proveedorOriginal = null;
-    this.mostrarDetalle = false;
-    this.mostrarFormulario = true;
+  private aRegistro(p: ProveedorFormulario): Partial<ProveedorRegistro> {
+    return { nombre: p.nombre.trim(), ruc: p.ruc.trim(), email: p.correo.trim(), telefono: p.telefono.trim(), direccion: p.direccion.trim(), activo: p.estado };
   }
-
-  editarProveedor(proveedor: ProveedorFormulario): void {
-    this.proveedorOriginal = proveedor;
-
-    this.proveedorSeleccionado = {
-      ...proveedor,
-      sucursales: [...proveedor.sucursales]
-    };
-
-    this.mostrarDetalle = false;
-    this.mostrarFormulario = true;
+  private mensajeDe(e: unknown, fallback: string): string {
+    if (e instanceof HttpErrorResponse) return e.error?.error || (e.status === 0 ? 'No se pudo conectar con la API.' : fallback);
+    return e instanceof Error ? e.message : fallback;
   }
-
-  verDetalle(proveedor: ProveedorFormulario): void {
-    this.proveedorSeleccionado = proveedor;
-    this.mostrarFormulario = false;
-    this.mostrarDetalle = true;
-  }
-
-  guardarProveedor(proveedor: ProveedorFormulario): void {
-    if (this.proveedorOriginal) {
-      const indice = this.proveedores.indexOf(
-        this.proveedorOriginal
-      );
-
-      if (indice !== -1) {
-        this.proveedores[indice] = {
-          ...proveedor,
-          id: this.proveedorOriginal.id,
-          sucursales: [...proveedor.sucursales]
-        };
-      }
-
-    } else {
-
-      const nuevoProveedor: ProveedorFormulario = {
-        ...proveedor,
-        id: Date.now(),
-        sucursales: [...proveedor.sucursales]
-      };
-
-      this.proveedores.unshift(nuevoProveedor);
-    }
-
-    this.cancelarFormulario();
-  }
-
-  eliminarProveedor(proveedor: ProveedorFormulario): void {
-    const confirmar = window.confirm(
-      `¿Deseas eliminar al proveedor ${proveedor.nombre}?`
-    );
-
-    if (!confirmar) {
-      return;
-    }
-
-    this.proveedores = this.proveedores.filter(
-      p => p !== proveedor
-    );
-  }
-
-  cambiarEstado(proveedor: ProveedorFormulario): void {
-    proveedor.estado = !proveedor.estado;
-  }
-
-  cancelarFormulario(): void {
-    this.mostrarFormulario = false;
-    this.proveedorSeleccionado = null;
-    this.proveedorOriginal = null;
-  }
-
-  cerrarDetalle(): void {
-    this.mostrarDetalle = false;
-    this.proveedorSeleccionado = null;
-  }
-
 }

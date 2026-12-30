@@ -27,6 +27,10 @@
 
     </div>
 
+    @if (error) { <p class="proveedores-error" role="alert">{{ error }}</p> }
+    @if (mensaje) { <p class="proveedores-mensaje" role="status">{{ mensaje }}</p> }
+    @if (cargando) { <p class="proveedores-mensaje">Cargando proveedores...</p> }
+
     <!-- INDICADORES -->
     <div class="indicadores">
 
@@ -68,9 +72,9 @@
           <ion-icon name="people-outline"></ion-icon>
         </div>
         <div>
-          <span>Sucursales atendidas</span>
-          <h2>2</h2>
-          <p>Machala y Pasaje</p>
+          <span>Con correo registrado</span>
+          <h2>{{ proveedoresConCorreo }}</h2>
+          <p>Contactos disponibles</p>
         </div>
       </div>
 
@@ -106,7 +110,7 @@
     }
 
     <!-- TABLA -->
-    @if (!mostrarFormulario && !mostrarDetalle) {
+    @if (!mostrarFormulario && !mostrarDetalle && !cargando) {
 
       <div class="contenedor-tabla">
 
@@ -146,10 +150,8 @@
               <tr>
                 <th>PROVEEDOR</th>
                 <th>RUC</th>
-                <th>CONTACTO</th>
                 <th>TELÉFONO</th>
                 <th>CORREO</th>
-                <th>SUCURSALES</th>
                 <th>ESTADO</th>
                 <th>ACCIONES</th>
               </tr>
@@ -177,11 +179,6 @@
                     {{ proveedor.ruc }}
                   </td>
 
-                  <!-- CONTACTO -->
-                  <td>
-                    {{ proveedor.contacto }}
-                  </td>
-
                   <!-- TELÉFONO -->
                   <td>
                     {{ proveedor.telefono }}
@@ -190,19 +187,6 @@
                   <!-- CORREO -->
                   <td>
                     {{ proveedor.correo }}
-                  </td>
-
-                  <!-- SUCURSALES -->
-                  <td>
-                    <div class="lista-sucursales">
-
-                      @for (sucursal of proveedor.sucursales; track sucursal) {
-                        <span class="etiqueta-sucursal">
-                          {{ sucursal }}
-                        </span>
-                      }
-
-                    </div>
                   </td>
 
                   <!-- ESTADO -->
@@ -275,7 +259,7 @@
               } @empty {
 
                 <tr>
-                  <td colspan="8">
+                  <td colspan="6">
 
                     <div class="sin-registros">
 

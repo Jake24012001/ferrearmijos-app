@@ -23,6 +23,10 @@
       </ion-button>
     </div>
 
+    @if (error) { <p class="clientes-error" role="alert">{{ error }}</p> }
+    @if (mensaje) { <p class="clientes-mensaje" role="status">{{ mensaje }}</p> }
+    @if (cargando) { <p class="clientes-mensaje">Cargando clientes...</p> }
+
     <!-- INDICADORES -->
     <div class="indicadores">
 
@@ -86,7 +90,7 @@
     </div>
 
     <!-- TABLA -->
-    <div class="contenedor-tabla">
+    <div class="contenedor-tabla" *ngIf="!cargando">
 
       <div class="encabezado-tabla">
         <div>
@@ -177,6 +181,14 @@
                     title="Editar"
                     (click)="editarCliente(cliente)">
                     <ion-icon name="create-outline"></ion-icon>
+                  </ion-button>
+
+                  <ion-button
+                    fill="clear"
+                    [color]="cliente.estado ? 'medium' : 'success'"
+                    [title]="cliente.estado ? 'Desactivar cliente' : 'Activar cliente'"
+                    (click)="cambiarEstado(cliente)">
+                    <ion-icon [name]="cliente.estado ? 'close-circle-outline' : 'checkmark-circle-outline'"></ion-icon>
                   </ion-button>
 
                   <ion-button

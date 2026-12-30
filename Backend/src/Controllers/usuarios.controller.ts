@@ -26,7 +26,7 @@ export async function login(req: Request, res: Response): Promise<void> {
     const email = String(req.body.email).trim().toLowerCase();
     const usuario = await Usuario.findOne({ where: { email } });
     const ok = usuario && (await bcrypt.compare(req.body.password, usuario.password_hash));
-    if (!usuario || !ok) throw new ErrorNegocio('Correo o contraseña incorrectos', 401);
+    if (!usuario || !ok || !usuario.activo) throw new ErrorNegocio('Correo o contraseña incorrectos', 401);
 
     const token = jwt.sign(
       {
@@ -60,13 +60,50 @@ export async function crear(req: Request, res: Response): Promise<void> {
       email,
       password_hash: await bcrypt.hash(req.body.password, 10),
       rol_id,
-      activo: true,
+      activo: typeof req.body.activo === 'boolean' ? req.body.activo : true,
       sucursal_id: req.body.sucursal_id ? Number(req.body.sucursal_id) : undefined,
     });
     res.status(201).json(publico(usuario));
   } catch (e) {
     responderError(res, e);
   }
+}
+
+export async function actualizar(req: Request, res: Response): Promise<void> {
+  try {
+    const usuario = await Usuario.findByPk(Number(req.params.id));
+    if (!usuario) throw new ErrorNegocio('Usuario no encontrado', 404);
+    const nombre = String(req.body.nombre ?? '').trim();
+    const email = String(req.body.email ?? '').trim().toLowerCase();
+    const rolId = Number(req.body.rol_id);
+    const sucursalId = req.body.sucursal_id ? Number(req.body.sucursal_id) : null;
+    if (nombre.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || ![1, 2, 3].includes(rolId)) {
+      throw new ErrorNegocio('Nombre, correo o rol inválido');
+    }
+    const existente = await Usuario.findOne({ where: { email } });
+    if (existente && existente.id !== usuario.id) throw new ErrorNegocio('Ya existe un usuario con ese correo', 409);
+    usuario.nombre = nombre;
+    usuario.email = email;
+    usuario.rol_id = rolId;
+    usuario.sucursal_id = sucursalId ?? undefined;
+    if (typeof req.body.activo === 'boolean') usuario.activo = req.body.activo;
+    if (req.body.password) {
+      if (String(req.body.password).length < 6) throw new ErrorNegocio('La contraseña debe tener al menos 6 caracteres');
+      usuario.password_hash = await bcrypt.hash(String(req.body.password), 10);
+    }
+    await usuario.save();
+    res.json(publico(usuario));
+  } catch (e) { responderError(res, e); }
+}
+
+export async function desactivar(req: Request, res: Response): Promise<void> {
+  try {
+    const usuario = await Usuario.findByPk(Number(req.params.id));
+    if (!usuario) throw new ErrorNegocio('Usuario no encontrado', 404);
+    if (usuario.id === req.usuario?.id) throw new ErrorNegocio('No puedes desactivar tu propia cuenta');
+    await usuario.update({ activo: false });
+    res.json({ mensaje: 'Usuario desactivado' });
+  } catch (e) { responderError(res, e); }
 }
 
 export async function listar(_req: Request, res: Response): Promise<void> {

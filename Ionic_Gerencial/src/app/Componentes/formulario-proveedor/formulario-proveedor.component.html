@@ -33,15 +33,6 @@
     </div>
 
     <div class="campo">
-      <label>Persona de contacto *</label>
-      <ion-input
-        fill="outline"
-        placeholder="Nombre del contacto"
-        [(ngModel)]="formulario.contacto">
-      </ion-input>
-    </div>
-
-    <div class="campo">
       <label>Correo electrónico *</label>
       <ion-input
         type="email"
@@ -68,22 +59,6 @@
         placeholder="Dirección del proveedor"
         [(ngModel)]="formulario.direccion">
       </ion-input>
-    </div>
-
-    <div class="campo campo-completo">
-      <label>Sucursales que atiende *</label>
-      <ion-select
-        fill="outline"
-        interface="popover"
-        placeholder="Seleccionar sucursales"
-        multiple="true"
-        [(ngModel)]="formulario.sucursales">
-
-        <ion-select-option value="Machala">Machala</ion-select-option>
-        <ion-select-option value="Pasaje">Pasaje</ion-select-option>
-
-      </ion-select>
-      <small>Puede seleccionar una o ambas sucursales.</small>
     </div>
 
     <div class="campo campo-completo estado-campo">

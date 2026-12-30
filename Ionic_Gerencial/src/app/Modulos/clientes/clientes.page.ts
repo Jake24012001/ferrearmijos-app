@@ -1,211 +1,75 @@
-
-import { Component } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-import {
-  IonContent,
-  IonHeader,
-  IonTitle,
-  IonToolbar,
-  IonButton,
-  IonIcon,
-  IonSearchbar,
-  IonBadge
-} from '@ionic/angular';
-
+import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import {
-  addOutline,
-  eyeOutline,
-  createOutline,
-  trashOutline,
-  peopleOutline,
-  personOutline,
-  checkmarkCircleOutline,
-  closeCircleOutline
-} from 'ionicons/icons';
-
-import {
-  FormularioClienteComponent,
-  ClienteFormulario
-} from '../../Componentes/formulario-cliente/formulario-cliente.component';
-
-import {
-  DetalleClienteComponent
-} from '../../Componentes/detalle-cliente/detalle-cliente.component';
+import { addOutline, checkmarkCircleOutline, closeCircleOutline, createOutline, eyeOutline, peopleOutline, personOutline, trashOutline } from 'ionicons/icons';
+import { firstValueFrom } from 'rxjs';
+import { ClienteFormulario } from '../../Componentes/formulario-cliente/formulario-cliente.component';
+import { FormularioClienteComponent } from '../../Componentes/formulario-cliente/formulario-cliente.component';
+import { DetalleClienteComponent } from '../../Componentes/detalle-cliente/detalle-cliente.component';
+import { AdministracionService, ClienteRegistro } from '../../Servicios/administracion.service';
 
 @Component({
-  selector: 'app-clientes',
-  templateUrl: './clientes.page.html',
-  styleUrls: ['./clientes.page.scss'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonContent,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonButton,
-    IonIcon,
-    IonSearchbar,
-    IonBadge,
-    FormularioClienteComponent,
-    DetalleClienteComponent
-  ]
+  selector: 'app-clientes', standalone: true, templateUrl: './clientes.page.html', styleUrls: ['./clientes.page.scss'],
+  imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioClienteComponent, DetalleClienteComponent],
 })
-export class ClientesPage {
-
-  busqueda: string = '';
-
-  mostrarFormulario: boolean = false;
-  mostrarDetalle: boolean = false;
-
-  clienteSeleccionado: ClienteFormulario | null = null;
-
-  clientes: ClienteFormulario[] = [
-    {
-      id: 1,
-      nombres: 'Carlos',
-      apellidos: 'Mendoza',
-      tipoIdentificacion: 'Cédula',
-      identificacion: '0701234567',
-      telefono: '0991234567',
-      correo: 'carlos@gmail.com',
-      direccion: 'Machala, El Oro',
-      estado: true
-    },
-    {
-      id: 2,
-      nombres: 'María',
-      apellidos: 'Torres',
-      tipoIdentificacion: 'Cédula',
-      identificacion: '0709876543',
-      telefono: '0987654321',
-      correo: 'maria@gmail.com',
-      direccion: 'Pasaje, El Oro',
-      estado: true
-    },
-    {
-      id: 3,
-      nombres: 'Luis',
-      apellidos: 'Sánchez',
-      tipoIdentificacion: 'RUC',
-      identificacion: '0701234567001',
-      telefono: '0971234567',
-      correo: 'luis@gmail.com',
-      direccion: 'Santa Rosa, El Oro',
-      estado: false
-    }
-  ];
-
-  constructor() {
-    addIcons({
-      addOutline,
-      eyeOutline,
-      createOutline,
-      trashOutline,
-      peopleOutline,
-      personOutline,
-      checkmarkCircleOutline,
-      closeCircleOutline
-    });
+export class ClientesPage implements OnInit {
+  busqueda = ''; mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false;
+  error = ''; mensaje = ''; clientes: ClienteFormulario[] = []; clienteSeleccionado: ClienteFormulario | null = null;
+  constructor(private readonly administracion: AdministracionService) {
+    addIcons({ addOutline, eyeOutline, createOutline, trashOutline, peopleOutline, personOutline, checkmarkCircleOutline, closeCircleOutline });
   }
-
+  ngOnInit(): void { void this.cargar(); }
   get clientesFiltrados(): ClienteFormulario[] {
-    const texto = this.busqueda.toLowerCase().trim();
-
-    if (!texto) {
-      return this.clientes;
-    }
-
-    return this.clientes.filter(cliente =>
-      `${cliente.nombres} ${cliente.apellidos} ${cliente.identificacion} ${cliente.correo} ${cliente.telefono}`
-        .toLowerCase()
-        .includes(texto)
-    );
+    const q = this.busqueda.toLowerCase().trim();
+    return this.clientes.filter((c) => `${c.nombres} ${c.apellidos} ${c.identificacion} ${c.correo} ${c.telefono}`.toLowerCase().includes(q));
   }
-
-  get totalClientes(): number {
-    return this.clientes.length;
+  get totalClientes(): number { return this.clientes.length; }
+  get clientesActivos(): number { return this.clientes.filter((c) => c.estado).length; }
+  get clientesInactivos(): number { return this.clientes.filter((c) => !c.estado).length; }
+  abrirFormulario(): void { this.error = ''; this.clienteSeleccionado = null; this.mostrarFormulario = true; this.mostrarDetalle = false; }
+  editarCliente(cliente: ClienteFormulario): void { this.error = ''; this.clienteSeleccionado = { ...cliente }; this.mostrarFormulario = true; this.mostrarDetalle = false; }
+  verDetalle(cliente: ClienteFormulario): void { this.clienteSeleccionado = cliente; this.mostrarDetalle = true; this.mostrarFormulario = false; }
+  async guardarCliente(formulario: ClienteFormulario): Promise<void> {
+    this.guardando = true; this.error = '';
+    const datos = this.aRegistro(formulario);
+    try {
+      await firstValueFrom(this.administracion.guardarCliente(datos, formulario.id));
+      this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Cliente guardado.';
+    } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar el cliente.'); }
+    finally { this.guardando = false; }
   }
-
-  get clientesActivos(): number {
-    return this.clientes.filter(cliente => cliente.estado).length;
+  async cambiarEstado(cliente: ClienteFormulario): Promise<void> {
+    this.error = '';
+    try {
+      await firstValueFrom(this.administracion.guardarCliente({ ...this.aRegistro(cliente), activo: !cliente.estado }, cliente.id));
+      await this.cargar(); this.mensaje = cliente.estado ? 'Cliente desactivado.' : 'Cliente activado.';
+    } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
   }
-
-  get clientesInactivos(): number {
-    return this.clientes.filter(cliente => !cliente.estado).length;
+  async eliminarCliente(cliente: ClienteFormulario): Promise<void> {
+    if (!cliente.id || !window.confirm(`¿Desactivar al cliente ${cliente.nombres} ${cliente.apellidos}?`)) return;
+    try { await firstValueFrom(this.administracion.desactivarCliente(cliente.id)); await this.cargar(); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar el cliente.'); }
   }
-
-  abrirFormulario(): void {
-    this.clienteSeleccionado = null;
-    this.mostrarFormulario = true;
-    this.mostrarDetalle = false;
+  cancelarFormulario(): void { this.mostrarFormulario = false; this.clienteSeleccionado = null; }
+  cerrarDetalle(): void { this.mostrarDetalle = false; this.clienteSeleccionado = null; }
+  private async cargar(): Promise<void> {
+    this.cargando = true;
+    try { this.clientes = (await firstValueFrom(this.administracion.clientes())).map((c) => this.aFormulario(c)); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar los clientes.'); }
+    finally { this.cargando = false; }
   }
-
-  editarCliente(cliente: ClienteFormulario): void {
-    this.clienteSeleccionado = { ...cliente };
-    this.mostrarFormulario = true;
-    this.mostrarDetalle = false;
+  private aFormulario(c: ClienteRegistro): ClienteFormulario {
+    const palabras = c.nombre.trim().split(/\s+/); const nombres = palabras.shift() ?? ''; const apellidos = palabras.join(' ');
+    return { id: c.id, nombres, apellidos, tipoIdentificacion: c.cedula_ruc?.length === 13 ? 'RUC' : 'Cédula', identificacion: c.cedula_ruc ?? '', telefono: c.telefono ?? '', correo: c.email ?? '', direccion: c.direccion ?? '', estado: c.activo };
   }
-
-  verDetalle(cliente: ClienteFormulario): void {
-    this.clienteSeleccionado = cliente;
-    this.mostrarDetalle = true;
-    this.mostrarFormulario = false;
+  private aRegistro(c: ClienteFormulario): Partial<ClienteRegistro> {
+    return { nombre: `${c.nombres} ${c.apellidos}`.trim(), cedula_ruc: c.identificacion.trim(), telefono: c.telefono.trim(), email: c.correo.trim(), direccion: c.direccion.trim(), activo: c.estado };
   }
-
-  guardarCliente(cliente: ClienteFormulario): void {
-    if (this.clienteSeleccionado?.id) {
-      const indice = this.clientes.findIndex(
-        item => item.id === this.clienteSeleccionado?.id
-      );
-
-      if (indice !== -1) {
-        this.clientes[indice] = {
-          ...cliente,
-          id: this.clienteSeleccionado.id
-        };
-      }
-    } else {
-      const nuevoId = this.clientes.length > 0
-        ? Math.max(...this.clientes.map(item => item.id || 0)) + 1
-        : 1;
-
-      this.clientes.unshift({
-        ...cliente,
-        id: nuevoId
-      });
-    }
-
-    this.cancelarFormulario();
-  }
-
-  eliminarCliente(cliente: ClienteFormulario): void {
-    const confirmar = window.confirm(
-      `¿Deseas eliminar al cliente ${cliente.nombres} ${cliente.apellidos}?`
-    );
-
-    if (confirmar) {
-      this.clientes = this.clientes.filter(
-        item => item.id !== cliente.id
-      );
-    }
-  }
-
-  cambiarEstado(cliente: ClienteFormulario): void {
-    cliente.estado = !cliente.estado;
-  }
-
-  cancelarFormulario(): void {
-    this.mostrarFormulario = false;
-    this.clienteSeleccionado = null;
-  }
-
-  cerrarDetalle(): void {
-    this.mostrarDetalle = false;
-    this.clienteSeleccionado = null;
+  private mensajeDe(e: unknown, fallback: string): string {
+    if (e instanceof HttpErrorResponse) return e.error?.error || (e.status === 0 ? 'No se pudo conectar con la API.' : fallback);
+    return e instanceof Error ? e.message : fallback;
   }
 }

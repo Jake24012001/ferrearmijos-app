@@ -1,245 +1,75 @@
-
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-import {
-  IonContent,
-  IonHeader,
-  IonTitle,
-  IonToolbar,
-  IonButton,
-  IonIcon,
-  IonSearchbar,
-  IonBadge
-} from '@ionic/angular';
-
+import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import {
-  addOutline,
-  peopleOutline,
-  createOutline,
-  eyeOutline,
-  trashOutline
-} from 'ionicons/icons';
-
-import {
-  UsuarioFormulario,
-  FormularioUsuarioComponent
-} from '../../Componentes/formulario-usuario/formulario-usuario.component';
-
-import {
-  DetalleUsuarioComponent
-} from '../../Componentes/detalle-usuario/detalle-usuario.component';
-
-import {
-  TarjetaRolComponent
-} from '../../Componentes/tarjeta-rol/tarjeta-rol.component';
+import { addOutline, checkmarkCircleOutline, closeCircleOutline, createOutline, eyeOutline, peopleOutline, trashOutline } from 'ionicons/icons';
+import { firstValueFrom } from 'rxjs';
+import { UsuarioFormulario, FormularioUsuarioComponent } from '../../Componentes/formulario-usuario/formulario-usuario.component';
+import { DetalleUsuarioComponent } from '../../Componentes/detalle-usuario/detalle-usuario.component';
+import { TarjetaRolComponent } from '../../Componentes/tarjeta-rol/tarjeta-rol.component';
+import { AdministracionService, SucursalRegistro, UsuarioRegistro } from '../../Servicios/administracion.service';
 
 @Component({
-  selector: 'app-usuarios',
-  templateUrl: './usuarios.page.html',
-  styleUrls: ['./usuarios.page.scss'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonContent,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonButton,
-    IonIcon,
-    IonSearchbar,
-    IonBadge,
-    FormularioUsuarioComponent,
-    DetalleUsuarioComponent,
-    TarjetaRolComponent
-  ]
+  selector: 'app-usuarios', standalone: true, templateUrl: './usuarios.page.html', styleUrls: ['./usuarios.page.scss'],
+  imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioUsuarioComponent, DetalleUsuarioComponent, TarjetaRolComponent],
 })
 export class UsuariosPage implements OnInit {
-
-  usuarios: UsuarioFormulario[] = [
-    {
-      nombres: 'Administrador',
-      apellidos: 'General',
-      correo: 'admin@ferrearmijos.com',
-      contrasena: '',
-      rol: 'Gerente principal',
-      sucursal: 'Todas',
-      estado: true
-    },
-    {
-      nombres: 'Gerente',
-      apellidos: 'Machala',
-      correo: 'gerente.machala@ferrearmijos.com',
-      contrasena: '',
-      rol: 'Gerente de sucursal',
-      sucursal: 'Machala',
-      estado: true
-    },
-    {
-      nombres: 'Gerente',
-      apellidos: 'Pasaje',
-      correo: 'gerente.pasaje@ferrearmijos.com',
-      contrasena: '',
-      rol: 'Gerente de sucursal',
-      sucursal: 'Pasaje',
-      estado: true
-    },
-    {
-      nombres: 'Vendedor',
-      apellidos: 'Demo',
-      correo: 'vendedor@ferrearmijos.com',
-      contrasena: '',
-      rol: 'Vendedor',
-      sucursal: 'Machala',
-      estado: true
-    },
-    {
-      nombres: 'Bodeguero',
-      apellidos: 'Demo',
-      correo: 'bodeguero@ferrearmijos.com',
-      contrasena: '',
-      rol: 'Bodeguero',
-      sucursal: 'Pasaje',
-      estado: false
-    }
-  ];
-
-  usuarioSeleccionado: UsuarioFormulario | null = null;
-  usuarioOriginal: UsuarioFormulario | null = null;
-
-  mostrarFormulario = false;
-  mostrarDetalle = false;
-
-  busqueda = '';
-
-  rolActual = 'Gerente principal';
-
-  constructor() {
-    addIcons({
-      addOutline,
-      peopleOutline,
-      createOutline,
-      eyeOutline,
-      trashOutline
-    });
-  }
-
-  ngOnInit(): void {}
-
+  usuarios: UsuarioFormulario[] = []; sucursales: SucursalRegistro[] = [];
+  usuarioSeleccionado: UsuarioFormulario | null = null; usuarioOriginal: UsuarioFormulario | null = null;
+  mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false; busqueda = ''; error = ''; mensaje = '';
+  constructor(private readonly administracion: AdministracionService) { addIcons({ addOutline, peopleOutline, createOutline, eyeOutline, trashOutline, checkmarkCircleOutline, closeCircleOutline }); }
+  ngOnInit(): void { void this.cargar(); }
   get usuariosFiltrados(): UsuarioFormulario[] {
     const texto = this.busqueda.toLowerCase().trim();
-
-    return this.usuarios.filter(usuario => {
-      const contenido =
-        `${usuario.nombres} ${usuario.apellidos} ${usuario.correo} ${usuario.rol} ${usuario.sucursal}`
-          .toLowerCase();
-
-      return contenido.includes(texto);
-    });
+    return this.usuarios.filter((u) => `${u.nombres} ${u.apellidos} ${u.correo} ${u.rol} ${u.sucursal}`.toLowerCase().includes(texto));
   }
-
   get cantidadPorRol() {
     return {
-      principal: this.usuarios.filter(
-        u => u.rol === 'Gerente principal'
-      ).length,
-
-      gerente: this.usuarios.filter(
-        u => u.rol === 'Gerente de sucursal'
-      ).length,
-
-      vendedor: this.usuarios.filter(
-        u => u.rol === 'Vendedor'
-      ).length,
-
-      bodeguero: this.usuarios.filter(
-        u => u.rol === 'Bodeguero'
-      ).length
+      admin: this.usuarios.filter((u) => u.rolId === 1).length,
+      vendedor: this.usuarios.filter((u) => u.rolId === 2).length,
+      bodeguero: this.usuarios.filter((u) => u.rolId === 3).length,
     };
   }
-
-  abrirFormulario(): void {
-    this.usuarioSeleccionado = null;
-    this.usuarioOriginal = null;
-    this.mostrarFormulario = true;
+  abrirFormulario(): void { this.usuarioSeleccionado = null; this.usuarioOriginal = null; this.mostrarFormulario = true; this.error = ''; }
+  editarUsuario(u: UsuarioFormulario): void { this.usuarioOriginal = u; this.usuarioSeleccionado = { ...u }; this.mostrarFormulario = true; this.error = ''; }
+  verDetalle(u: UsuarioFormulario): void { this.usuarioSeleccionado = u; this.mostrarDetalle = true; }
+  async guardarUsuario(u: UsuarioFormulario): Promise<void> {
+    this.guardando = true; this.error = '';
+    const datos = { nombre: `${u.nombres} ${u.apellidos}`.trim(), email: u.correo.trim().toLowerCase(), password: u.contrasena || undefined, rol_id: u.rolId ?? 2, sucursal_id: u.sucursalId ?? null, activo: u.estado };
+    try { await firstValueFrom(this.administracion.guardarUsuario(datos, u.id)); this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Usuario guardado.'; }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar el usuario.'); }
+    finally { this.guardando = false; }
   }
-
-  editarUsuario(usuario: UsuarioFormulario): void {
-    this.usuarioOriginal = usuario;
-    this.usuarioSeleccionado = { ...usuario };
-    this.mostrarFormulario = true;
+  async cambiarEstado(u: UsuarioFormulario): Promise<void> {
+    if (!u.id) return;
+    try { await firstValueFrom(this.administracion.guardarUsuario({ nombre: `${u.nombres} ${u.apellidos}`.trim(), email: u.correo, rol_id: u.rolId ?? 2, sucursal_id: u.sucursalId ?? null, activo: !u.estado }, u.id)); await this.cargar(); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
   }
-
-  verDetalle(usuario: UsuarioFormulario): void {
-    this.usuarioSeleccionado = usuario;
-    this.mostrarDetalle = true;
+  async eliminarUsuario(u: UsuarioFormulario): Promise<void> {
+    if (!u.id || !window.confirm(`¿Desactivar al usuario ${u.nombres} ${u.apellidos}?`)) return;
+    try { await firstValueFrom(this.administracion.desactivarUsuario(u.id)); await this.cargar(); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar el usuario.'); }
   }
-
-  
-guardarUsuario(usuario: UsuarioFormulario): void {
-
-  // Normalizar el correo para comparar sin distinguir mayúsculas
-  const correo = usuario.correo.trim().toLowerCase();
-
-  // Comprobar si el correo ya pertenece a otro usuario
-  const correoDuplicado = this.usuarios.some(u =>
-    u.correo.trim().toLowerCase() === correo &&
-    u !== this.usuarioOriginal
-  );
-
-  if (correoDuplicado) {
-    alert('Este correo electrónico ya está registrado. Verifica los datos del usuario.');
-    return;
+  cancelarFormulario(): void { this.mostrarFormulario = false; this.usuarioSeleccionado = null; this.usuarioOriginal = null; }
+  cerrarDetalle(): void { this.mostrarDetalle = false; this.usuarioSeleccionado = null; }
+  private async cargar(): Promise<void> {
+    this.cargando = true;
+    try {
+      const [usuarios, sucursales] = await Promise.all([firstValueFrom(this.administracion.usuarios()), firstValueFrom(this.administracion.sucursales())]);
+      this.sucursales = sucursales.filter((s) => s.activa);
+      this.usuarios = usuarios.map((u) => this.aFormulario(u));
+    } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar los usuarios.'); }
+    finally { this.cargando = false; }
   }
-
-  if (this.usuarioOriginal) {
-
-    const indice = this.usuarios.indexOf(this.usuarioOriginal);
-
-    if (indice !== -1) {
-      this.usuarios[indice] = {
-        ...usuario,
-        correo,
-        contrasena: this.usuarioOriginal.contrasena
-      };
-    }
-
-  } else {
-
-    this.usuarios.push({
-      ...usuario,
-      correo
-    });
-
+  private aFormulario(u: UsuarioRegistro): UsuarioFormulario {
+    const partes = u.nombre.trim().split(/\s+/); const nombres = partes.shift() ?? ''; const apellidos = partes.join(' ');
+    const rol = u.rol_id === 1 ? 'Administrador' : u.rol_id === 2 ? 'Vendedor' : 'Bodeguero';
+    return { id: u.id, rolId: u.rol_id, sucursalId: u.sucursal_id, nombres, apellidos, correo: u.email, contrasena: '', rol, sucursal: this.sucursales.find((s) => s.id === u.sucursal_id)?.nombre ?? '', estado: u.activo };
   }
-
-  this.cancelarFormulario();
-}
-
-
-  eliminarUsuario(usuario: UsuarioFormulario): void {
-
-    const confirmar = confirm(
-      `¿Deseas eliminar al usuario ${usuario.nombres} ${usuario.apellidos}?`
-    );
-
-    if (confirmar) {
-      this.usuarios = this.usuarios.filter(u => u !== usuario);
-    }
+  private mensajeDe(e: unknown, fallback: string): string {
+    if (e instanceof HttpErrorResponse) return e.error?.error || (e.status === 0 ? 'No se pudo conectar con la API.' : fallback);
+    return e instanceof Error ? e.message : fallback;
   }
-
-  cancelarFormulario(): void {
-    this.mostrarFormulario = false;
-    this.usuarioSeleccionado = null;
-    this.usuarioOriginal = null;
-  }
-
-  cerrarDetalle(): void {
-    this.mostrarDetalle = false;
-    this.usuarioSeleccionado = null;
-  }
-
 }

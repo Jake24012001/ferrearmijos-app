@@ -14,6 +14,10 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       res.status(401).json({ error: "Correo o contraseña incorrectos" });
       return;
     }
+    if (!usuario.activo) {
+      res.status(401).json({ error: 'La cuenta está desactivada' });
+      return;
+    }
 
     // ⚠️ CAMBIO CLAVE: Usamos 'password_hash' según tu nueva interfaz
     const passwordValida = await bcrypt.compare(

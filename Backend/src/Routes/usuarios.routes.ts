@@ -9,5 +9,7 @@ router.post('/login', validar(validarLogin), c.login);
 router.get('/perfil', verificarToken, c.perfil);
 router.get('/', verificarToken, soloAdmin, c.listar);
 router.post('/', verificarToken, soloAdmin, validar(validarUsuario), c.crear);
+router.put('/:id', verificarToken, soloAdmin, c.actualizar);
+router.delete('/:id', verificarToken, soloAdmin, c.desactivar);
 
 export default router;

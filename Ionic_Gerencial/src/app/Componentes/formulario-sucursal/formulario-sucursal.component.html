@@ -16,15 +16,11 @@
 
     <div class="campo">
       <label>Nombre de la sucursal *</label>
-      <ion-select
+      <ion-input
         fill="outline"
-        interface="popover"
+        placeholder="Nombre de la sucursal"
         [(ngModel)]="formulario.nombre">
-
-        <ion-select-option value="Machala">Machala</ion-select-option>
-        <ion-select-option value="Pasaje">Pasaje</ion-select-option>
-
-      </ion-select>
+      </ion-input>
     </div>
 
     <div class="campo">
@@ -47,21 +43,11 @@
     </div>
 
     <div class="campo">
-      <label>Correo electrónico</label>
-      <ion-input
-        type="email"
-        fill="outline"
-        placeholder="sucursal@ferrearmijos.com"
-        [(ngModel)]="formulario.correo">
-      </ion-input>
-    </div>
-
-    <div class="campo">
-      <label>Gerente responsable *</label>
+      <label>Ciudad</label>
       <ion-input
         fill="outline"
-        placeholder="Nombre del gerente"
-        [(ngModel)]="formulario.gerente">
+        placeholder="Ciudad"
+        [(ngModel)]="formulario.ciudad">
       </ion-input>
     </div>
 

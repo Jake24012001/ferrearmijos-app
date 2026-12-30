@@ -38,15 +38,9 @@
     <div class="tarjetas-roles">
 
       <app-tarjeta-rol
-        rol="Gerente principal"
-        [cantidad]="cantidadPorRol.principal"
-        descripcion="Administración general">
-      </app-tarjeta-rol>
-
-      <app-tarjeta-rol
-        rol="Gerente de sucursal"
-        [cantidad]="cantidadPorRol.gerente"
-        descripcion="Gestión de sucursales">
+        rol="Administrador"
+        [cantidad]="cantidadPorRol.admin"
+        descripcion="Gestión del sistema">
       </app-tarjeta-rol>
 
       <app-tarjeta-rol
@@ -63,8 +57,12 @@
 
     </div>
 
+    @if (error) { <p class="usuarios-error" role="alert">{{ error }}</p> }
+    @if (mensaje) { <p class="usuarios-mensaje" role="status">{{ mensaje }}</p> }
+    @if (cargando) { <p class="usuarios-mensaje">Cargando usuarios...</p> }
+
     <!-- LISTADO -->
-    <div class="panel-usuarios">
+    <div class="panel-usuarios" *ngIf="!cargando">
 
       <div class="encabezado-tabla">
 
@@ -173,6 +171,14 @@
 
                   <ion-button
                     fill="clear"
+                    [color]="usuario.estado ? 'medium' : 'success'"
+                    [title]="usuario.estado ? 'Desactivar cuenta' : 'Activar cuenta'"
+                    (click)="cambiarEstado(usuario)">
+                    <ion-icon [name]="usuario.estado ? 'close-circle-outline' : 'checkmark-circle-outline'"></ion-icon>
+                  </ion-button>
+
+                  <ion-button
+                    fill="clear"
                     color="danger"
                     title="Eliminar usuario"
                     (click)="eliminarUsuario(usuario)">
@@ -223,6 +229,7 @@
       <app-formulario-usuario
         [usuario]="usuarioSeleccionado"
         [modoEdicion]="!!usuarioSeleccionado"
+        [sucursalesDisponibles]="sucursales"
         (guardar)="guardarUsuario($event)"
         (cancelar)="cancelarFormulario()">
       </app-formulario-usuario>

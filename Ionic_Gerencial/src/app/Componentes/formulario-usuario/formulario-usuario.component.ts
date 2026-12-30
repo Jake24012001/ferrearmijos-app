@@ -23,6 +23,9 @@ import {
 } from 'ionicons/icons';
 
 export interface UsuarioFormulario {
+  id?: number;
+  rolId?: number;
+  sucursalId?: number | null;
   nombres: string;
   apellidos: string;
   correo: string;
@@ -53,6 +56,7 @@ export class FormularioUsuarioComponent {
 
   @Input() usuario: UsuarioFormulario | null = null;
   @Input() modoEdicion = false;
+  @Input() sucursalesDisponibles: Array<{ id: number; nombre: string }> = [];
 
   @Output() guardar = new EventEmitter<UsuarioFormulario>();
   @Output() cancelar = new EventEmitter<void>();
@@ -91,8 +95,8 @@ export class FormularioUsuarioComponent {
     };
   }
 
-  get esGerentePrincipal(): boolean {
-    return this.formulario.rol === 'Gerente principal';
+  get esAdministrador(): boolean {
+    return this.formulario.rol === 'Administrador';
   }
 
   generarCorreo(): void {
@@ -116,8 +120,8 @@ export class FormularioUsuarioComponent {
 
     const persona = `${nombres}.${apellidos}`;
 
-    if (this.esGerentePrincipal) {
-      this.formulario.sucursal = 'Todas';
+    if (this.esAdministrador) {
+      this.formulario.sucursal ||= this.sucursalesDisponibles[0]?.nombre ?? '';
       this.formulario.correo = `${persona}@ferrearmijos.com`;
       return;
     }
@@ -142,16 +146,15 @@ export class FormularioUsuarioComponent {
       !this.formulario.correo.trim() ||
       !this.formulario.rol ||
       (!this.modoEdicion && !this.formulario.contrasena.trim()) ||
-      (!this.esGerentePrincipal && !this.formulario.sucursal)
+      !this.formulario.sucursal
     ) {
       return;
     }
 
     const datos = { ...this.formulario };
 
-    if (this.esGerentePrincipal) {
-      datos.sucursal = 'Todas';
-    }
+    datos.rolId = datos.rol === 'Administrador' ? 1 : datos.rol === 'Vendedor' ? 2 : 3;
+    datos.sucursalId = this.sucursalesDisponibles.find((s) => s.nombre === datos.sucursal)?.id ?? null;
 
     this.guardar.emit(datos);
   }

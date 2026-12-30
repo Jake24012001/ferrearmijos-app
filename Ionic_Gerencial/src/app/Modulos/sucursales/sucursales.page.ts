@@ -1,224 +1,67 @@
-
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-import {
-  IonContent,
-  IonHeader,
-  IonTitle,
-  IonToolbar,
-  IonButton,
-  IonIcon,
-  IonSearchbar,
-  IonBadge
-} from '@ionic/angular';
-
+import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-
-import {
-  addOutline,
-  eyeOutline,
-  createOutline,
-  trashOutline,
-  businessOutline,
-  locationOutline,
-  checkmarkCircleOutline,
-  closeCircleOutline
-} from 'ionicons/icons';
-
-import {
-  FormularioSucursalComponent,
-  SucursalFormulario
-} from '../../Componentes/formulario-sucursal/formulario-sucursal.component';
-
+import { addOutline, businessOutline, checkmarkCircleOutline, closeCircleOutline, createOutline, eyeOutline, locationOutline, trashOutline } from 'ionicons/icons';
+import { firstValueFrom } from 'rxjs';
+import { FormularioSucursalComponent, SucursalFormulario } from '../../Componentes/formulario-sucursal/formulario-sucursal.component';
 import { DetalleSucursalComponent } from '../../Componentes/detalle-sucursal/detalle-sucursal.component';
+import { AdministracionService, SucursalRegistro } from '../../Servicios/administracion.service';
 
 @Component({
-  selector: 'app-sucursales',
-  templateUrl: './sucursales.page.html',
-  styleUrls: ['./sucursales.page.scss'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonContent,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonButton,
-    IonIcon,
-    IonSearchbar,
-    IonBadge,
-    FormularioSucursalComponent,
-    DetalleSucursalComponent
-  ],
+  selector: 'app-sucursales', standalone: true, templateUrl: './sucursales.page.html', styleUrls: ['./sucursales.page.scss'],
+  imports: [CommonModule, FormsModule, IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonBadge, FormularioSucursalComponent, DetalleSucursalComponent],
 })
 export class SucursalesPage implements OnInit {
-
-  // VISIBILIDAD DE PANELES
-  mostrarFormulario = false;
-  mostrarDetalle = false;
-
-  // BÚSQUEDA
-  busqueda = '';
-
-  // SUCURSAL SELECCIONADA
-  sucursalSeleccionada: SucursalFormulario | null = null;
-
-  // DATOS DE EJEMPLO
-  sucursales: SucursalFormulario[] = [
-    {
-      id: 1,
-      nombre: 'Machala',
-      direccion: 'Av. 25 de Junio y Rocafuerte',
-      telefono: '0991234567',
-      correo: 'machala@ferrearmijos.com',
-      gerente: 'Carlos Mendoza',
-      estado: true
-    },
-    {
-      id: 2,
-      nombre: 'Pasaje',
-      direccion: 'Av. Quito y Sucre',
-      telefono: '0987654321',
-      correo: 'pasaje@ferrearmijos.com',
-      gerente: 'María Torres',
-      estado: true
-    }
-  ];
-
-  constructor() {
-    addIcons({
-      addOutline,
-      eyeOutline,
-      createOutline,
-      trashOutline,
-      businessOutline,
-      locationOutline,
-      checkmarkCircleOutline,
-      closeCircleOutline
-    });
+  mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false; busqueda = '';
+  error = ''; mensaje = ''; sucursalSeleccionada: SucursalFormulario | null = null; sucursales: SucursalFormulario[] = [];
+  constructor(private readonly administracion: AdministracionService) {
+    addIcons({ addOutline, eyeOutline, createOutline, trashOutline, businessOutline, locationOutline, checkmarkCircleOutline, closeCircleOutline });
   }
-
-  ngOnInit() {}
-
-  // SUCURSALES FILTRADAS
+  ngOnInit(): void { void this.cargar(); }
   get sucursalesFiltradas(): SucursalFormulario[] {
-
-    const termino = this.busqueda.toLowerCase().trim();
-
-    if (!termino) {
-      return this.sucursales;
-    }
-
-    return this.sucursales.filter(sucursal =>
-      sucursal.nombre.toLowerCase().includes(termino) ||
-      sucursal.direccion.toLowerCase().includes(termino) ||
-      sucursal.telefono.includes(termino) ||
-      sucursal.correo.toLowerCase().includes(termino) ||
-      sucursal.gerente.toLowerCase().includes(termino)
-    );
+    const q = this.busqueda.toLowerCase().trim();
+    return this.sucursales.filter((s) => `${s.nombre} ${s.direccion} ${s.telefono} ${s.ciudad}`.toLowerCase().includes(q));
   }
-
-  // INDICADORES
-  get totalSucursales(): number {
-    return this.sucursales.length;
+  get totalSucursales(): number { return this.sucursales.length; }
+  get sucursalesActivas(): number { return this.sucursales.filter((s) => s.estado).length; }
+  get sucursalesInactivas(): number { return this.sucursales.filter((s) => !s.estado).length; }
+  abrirFormulario(): void { this.sucursalSeleccionada = null; this.mostrarDetalle = false; this.mostrarFormulario = true; this.error = ''; }
+  editarSucursal(s: SucursalFormulario): void { this.sucursalSeleccionada = { ...s }; this.mostrarDetalle = false; this.mostrarFormulario = true; this.error = ''; }
+  verDetalle(s: SucursalFormulario): void { this.sucursalSeleccionada = s; this.mostrarFormulario = false; this.mostrarDetalle = true; }
+  async guardarSucursal(s: SucursalFormulario): Promise<void> {
+    this.guardando = true; this.error = '';
+    try { await firstValueFrom(this.administracion.guardarSucursal(this.aRegistro(s), s.id)); this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Sucursal guardada.'; }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar la sucursal.'); }
+    finally { this.guardando = false; }
   }
-
-  get sucursalesActivas(): number {
-    return this.sucursales.filter(s => s.estado).length;
+  async cambiarEstado(s: SucursalFormulario): Promise<void> {
+    try { await firstValueFrom(this.administracion.guardarSucursal({ ...this.aRegistro(s), activa: !s.estado }, s.id)); await this.cargar(); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
   }
-
-  get sucursalesInactivas(): number {
-    return this.sucursales.filter(s => !s.estado).length;
+  async eliminarSucursal(s: SucursalFormulario): Promise<void> {
+    if (!s.id || !window.confirm(`¿Desactivar la sucursal ${s.nombre}?`)) return;
+    try { await firstValueFrom(this.administracion.desactivarSucursal(s.id)); await this.cargar(); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar la sucursal.'); }
   }
-
-  // ABRIR FORMULARIO NUEVO
-  abrirFormulario(): void {
-    this.sucursalSeleccionada = null;
-    this.mostrarDetalle = false;
-    this.mostrarFormulario = true;
+  cancelarFormulario(): void { this.mostrarFormulario = false; this.sucursalSeleccionada = null; }
+  cerrarDetalle(): void { this.mostrarDetalle = false; this.sucursalSeleccionada = null; }
+  private async cargar(): Promise<void> {
+    this.cargando = true;
+    try { this.sucursales = (await firstValueFrom(this.administracion.sucursales())).map((s) => this.aFormulario(s)); }
+    catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar las sucursales.'); }
+    finally { this.cargando = false; }
   }
-
-  // EDITAR SUCURSAL
-  editarSucursal(sucursal: SucursalFormulario): void {
-    this.sucursalSeleccionada = { ...sucursal };
-    this.mostrarDetalle = false;
-    this.mostrarFormulario = true;
+  private aFormulario(s: SucursalRegistro): SucursalFormulario {
+    return { id: s.id, nombre: s.nombre, direccion: s.direccion ?? '', telefono: s.telefono ?? '', ciudad: s.ciudad ?? '', estado: s.activa };
   }
-
-  // VER DETALLE
-  verDetalle(sucursal: SucursalFormulario): void {
-    this.sucursalSeleccionada = sucursal;
-    this.mostrarFormulario = false;
-    this.mostrarDetalle = true;
+  private aRegistro(s: SucursalFormulario): Partial<SucursalRegistro> {
+    return { nombre: s.nombre.trim(), direccion: s.direccion.trim(), telefono: s.telefono.trim(), ciudad: s.ciudad.trim(), activa: s.estado };
   }
-
-  // GUARDAR SUCURSAL
-  guardarSucursal(sucursal: SucursalFormulario): void {
-
-    if (this.sucursalSeleccionada?.id) {
-
-      const indice = this.sucursales.findIndex(
-        s => s.id === this.sucursalSeleccionada?.id
-      );
-
-      if (indice !== -1) {
-        this.sucursales[indice] = {
-          ...sucursal,
-          id: this.sucursalSeleccionada.id
-        };
-      }
-
-    } else {
-
-      const nuevaSucursal: SucursalFormulario = {
-        ...sucursal,
-        id: Math.max(0, ...this.sucursales.map(s => s.id ?? 0)) + 1
-      };
-
-      this.sucursales = [...this.sucursales, nuevaSucursal];
-    }
-
-    this.cancelarFormulario();
-  }
-
-  // ELIMINAR SUCURSAL
-  eliminarSucursal(sucursal: SucursalFormulario): void {
-
-    const confirmar = window.confirm(
-      `¿Estás seguro de eliminar la sucursal ${sucursal.nombre}?`
-    );
-
-    if (!confirmar) {
-      return;
-    }
-
-    this.sucursales = this.sucursales.filter(
-      s => s.id !== sucursal.id
-    );
-  }
-
-  // CAMBIAR ESTADO
-  cambiarEstado(sucursal: SucursalFormulario): void {
-
-    this.sucursales = this.sucursales.map(s =>
-      s.id === sucursal.id
-        ? { ...s, estado: !s.estado }
-        : s
-    );
-  }
-
-  // CERRAR FORMULARIO
-  cancelarFormulario(): void {
-    this.mostrarFormulario = false;
-    this.sucursalSeleccionada = null;
-  }
-
-  // CERRAR DETALLE
-  cerrarDetalle(): void {
-    this.mostrarDetalle = false;
-    this.sucursalSeleccionada = null;
+  private mensajeDe(e: unknown, fallback: string): string {
+    if (e instanceof HttpErrorResponse) return e.error?.error || (e.status === 0 ? 'No se pudo conectar con la API.' : fallback);
+    return e instanceof Error ? e.message : fallback;
   }
 }

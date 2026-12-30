@@ -44,16 +44,6 @@
 
       <div class="dato">
         <div class="dato-icono">
-          <ion-icon name="person-outline"></ion-icon>
-        </div>
-        <div>
-          <small>Persona de contacto</small>
-          <strong>{{ proveedor.contacto }}</strong>
-        </div>
-      </div>
-
-      <div class="dato">
-        <div class="dato-icono">
           <ion-icon name="mail-outline"></ion-icon>
         </div>
         <div>
@@ -82,21 +72,6 @@
         </div>
       </div>
 
-    </div>
-  </div>
-
-  <div class="seccion-detalle">
-    <h3>Sucursales atendidas</h3>
-
-    <div class="sucursales-lista">
-      <span class="sucursal-etiqueta" *ngFor="let sucursal of proveedor.sucursales">
-        <ion-icon name="storefront-outline"></ion-icon>
-        {{ sucursal }}
-      </span>
-
-      <span *ngIf="proveedor.sucursales.length === 0">
-        Sin sucursales asignadas
-      </span>
     </div>
   </div>
 

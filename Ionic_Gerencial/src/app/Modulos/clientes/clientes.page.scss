@@ -399,3 +399,6 @@ ion-title {
     padding: 14px;
   }
 }
+.clientes-error, .clientes-mensaje { margin: 12px 0; padding: 13px 16px; border-radius: 10px; }
+.clientes-error { background: #fef2f2; color: #b91c1c; }
+.clientes-mensaje { background: #ecfdf5; color: #166534; }

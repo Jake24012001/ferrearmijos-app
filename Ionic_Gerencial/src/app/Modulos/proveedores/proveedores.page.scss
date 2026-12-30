@@ -458,3 +458,6 @@ ion-badge {
     padding: 12px;
   }
 }
+.proveedores-error, .proveedores-mensaje { margin: 12px 0; padding: 13px 16px; border-radius: 10px; }
+.proveedores-error { background: #fef2f2; color: #b91c1c; }
+.proveedores-mensaje { background: #ecfdf5; color: #166534; }

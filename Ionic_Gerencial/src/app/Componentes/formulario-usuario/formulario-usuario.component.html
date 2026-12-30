@@ -90,12 +90,8 @@
             placeholder="Seleccione un rol"
             interface="popover">
 
-            <ion-select-option value="Gerente principal">
-              Gerente principal
-            </ion-select-option>
-
-            <ion-select-option value="Gerente de sucursal">
-              Gerente de sucursal
+            <ion-select-option value="Administrador">
+              Administrador
             </ion-select-option>
 
             <ion-select-option value="Vendedor">
@@ -110,7 +106,7 @@
         </ion-item>
       </div>
 
-      @if (!esGerentePrincipal) {
+      @if (!esAdministrador) {
         <div class="campo campo-completo">
           <ion-label>Sucursal asignada *</ion-label>
           <ion-item>
@@ -121,13 +117,9 @@
               placeholder="Seleccione una sucursal"
               interface="popover">
 
-              <ion-select-option value="Machala">
-                Machala
-              </ion-select-option>
-
-              <ion-select-option value="Pasaje">
-                Pasaje
-              </ion-select-option>
+              @for (sucursal of sucursalesDisponibles; track sucursal.id) {
+                <ion-select-option [value]="sucursal.nombre">{{ sucursal.nombre }}</ion-select-option>
+              }
 
             </ion-select>
           </ion-item>
@@ -137,7 +129,11 @@
           <ion-label>Sucursal asignada</ion-label>
           <ion-item>
             <ion-icon name="business-outline" slot="start"></ion-icon>
-            <ion-input value="Todas las sucursales" readonly="true"></ion-input>
+            <ion-select [(ngModel)]="formulario.sucursal" placeholder="Seleccione sucursal">
+              @for (sucursal of sucursalesDisponibles; track sucursal.id) {
+                <ion-select-option [value]="sucursal.nombre">{{ sucursal.nombre }}</ion-select-option>
+              }
+            </ion-select>
           </ion-item>
         </div>
       }
