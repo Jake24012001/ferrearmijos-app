@@ -178,27 +178,47 @@ export class UsuariosPage implements OnInit {
     this.mostrarDetalle = true;
   }
 
-  guardarUsuario(usuario: UsuarioFormulario): void {
+  
+guardarUsuario(usuario: UsuarioFormulario): void {
 
-    if (this.usuarioOriginal) {
+  // Normalizar el correo para comparar sin distinguir mayúsculas
+  const correo = usuario.correo.trim().toLowerCase();
 
-      const indice = this.usuarios.indexOf(this.usuarioOriginal);
+  // Comprobar si el correo ya pertenece a otro usuario
+  const correoDuplicado = this.usuarios.some(u =>
+    u.correo.trim().toLowerCase() === correo &&
+    u !== this.usuarioOriginal
+  );
 
-      if (indice !== -1) {
-        this.usuarios[indice] = {
-          ...usuario,
-          contrasena: this.usuarioOriginal.contrasena
-        };
-      }
+  if (correoDuplicado) {
+    alert('Este correo electrónico ya está registrado. Verifica los datos del usuario.');
+    return;
+  }
 
-    } else {
+  if (this.usuarioOriginal) {
 
-      this.usuarios.push({ ...usuario });
+    const indice = this.usuarios.indexOf(this.usuarioOriginal);
 
+    if (indice !== -1) {
+      this.usuarios[indice] = {
+        ...usuario,
+        correo,
+        contrasena: this.usuarioOriginal.contrasena
+      };
     }
 
-    this.cancelarFormulario();
+  } else {
+
+    this.usuarios.push({
+      ...usuario,
+      correo
+    });
+
   }
+
+  this.cancelarFormulario();
+}
+
 
   eliminarUsuario(usuario: UsuarioFormulario): void {
 

@@ -95,7 +95,47 @@ export class FormularioUsuarioComponent {
     return this.formulario.rol === 'Gerente principal';
   }
 
+  generarCorreo(): void {
+    const limpiarTexto = (texto: string): string => {
+      return texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '.')
+        .replace(/[^a-z0-9.]/g, '');
+    };
+
+    const nombres = limpiarTexto(this.formulario.nombres);
+    const apellidos = limpiarTexto(this.formulario.apellidos);
+
+    if (!nombres || !apellidos) {
+      this.formulario.correo = '';
+      return;
+    }
+
+    const persona = `${nombres}.${apellidos}`;
+
+    if (this.esGerentePrincipal) {
+      this.formulario.sucursal = 'Todas';
+      this.formulario.correo = `${persona}@ferrearmijos.com`;
+      return;
+    }
+
+    if (!this.formulario.sucursal) {
+      this.formulario.correo = '';
+      return;
+    }
+
+    const sucursal = limpiarTexto(this.formulario.sucursal);
+
+    this.formulario.correo =
+      `${persona}.${sucursal}@ferrearmijos.com`;
+  }
+
   enviarFormulario(): void {
+    this.generarCorreo();
+
     if (
       !this.formulario.nombres.trim() ||
       !this.formulario.apellidos.trim() ||

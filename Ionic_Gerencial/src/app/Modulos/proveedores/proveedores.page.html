@@ -1,13 +1,309 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>proveedores</ion-title>
+    <ion-title>Gestión de proveedores</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">proveedores</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="pagina-proveedores">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-pagina">
+
+      <div>
+        <span class="etiqueta-pagina">GESTIÓN COMERCIAL</span>
+        <h1>Proveedores</h1>
+        <p>
+          Administra la información y las relaciones con tus proveedores.
+        </p>
+      </div>
+
+      <ion-button color="success" (click)="abrirFormulario()">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Registrar proveedor
+      </ion-button>
+
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="indicadores">
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono verde">
+          <ion-icon name="business-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Total de proveedores</span>
+          <h2>{{ totalProveedores }}</h2>
+          <p>Registrados en el sistema</p>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono azul">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Proveedores activos</span>
+          <h2>{{ proveedoresActivos }}</h2>
+          <p>Disponibles para operaciones</p>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono naranja">
+          <ion-icon name="close-circle-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Proveedores inactivos</span>
+          <h2>{{ proveedoresInactivos }}</h2>
+          <p>Actualmente deshabilitados</p>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono morado">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Sucursales atendidas</span>
+          <h2>2</h2>
+          <p>Machala y Pasaje</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    @if (mostrarFormulario) {
+
+      <div class="panel-formulario">
+
+        <app-formulario-proveedor
+          [proveedor]="proveedorSeleccionado"
+          (guardar)="guardarProveedor($event)"
+          (cancelar)="cancelarFormulario()">
+        </app-formulario-proveedor>
+
+      </div>
+
+    }
+
+    <!-- DETALLE -->
+    @if (mostrarDetalle && proveedorSeleccionado) {
+
+      <div class="panel-detalle">
+
+        <app-detalle-proveedor
+          [proveedor]="proveedorSeleccionado"
+          (cerrar)="cerrarDetalle()">
+        </app-detalle-proveedor>
+
+      </div>
+
+    }
+
+    <!-- TABLA -->
+    @if (!mostrarFormulario && !mostrarDetalle) {
+
+      <div class="contenedor-tabla">
+
+        <div class="encabezado-tabla">
+
+          <div>
+            <h2>Directorio de proveedores</h2>
+            <p>
+              Consulta y administra los proveedores registrados.
+            </p>
+          </div>
+
+          <span class="contador">
+            {{ proveedoresFiltrados.length }} registros
+          </span>
+
+        </div>
+
+        <!-- BUSCADOR -->
+        <div class="busqueda-proveedores">
+
+          <ion-searchbar
+            [(ngModel)]="busqueda"
+            placeholder="Buscar por nombre, RUC, contacto o sucursal..."
+            animated="true"
+            show-clear-button="focus">
+          </ion-searchbar>
+
+        </div>
+
+        <!-- TABLA RESPONSIVA -->
+        <div class="tabla-responsive">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>PROVEEDOR</th>
+                <th>RUC</th>
+                <th>CONTACTO</th>
+                <th>TELÉFONO</th>
+                <th>CORREO</th>
+                <th>SUCURSALES</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (proveedor of proveedoresFiltrados; track proveedor.id) {
+
+                <tr>
+
+                  <!-- NOMBRE -->
+                  <td>
+                    <div class="nombre-proveedor">
+                      <div class="avatar-proveedor">
+                        {{ proveedor.nombre.charAt(0).toUpperCase() }}
+                      </div>
+
+                      <strong>{{ proveedor.nombre }}</strong>
+                    </div>
+                  </td>
+
+                  <!-- RUC -->
+                  <td>
+                    {{ proveedor.ruc }}
+                  </td>
+
+                  <!-- CONTACTO -->
+                  <td>
+                    {{ proveedor.contacto }}
+                  </td>
+
+                  <!-- TELÉFONO -->
+                  <td>
+                    {{ proveedor.telefono }}
+                  </td>
+
+                  <!-- CORREO -->
+                  <td>
+                    {{ proveedor.correo }}
+                  </td>
+
+                  <!-- SUCURSALES -->
+                  <td>
+                    <div class="lista-sucursales">
+
+                      @for (sucursal of proveedor.sucursales; track sucursal) {
+                        <span class="etiqueta-sucursal">
+                          {{ sucursal }}
+                        </span>
+                      }
+
+                    </div>
+                  </td>
+
+                  <!-- ESTADO -->
+                  <td>
+                    <ion-badge
+                      [color]="proveedor.estado ? 'success' : 'medium'">
+
+                      {{ proveedor.estado ? 'Activo' : 'Inactivo' }}
+
+                    </ion-badge>
+                  </td>
+
+                  <!-- ACCIONES -->
+                  <td>
+
+                    <div class="acciones-tabla">
+
+                      <ion-button
+                        fill="clear"
+                        color="primary"
+                        size="small"
+                        title="Ver detalle"
+                        (click)="verDetalle(proveedor)">
+
+                        <ion-icon name="eye-outline"></ion-icon>
+
+                      </ion-button>
+
+                      <ion-button
+                        fill="clear"
+                        color="success"
+                        size="small"
+                        title="Editar proveedor"
+                        (click)="editarProveedor(proveedor)">
+
+                        <ion-icon name="create-outline"></ion-icon>
+
+                      </ion-button>
+
+                      <ion-button
+                        fill="clear"
+                        [color]="proveedor.estado ? 'warning' : 'success'"
+                        size="small"
+                        [title]="proveedor.estado ? 'Desactivar proveedor' : 'Activar proveedor'"
+                        (click)="cambiarEstado(proveedor)">
+
+                        <ion-icon
+                          [name]="proveedor.estado ? 'close-circle-outline' : 'checkmark-circle-outline'">
+                        </ion-icon>
+
+                      </ion-button>
+
+                      <ion-button
+                        fill="clear"
+                        color="danger"
+                        size="small"
+                        title="Eliminar proveedor"
+                        (click)="eliminarProveedor(proveedor)">
+
+                        <ion-icon name="trash-outline"></ion-icon>
+
+                      </ion-button>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+                  <td colspan="8">
+
+                    <div class="sin-registros">
+
+                      <ion-icon name="business-outline"></ion-icon>
+
+                      <h3>No se encontraron proveedores</h3>
+
+                      <p>
+                        Intenta realizar otra búsqueda o registra un nuevo proveedor.
+                      </p>
+
+                    </div>
+
+                  </td>
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
 </ion-content>

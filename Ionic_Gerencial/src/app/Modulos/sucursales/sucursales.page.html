@@ -1,13 +1,311 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>sucursales</ion-title>
+    <ion-title>Gestión de sucursales</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">sucursales</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="pagina-sucursales">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-pagina">
+
+      <div>
+        <span class="etiqueta-pagina">ADMINISTRACIÓN COMERCIAL</span>
+
+        <h1>Sucursales</h1>
+
+        <p>
+          Administra las sedes y supervisa su información operativa.
+        </p>
+      </div>
+
+      <ion-button color="success" (click)="abrirFormulario()">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Registrar sucursal
+      </ion-button>
+
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="indicadores">
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono verde">
+          <ion-icon name="business-outline"></ion-icon>
+        </div>
+
+        <div>
+          <span>Total de sucursales</span>
+          <h2>{{ totalSucursales }}</h2>
+          <p>Sedes registradas</p>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono azul">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+        </div>
+
+        <div>
+          <span>Sucursales activas</span>
+          <h2>{{ sucursalesActivas }}</h2>
+          <p>Disponibles para operaciones</p>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono naranja">
+          <ion-icon name="close-circle-outline"></ion-icon>
+        </div>
+
+        <div>
+          <span>Sucursales inactivas</span>
+          <h2>{{ sucursalesInactivas }}</h2>
+          <p>Actualmente deshabilitadas</p>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono morado">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+
+        <div>
+          <span>Ubicaciones registradas</span>
+          <h2>{{ totalSucursales }}</h2>
+          <p>Machala y Pasaje</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    @if (mostrarFormulario) {
+
+      <div class="panel-formulario">
+
+        <app-formulario-sucursal
+          [sucursal]="sucursalSeleccionada"
+          (guardar)="guardarSucursal($event)"
+          (cancelar)="cancelarFormulario()">
+        </app-formulario-sucursal>
+
+      </div>
+
+    }
+
+    <!-- DETALLE -->
+    @if (mostrarDetalle && sucursalSeleccionada) {
+
+      <div class="panel-detalle">
+
+        <app-detalle-sucursal
+          [sucursal]="sucursalSeleccionada"
+          (cerrar)="cerrarDetalle()">
+        </app-detalle-sucursal>
+
+      </div>
+
+    }
+
+    <!-- DIRECTORIO -->
+    @if (!mostrarFormulario && !mostrarDetalle) {
+
+      <div class="contenedor-tabla">
+
+        <div class="encabezado-tabla">
+
+          <div>
+            <h2>Directorio de sucursales</h2>
+
+            <p>
+              Consulta y administra las sedes de FerreArmijos.
+            </p>
+          </div>
+
+          <span class="contador">
+            {{ sucursalesFiltradas.length }} registros
+          </span>
+
+        </div>
+
+        <!-- BUSCADOR -->
+        <div class="busqueda-sucursales">
+
+          <ion-searchbar
+            [(ngModel)]="busqueda"
+            placeholder="Buscar por sucursal, dirección, gerente..."
+            animated="true"
+            show-clear-button="focus">
+          </ion-searchbar>
+
+        </div>
+
+        <!-- TABLA -->
+        <div class="tabla-responsive">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>SUCURSAL</th>
+                <th>DIRECCIÓN</th>
+                <th>TELÉFONO</th>
+                <th>CORREO</th>
+                <th>GERENTE RESPONSABLE</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (sucursal of sucursalesFiltradas; track sucursal.id) {
+
+                <tr>
+
+                  <!-- NOMBRE -->
+                  <td>
+                    <div class="nombre-sucursal">
+
+                      <div class="avatar-sucursal">
+                        {{ sucursal.nombre.charAt(0).toUpperCase() }}
+                      </div>
+
+                      <strong>{{ sucursal.nombre }}</strong>
+
+                    </div>
+                  </td>
+
+                  <!-- DIRECCIÓN -->
+                  <td>
+                    <div class="dato-direccion">
+                      <ion-icon name="location-outline"></ion-icon>
+                      {{ sucursal.direccion }}
+                    </div>
+                  </td>
+
+                  <!-- TELÉFONO -->
+                  <td>
+                    {{ sucursal.telefono }}
+                  </td>
+
+                  <!-- CORREO -->
+                  <td>
+                    {{ sucursal.correo }}
+                  </td>
+
+                  <!-- GERENTE -->
+                  <td>
+                    <strong class="nombre-gerente">
+                      {{ sucursal.gerente }}
+                    </strong>
+                  </td>
+
+                  <!-- ESTADO -->
+                  <td>
+
+                    <ion-badge
+                      [color]="sucursal.estado ? 'success' : 'medium'">
+
+                      {{ sucursal.estado ? 'Activa' : 'Inactiva' }}
+
+                    </ion-badge>
+
+                  </td>
+
+                  <!-- ACCIONES -->
+                  <td>
+
+                    <div class="acciones-tabla">
+
+                      <ion-button
+                        fill="clear"
+                        color="primary"
+                        size="small"
+                        title="Ver detalle"
+                        (click)="verDetalle(sucursal)">
+
+                        <ion-icon name="eye-outline"></ion-icon>
+
+                      </ion-button>
+
+                      <ion-button
+                        fill="clear"
+                        color="success"
+                        size="small"
+                        title="Editar sucursal"
+                        (click)="editarSucursal(sucursal)">
+
+                        <ion-icon name="create-outline"></ion-icon>
+
+                      </ion-button>
+
+                      <ion-button
+                        fill="clear"
+                        [color]="sucursal.estado ? 'warning' : 'success'"
+                        size="small"
+                        [title]="sucursal.estado ? 'Desactivar sucursal' : 'Activar sucursal'"
+                        (click)="cambiarEstado(sucursal)">
+
+                        <ion-icon
+                          [name]="sucursal.estado ? 'close-circle-outline' : 'checkmark-circle-outline'">
+                        </ion-icon>
+
+                      </ion-button>
+
+                      <ion-button
+                        fill="clear"
+                        color="danger"
+                        size="small"
+                        title="Eliminar sucursal"
+                        (click)="eliminarSucursal(sucursal)">
+
+                        <ion-icon name="trash-outline"></ion-icon>
+
+                      </ion-button>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+                  <td colspan="7">
+
+                    <div class="sin-registros">
+
+                      <ion-icon name="business-outline"></ion-icon>
+
+                      <h3>No se encontraron sucursales</h3>
+
+                      <p>
+                        Intenta realizar otra búsqueda o registra una nueva sucursal.
+                      </p>
+
+                    </div>
+
+                  </td>
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
 </ion-content>

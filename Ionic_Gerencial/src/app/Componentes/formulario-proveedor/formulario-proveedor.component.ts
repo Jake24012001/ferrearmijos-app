@@ -4,8 +4,6 @@ import { CommonModule } from '@angular/common';
 import {
   IonButton,
   IonInput,
-  IonItem,
-  IonLabel,
   IonSelect,
   IonSelectOption,
   IonToggle,
@@ -35,8 +33,6 @@ export interface ProveedorFormulario {
     CommonModule,
     IonButton,
     IonInput,
-    IonItem,
-    IonLabel,
     IonSelect,
     IonSelectOption,
     IonToggle,

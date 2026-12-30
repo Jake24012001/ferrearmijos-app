@@ -1,13 +1,213 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>clientes</ion-title>
+    <ion-title>Gestión de clientes</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">clientes</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="pagina-clientes">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-pagina">
+      <div>
+        <span class="etiqueta-pagina">GESTIÓN COMERCIAL</span>
+        <h1>Clientes</h1>
+        <p>Administra la información y los registros de tus clientes.</p>
+      </div>
+
+      <ion-button class="boton-principal" (click)="abrirFormulario()">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Nuevo cliente
+      </ion-button>
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="indicadores">
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono verde">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Total de clientes</span>
+          <h2>{{ totalClientes }}</h2>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono azul">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Clientes registrados</span>
+          <h2>{{ clientes.length }}</h2>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono naranja">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Clientes activos</span>
+          <h2>{{ clientesActivos }}</h2>
+        </div>
+      </div>
+
+      <div class="tarjeta-indicador">
+        <div class="indicador-icono morado">
+          <ion-icon name="close-circle-outline"></ion-icon>
+        </div>
+        <div>
+          <span>Clientes inactivos</span>
+          <h2>{{ clientesInactivos }}</h2>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="panel-formulario" *ngIf="mostrarFormulario">
+      <app-formulario-cliente
+        [cliente]="clienteSeleccionado"
+        (guardar)="guardarCliente($event)"
+        (cancelar)="cancelarFormulario()">
+      </app-formulario-cliente>
+    </div>
+
+    <!-- DETALLE -->
+    <div class="panel-detalle" *ngIf="mostrarDetalle">
+      <app-detalle-cliente
+        [cliente]="clienteSeleccionado"
+        (cerrar)="cerrarDetalle()">
+      </app-detalle-cliente>
+    </div>
+
+    <!-- TABLA -->
+    <div class="contenedor-tabla">
+
+      <div class="encabezado-tabla">
+        <div>
+          <h2>Listado de clientes</h2>
+          <p>Consulta y administra los clientes registrados.</p>
+        </div>
+
+        <span class="contador">
+          {{ clientesFiltrados.length }} registros
+        </span>
+      </div>
+
+      <!-- BUSCADOR -->
+      <div class="busqueda-clientes">
+        <ion-searchbar
+          [(ngModel)]="busqueda"
+          placeholder="Buscar por nombre, identificación, correo o teléfono..."
+          animated="true"
+          show-clear-button="focus">
+        </ion-searchbar>
+      </div>
+
+      <!-- TABLA RESPONSIVA -->
+      <div class="tabla-responsive">
+
+        <table>
+          <thead>
+            <tr>
+              <th>CLIENTE</th>
+              <th>IDENTIFICACIÓN</th>
+              <th>TELÉFONO</th>
+              <th>CORREO</th>
+              <th>ESTADO</th>
+              <th>ACCIONES</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let cliente of clientesFiltrados">
+
+              <td>
+                <div class="nombre-cliente">
+                  <div class="avatar-cliente">
+                    {{ cliente.nombres.charAt(0) }}{{ cliente.apellidos.charAt(0) }}
+                  </div>
+
+                  <div>
+                    <strong>
+                      {{ cliente.nombres }} {{ cliente.apellidos }}
+                    </strong>
+                    <small>{{ cliente.direccion }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div class="dato-identificacion">
+                  <strong>{{ cliente.identificacion }}</strong>
+                  <small>{{ cliente.tipoIdentificacion }}</small>
+                </div>
+              </td>
+
+              <td>{{ cliente.telefono }}</td>
+
+              <td>{{ cliente.correo }}</td>
+
+              <td>
+                <ion-badge [color]="cliente.estado ? 'success' : 'medium'">
+                  {{ cliente.estado ? 'Activo' : 'Inactivo' }}
+                </ion-badge>
+              </td>
+
+              <td>
+                <div class="acciones-tabla">
+
+                  <ion-button
+                    fill="clear"
+                    color="primary"
+                    title="Ver detalle"
+                    (click)="verDetalle(cliente)">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </ion-button>
+
+                  <ion-button
+                    fill="clear"
+                    color="success"
+                    title="Editar"
+                    (click)="editarCliente(cliente)">
+                    <ion-icon name="create-outline"></ion-icon>
+                  </ion-button>
+
+                  <ion-button
+                    fill="clear"
+                    color="danger"
+                    title="Eliminar"
+                    (click)="eliminarCliente(cliente)">
+                    <ion-icon name="trash-outline"></ion-icon>
+                  </ion-button>
+
+                </div>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="clientesFiltrados.length === 0">
+              <td colspan="6">
+                <div class="sin-registros">
+                  <ion-icon name="people-outline"></ion-icon>
+                  <h3>No se encontraron clientes</h3>
+                  <p>Intenta con otro término de búsqueda.</p>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+  </div>
+
 </ion-content>

@@ -1,13 +1,233 @@
-<ion-header [translucent]="true">
+
+<ion-header class="no-imprimir">
   <ion-toolbar>
-    <ion-title>reportes</ion-title>
+    <ion-title>Reportes y estadísticas</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">reportes</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="pagina-reportes">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-pagina">
+      <div>
+        <span class="etiqueta-pagina">FERREARMIJOS / PANEL GERENCIAL</span>
+        <h1>Centro de reportes</h1>
+        <p>Analiza el rendimiento comercial de tus sucursales.</p>
+      </div>
+
+      <div class="acciones-encabezado no-imprimir">
+        <button class="boton-pdf" (click)="imprimirReporte()">
+          <ion-icon name="download-outline"></ion-icon>
+          Exportar PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN DEL REPORTE -->
+    <div class="informacion-reporte">
+      <div class="informacion-item">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <div>
+          <span>Período consultado</span>
+          <strong>
+            {{ filtroActual.fechaInicio || 'Todas las fechas' }}
+            <ng-container *ngIf="filtroActual.fechaFin">
+              - {{ filtroActual.fechaFin }}
+            </ng-container>
+          </strong>
+        </div>
+      </div>
+
+      <div class="informacion-item">
+        <ion-icon name="business-outline"></ion-icon>
+        <div>
+          <span>Sucursales</span>
+          <strong>Machala y Pasaje</strong>
+        </div>
+      </div>
+
+      <div class="informacion-item">
+        <ion-icon name="bar-chart-outline"></ion-icon>
+        <div>
+          <span>Registros encontrados</span>
+          <strong>{{ registrosFiltrados.length }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="panel-filtros no-imprimir">
+      <div class="titulo-seccion">
+        <div>
+          <h2>Filtros de consulta</h2>
+          <p>Selecciona las fechas para actualizar los indicadores.</p>
+        </div>
+      </div>
+
+      <app-selector-fechas
+        (filtrar)="aplicarFiltro($event)"
+        (limpiar)="limpiarFiltro()">
+      </app-selector-fechas>
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="titulo-seccion">
+      <div>
+        <span class="etiqueta-pagina">INDICADORES PRINCIPALES</span>
+        <h2>Resumen general</h2>
+        <p>Resultados correspondientes al período seleccionado.</p>
+      </div>
+    </div>
+
+    <div class="estadisticas">
+
+      <app-tarjeta-estadistica
+        titulo="Total de ventas"
+        [valor]="totalVentas"
+        descripcion="Operaciones registradas"
+        icono="cart-outline"
+        color="verde"
+        tendencia="">
+      </app-tarjeta-estadistica>
+
+      <app-tarjeta-estadistica
+        titulo="Ingresos totales"
+        [valor]="ingresosTotales"
+        descripcion="Valor acumulado"
+        icono="cash-outline"
+        color="azul"
+        tendencia="">
+      </app-tarjeta-estadistica>
+
+      <app-tarjeta-estadistica
+        titulo="Clientes atendidos"
+        [valor]="totalClientes"
+        descripcion="Clientes registrados"
+        icono="people-outline"
+        color="morado"
+        tendencia="">
+      </app-tarjeta-estadistica>
+
+      <app-tarjeta-estadistica
+        titulo="Crecimiento de ventas"
+        [valor]="crecimientoVentas"
+        descripcion="Indicador referencial"
+        icono="trending-up-outline"
+        color="naranja"
+        tendencia="">
+      </app-tarjeta-estadistica>
+
+    </div>
+
+    <!-- ANÁLISIS DE SUCURSALES -->
+    <div class="titulo-seccion">
+      <div>
+        <span class="etiqueta-pagina">RENDIMIENTO COMERCIAL</span>
+        <h2>Análisis de sucursales</h2>
+        <p>Comparación de las ventas realizadas en cada establecimiento.</p>
+      </div>
+    </div>
+
+    <div class="contenedor-graficos">
+
+      <div class="panel-grafico">
+        <app-grafico-reportes
+          titulo="Ventas por sucursal"
+          subtitulo="Cantidad de operaciones"
+          [datos]="ventasPorSucursal"
+          sufijo=" ventas">
+        </app-grafico-reportes>
+      </div>
+
+      <div class="panel-grafico">
+        <app-grafico-reportes
+          titulo="Ingresos mensuales"
+          subtitulo="Ingresos generados por mes"
+          [datos]="ingresosPorMes"
+          sufijo="">
+        </app-grafico-reportes>
+      </div>
+
+    </div>
+
+    <!-- PRODUCTOS -->
+    <div class="titulo-seccion">
+      <div>
+        <span class="etiqueta-pagina">CONTROL DE INVENTARIO COMERCIAL</span>
+        <h2>Productos más vendidos</h2>
+        <p>Productos con mayor cantidad de unidades vendidas.</p>
+      </div>
+    </div>
+
+    <div class="panel-grafico panel-productos">
+      <app-grafico-reportes
+        titulo="Ranking de productos"
+        subtitulo="Cinco productos con mayor movimiento"
+        [datos]="productosMasVendidos"
+        sufijo=" unidades">
+      </app-grafico-reportes>
+    </div>
+
+    <!-- TABLA DETALLADA -->
+    <div class="panel-detalle">
+      <div class="titulo-seccion">
+        <div>
+          <h2>Detalle de operaciones</h2>
+          <p>Registro de ventas incluidas en este reporte.</p>
+        </div>
+      </div>
+
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>FECHA</th>
+              <th>CLIENTE</th>
+              <th>SUCURSAL</th>
+              <th>PRODUCTOS</th>
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let registro of registrosFiltrados">
+              <td>{{ registro.fecha }}</td>
+              <td>{{ registro.cliente }}</td>
+              <td>
+                <span class="etiqueta-sucursal">
+                  {{ registro.sucursal }}
+                </span>
+              </td>
+              <td>
+                <span *ngFor="let producto of registro.productos">
+                  {{ producto.nombre }} ({{ producto.cantidad }})
+                </span>
+              </td>
+              <td class="valor-total">
+                {{ registro.total | currency:'USD':'symbol':'1.2-2' }}
+              </td>
+            </tr>
+
+            <tr *ngIf="registrosFiltrados.length === 0">
+              <td colspan="5">
+                <div class="sin-registros">
+                  No existen ventas para el período seleccionado.
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PIE DEL REPORTE -->
+    <div class="pie-reporte">
+      <span>FERREARMIJOS</span>
+      <p>Reporte administrativo de ventas y sucursales.</p>
+    </div>
+
+  </div>
+
 </ion-content>

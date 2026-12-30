@@ -1,1 +1,79 @@
-<p>login works!</p>
+
+<div class="login-container">
+
+  <div class="login-panel">
+
+    <div class="login-marca">
+      <img
+        src="assets/images/logo-ferrearmijos.png"
+        alt="Logo FerreArmijos"
+        class="login-logo">
+
+      <h1>FERREARMIJOS</h1>
+      <p>Sistema de Gestión Empresarial</p>
+    </div>
+
+    <div class="login-bienvenida">
+      <span class="etiqueta-login">BIENVENIDO</span>
+      <h2>Iniciar sesión</h2>
+      <p>Ingresa tus credenciales para acceder al sistema.</p>
+    </div>
+
+    <form (ngSubmit)="iniciarSesion()">
+
+      <div class="campo-login">
+        <label>Correo electrónico</label>
+        <div class="input-login">
+          <ion-icon name="mail-outline"></ion-icon>
+          <input
+            type="email"
+            name="correo"
+            [(ngModel)]="correo"
+            placeholder="nombre@ferrearmijos.com"
+            required>
+        </div>
+      </div>
+
+      <div class="campo-login">
+        <label>Contraseña</label>
+        <div class="input-login">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input
+            type="password"
+            name="contrasena"
+            [(ngModel)]="contrasena"
+            placeholder="Ingresa tu contraseña"
+            required>
+        </div>
+      </div>
+
+      <div class="opciones-login">
+        <span>Acceso seguro para personal autorizado</span>
+      </div>
+
+      <button type="submit" class="boton-login">
+        Ingresar al sistema
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
+
+    </form>
+
+    <div class="login-pie">
+      <p>© 2026 FerreArmijos</p>
+      <span>Gestión inteligente de sucursales</span>
+    </div>
+
+  </div>
+
+  <div class="login-decoracion">
+    <div class="decoracion-contenido">
+      <span>GESTIÓN EMPRESARIAL</span>
+      <h2>Todo tu negocio en un solo lugar.</h2>
+      <p>
+        Administra productos, inventario, ventas y sucursales
+        desde una plataforma centralizada.
+      </p>
+    </div>
+  </div>
+
+</div>

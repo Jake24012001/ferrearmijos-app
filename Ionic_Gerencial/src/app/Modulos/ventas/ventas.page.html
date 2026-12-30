@@ -1,13 +1,285 @@
-<ion-header [translucent]="true">
+
+<ion-header>
   <ion-toolbar>
-    <ion-title>ventas</ion-title>
+    <ion-title>Gestión de ventas</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">ventas</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <div class="pagina-ventas">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-pagina">
+
+      <div>
+        <span class="etiqueta-pagina">GESTIÓN COMERCIAL</span>
+        <h1>Ventas</h1>
+        <p>
+          Administra y consulta las operaciones comerciales de tus sucursales.
+        </p>
+      </div>
+
+      <ion-button color="success" (click)="abrirFormulario()">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Registrar venta
+      </ion-button>
+
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="indicadores">
+
+      <app-resumen-venta
+        titulo="Total de ventas"
+        [valor]="totalVentas"
+        [cantidad]="totalVentas"
+        descripcion="Operaciones registradas"
+        tipo="cantidad">
+      </app-resumen-venta>
+
+      <app-resumen-venta
+        titulo="Ventas completadas"
+        [valor]="ventasCompletadas"
+        [cantidad]="ventasCompletadas"
+        descripcion="Operaciones finalizadas"
+        tipo="cantidad">
+      </app-resumen-venta>
+
+      <app-resumen-venta
+        titulo="Ventas pendientes"
+        [valor]="ventasPendientes"
+        [cantidad]="ventasPendientes"
+        descripcion="Por completar"
+        tipo="cantidad">
+      </app-resumen-venta>
+
+      <app-resumen-venta
+        titulo="Ingresos registrados"
+        [valor]="ingresosTotales"
+        [cantidad]="ingresosTotales"
+        descripcion="Ventas completadas"
+        tipo="dinero">
+      </app-resumen-venta>
+
+    </div>
+
+    <!-- FORMULARIO DE REGISTRO Y EDICIÓN -->
+    @if (mostrarFormulario) {
+
+      <div class="panel-formulario">
+
+        <app-formulario-venta
+          [venta]="ventaSeleccionada"
+          (guardar)="guardarVenta($event)"
+          (cancelar)="cancelarFormulario()">
+        </app-formulario-venta>
+
+      </div>
+
+    }
+
+    <!-- DETALLE DE VENTA -->
+    @if (mostrarDetalle && ventaSeleccionada) {
+
+      <div class="panel-detalle">
+
+        <app-detalle-venta
+          [venta]="ventaSeleccionada"
+          (cerrar)="cerrarDetalle()">
+        </app-detalle-venta>
+
+      </div>
+
+    }
+
+    <!-- HISTORIAL DE VENTAS -->
+    @if (!mostrarFormulario && !mostrarDetalle) {
+
+      <div class="contenedor-tabla">
+
+        <!-- ENCABEZADO DE TABLA -->
+        <div class="encabezado-tabla">
+
+          <div>
+            <h2>Historial de ventas</h2>
+            <p>
+              Consulta las operaciones registradas en el sistema.
+            </p>
+          </div>
+
+          <span class="contador">
+            {{ ventasFiltradas.length }} registros
+          </span>
+
+        </div>
+
+        <!-- BUSCADOR -->
+        <div class="busqueda-ventas">
+
+          <ion-searchbar
+            [(ngModel)]="busqueda"
+            placeholder="Buscar por número, cliente, vendedor o sucursal..."
+            animated="true"
+            show-clear-button="focus">
+          </ion-searchbar>
+
+        </div>
+
+        <!-- TABLA RESPONSIVA -->
+        <div class="tabla-responsive">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>N.º VENTA</th>
+                <th>FECHA</th>
+                <th>CLIENTE</th>
+                <th>VENDEDOR</th>
+                <th>SUCURSAL</th>
+                <th>TOTAL</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (venta of ventasFiltradas; track venta.numero) {
+
+                <tr>
+
+                  <!-- NÚMERO -->
+                  <td>
+                    <strong class="numero-venta">
+                      {{ venta.numero }}
+                    </strong>
+                  </td>
+
+                  <!-- FECHA -->
+                  <td>
+                    {{ venta.fecha | date:'dd/MM/yyyy' }}
+                  </td>
+
+                  <!-- CLIENTE -->
+                  <td>
+                    {{ venta.cliente }}
+                  </td>
+
+                  <!-- VENDEDOR -->
+                  <td>
+                    {{ venta.vendedor }}
+                  </td>
+
+                  <!-- SUCURSAL -->
+                  <td>
+                    <span class="sucursal">
+                      {{ venta.sucursal }}
+                    </span>
+                  </td>
+
+                  <!-- TOTAL -->
+                  <td>
+                    <strong class="total-venta">
+                      {{ calcularTotal(venta) | currency:'USD' }}
+                    </strong>
+                  </td>
+
+                  <!-- ESTADO -->
+                  <td>
+
+                    <ion-badge
+                      [color]="venta.estado === 'Completada' ? 'success' : 'warning'">
+
+                      {{ venta.estado }}
+
+                    </ion-badge>
+
+                  </td>
+
+                  <!-- ACCIONES -->
+                  <td>
+
+                    <div class="acciones-tabla">
+
+                      <!-- VER -->
+                      <ion-button
+                        fill="clear"
+                        color="primary"
+                        size="small"
+                        title="Ver detalle"
+                        (click)="verDetalle(venta)">
+
+                        <ion-icon name="eye-outline"></ion-icon>
+
+                      </ion-button>
+
+                      <!-- EDITAR -->
+                      <ion-button
+                        fill="clear"
+                        color="success"
+                        size="small"
+                        title="Editar venta"
+                        (click)="editarVenta(venta)">
+
+                        <ion-icon name="create-outline"></ion-icon>
+
+                      </ion-button>
+
+                      <!-- ELIMINAR -->
+                      <ion-button
+                        fill="clear"
+                        color="danger"
+                        size="small"
+                        title="Eliminar venta"
+                        (click)="eliminarVenta(venta)">
+
+                        <ion-icon name="trash-outline"></ion-icon>
+
+                      </ion-button>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <!-- SIN REGISTROS -->
+                <tr>
+
+                  <td colspan="8">
+
+                    <div class="sin-registros">
+
+                      <ion-icon name="cart-outline"></ion-icon>
+
+                      <h3>No se encontraron ventas</h3>
+
+                      <p>
+                        Prueba con otro término de búsqueda.
+                      </p>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
 </ion-content>

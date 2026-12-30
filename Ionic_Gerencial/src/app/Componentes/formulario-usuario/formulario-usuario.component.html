@@ -23,6 +23,7 @@
           <ion-icon name="person-outline" slot="start"></ion-icon>
           <ion-input
             [(ngModel)]="formulario.nombres"
+            (ionInput)="generarCorreo()"
             placeholder="Ingrese los nombres">
           </ion-input>
         </ion-item>
@@ -34,21 +35,27 @@
           <ion-icon name="person-outline" slot="start"></ion-icon>
           <ion-input
             [(ngModel)]="formulario.apellidos"
+            (ionInput)="generarCorreo()"
             placeholder="Ingrese los apellidos">
           </ion-input>
         </ion-item>
       </div>
 
       <div class="campo campo-completo">
-        <ion-label>Correo electrónico *</ion-label>
+        <ion-label>Correo electrónico generado</ion-label>
         <ion-item>
           <ion-icon name="mail-outline" slot="start"></ion-icon>
           <ion-input
             type="email"
             [(ngModel)]="formulario.correo"
-            placeholder="usuario@correo.com">
+            readonly="true"
+            placeholder="Se generará automáticamente">
           </ion-input>
         </ion-item>
+        <small class="ayuda-correo">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          El correo se genera según el nombre y la sucursal.
+        </small>
       </div>
 
       <div class="campo campo-completo">
@@ -79,6 +86,7 @@
           <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
           <ion-select
             [(ngModel)]="formulario.rol"
+            (ionChange)="generarCorreo()"
             placeholder="Seleccione un rol"
             interface="popover">
 
@@ -109,6 +117,7 @@
             <ion-icon name="business-outline" slot="start"></ion-icon>
             <ion-select
               [(ngModel)]="formulario.sucursal"
+              (ionChange)="generarCorreo()"
               placeholder="Seleccione una sucursal"
               interface="popover">
 
@@ -121,6 +130,14 @@
               </ion-select-option>
 
             </ion-select>
+          </ion-item>
+        </div>
+      } @else {
+        <div class="campo campo-completo">
+          <ion-label>Sucursal asignada</ion-label>
+          <ion-item>
+            <ion-icon name="business-outline" slot="start"></ion-icon>
+            <ion-input value="Todas las sucursales" readonly="true"></ion-input>
           </ion-item>
         </div>
       }
