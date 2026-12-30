@@ -25,6 +25,9 @@
       </div>
     </div>
 
+    @if (cargando) { <p role="status">Cargando reportes desde la base de datos...</p> }
+    @if (error) { <p role="alert">{{ error }}</p> }
+
     <!-- INFORMACIÓN DEL REPORTE -->
     <div class="informacion-reporte">
       <div class="informacion-item">
@@ -44,7 +47,7 @@
         <ion-icon name="business-outline"></ion-icon>
         <div>
           <span>Sucursales</span>
-          <strong>Machala y Pasaje</strong>
+          <strong>{{ sucursalesIncluidas }}</strong>
         </div>
       </div>
 
@@ -112,8 +115,8 @@
 
       <app-tarjeta-estadistica
         titulo="Crecimiento de ventas"
-        [valor]="crecimientoVentas"
-        descripcion="Indicador referencial"
+        [valor]="(crecimientoVentas | number:'1.1-1') + '%'"
+        descripcion="Variación frente al periodo anterior"
         icono="trending-up-outline"
         color="naranja"
         tendencia="">
@@ -193,7 +196,7 @@
 
           <tbody>
             <tr *ngFor="let registro of registrosFiltrados">
-              <td>{{ registro.fecha }}</td>
+              <td>{{ formatearFecha(registro.fecha) }}</td>
               <td>{{ registro.cliente }}</td>
               <td>
                 <span class="etiqueta-sucursal">

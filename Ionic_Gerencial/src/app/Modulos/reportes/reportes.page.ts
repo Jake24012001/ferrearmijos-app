@@ -1,5 +1,6 @@
 
-import { Component } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -12,6 +13,8 @@ import {
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
+import { firstValueFrom } from 'rxjs';
+import { OperacionesService } from '../../Servicios/operaciones.service';
 import {
   barChartOutline,
   cashOutline,
@@ -69,60 +72,18 @@ interface RegistroReporte {
     GraficoReportesComponent
   ]
 })
-export class ReportesPage {
+export class ReportesPage implements OnInit {
 
   filtroActual: FiltroFechas = {
     fechaInicio: '',
     fechaFin: ''
   };
 
-  // DATOS DE EJEMPLO
-  registros: RegistroReporte[] = [
-    {
-      fecha: '2026-07-10',
-      sucursal: 'Machala',
-      cliente: 'Carlos Mendoza',
-      total: 250,
-      productos: [{ nombre: 'Cemento', cantidad: 20 }]
-    },
-    {
-      fecha: '2026-08-15',
-      sucursal: 'Pasaje',
-      cliente: 'María Torres',
-      total: 180,
-      productos: [{ nombre: 'Pintura', cantidad: 12 }]
-    },
-    {
-      fecha: '2026-09-12',
-      sucursal: 'Machala',
-      cliente: 'Luis Sánchez',
-      total: 320,
-      productos: [{ nombre: 'Tornillos', cantidad: 30 }]
-    },
-    {
-      fecha: '2026-10-20',
-      sucursal: 'Pasaje',
-      cliente: 'Ana López',
-      total: 410,
-      productos: [{ nombre: 'Taladros', cantidad: 5 }]
-    },
-    {
-      fecha: '2026-11-08',
-      sucursal: 'Machala',
-      cliente: 'Pedro Gómez',
-      total: 560,
-      productos: [{ nombre: 'Tubos PVC', cantidad: 25 }]
-    },
-    {
-      fecha: '2026-12-05',
-      sucursal: 'Pasaje',
-      cliente: 'Sofía Ramírez',
-      total: 720,
-      productos: [{ nombre: 'Cemento', cantidad: 40 }]
-    }
-  ];
+  registros: RegistroReporte[] = [];
+  cargando = false;
+  error = '';
 
-  constructor() {
+  constructor(private readonly operaciones: OperacionesService) {
     addIcons({
       barChartOutline,
       cashOutline,
@@ -133,6 +94,32 @@ export class ReportesPage {
       downloadOutline,
       calendarOutline
     });
+  }
+
+  ngOnInit(): void { void this.cargar(); }
+
+  private async cargar(): Promise<void> {
+    this.cargando = true;
+    this.error = '';
+    try {
+      const ventas = await firstValueFrom(this.operaciones.ventas());
+      this.registros = ventas.filter((venta) => venta.estado !== 'anulado').map((venta) => ({
+        fecha: venta.created_at.slice(0, 10),
+        sucursal: venta.sucursal?.nombre ?? 'Sin sucursal',
+        cliente: venta.cliente?.nombre ?? 'Consumidor final',
+        total: Number(venta.total) || 0,
+        productos: (venta.detalles ?? []).map((detalle) => ({
+          nombre: detalle.producto?.nombre ?? `Producto #${detalle.producto_id}`,
+          cantidad: Number(detalle.cantidad) || 0,
+        })),
+      }));
+    } catch (e: unknown) {
+      this.error = e instanceof HttpErrorResponse
+        ? (e.status === 0 ? 'No se pudo conectar con la API.' : e.error?.error || 'No se pudieron cargar los reportes.')
+        : 'No se pudieron cargar los reportes.';
+    } finally {
+      this.cargando = false;
+    }
   }
 
   // REGISTROS FILTRADOS
@@ -165,25 +152,27 @@ export class ReportesPage {
     ).size;
   }
 
+  get sucursalesIncluidas(): string {
+    const nombres = [...new Set(this.registrosFiltrados.map((registro) => registro.sucursal))];
+    return nombres.length ? nombres.join(', ') : 'Sin ventas en el período';
+  }
+
   get crecimientoVentas(): number {
-    return this.registrosFiltrados.length > 0 ? 12.5 : 0;
+    if (!this.filtroActual.fechaInicio || !this.filtroActual.fechaFin) return 0;
+    const dias = Math.round((new Date(`${this.filtroActual.fechaFin}T00:00:00`).getTime() - new Date(`${this.filtroActual.fechaInicio}T00:00:00`).getTime()) / 86400000) + 1;
+    const inicioAnterior = new Date(`${this.filtroActual.fechaInicio}T00:00:00`);
+    inicioAnterior.setDate(inicioAnterior.getDate() - dias);
+    const finAnterior = new Date(`${this.filtroActual.fechaInicio}T00:00:00`);
+    finAnterior.setDate(finAnterior.getDate() - 1);
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    const ventasAnteriores = this.registros.filter((r) => r.fecha >= iso(inicioAnterior) && r.fecha <= iso(finAnterior)).length;
+    return ventasAnteriores ? ((this.totalVentas - ventasAnteriores) / ventasAnteriores) * 100 : (this.totalVentas ? 100 : 0);
   }
 
   get ventasPorSucursal(): DatoGrafico[] {
-    return [
-      {
-        etiqueta: 'Machala',
-        valor: this.registrosFiltrados.filter(
-          registro => registro.sucursal === 'Machala'
-        ).length
-      },
-      {
-        etiqueta: 'Pasaje',
-        valor: this.registrosFiltrados.filter(
-          registro => registro.sucursal === 'Pasaje'
-        ).length
-      }
-    ];
+    const porSucursal = new Map<string, number>();
+    this.registrosFiltrados.forEach((registro) => porSucursal.set(registro.sucursal, (porSucursal.get(registro.sucursal) ?? 0) + 1));
+    return [...porSucursal.entries()].map(([etiqueta, valor]) => ({ etiqueta, valor }));
   }
 
   get ingresosPorMes(): DatoGrafico[] {
@@ -494,7 +483,7 @@ doc.text(
   }
 
   // FORMATO DE FECHAS
-  private formatearFecha(fecha: string): string {
+  formatearFecha(fecha: string): string {
     if (fecha === 'Inicio' || fecha === 'Actualidad') {
       return fecha;
     }
