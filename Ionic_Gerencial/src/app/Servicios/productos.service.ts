@@ -42,9 +42,10 @@ export class ProductosService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = this.obtenerBaseUrl();
 
-  listar(buscar = ''): Observable<ProductoApi[]> {
+  listar(buscar = '', incluirInactivos = false): Observable<ProductoApi[]> {
     let params = new HttpParams();
     if (buscar.trim()) params = params.set('buscar', buscar.trim());
+    if (incluirInactivos) params = params.set('incluir_inactivos', '1');
     return this.http.get<ProductoApi[]>(`${this.baseUrl}/productos`, { params });
   }
 

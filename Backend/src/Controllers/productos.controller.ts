@@ -39,9 +39,11 @@ export async function listar(
   res: Response
 ): Promise<void> {
   try {
-    const where: any = {
-      activo: true,
-    };
+    const where: any = {};
+
+    if (req.query.incluir_inactivos !== '1') {
+      where.activo = true;
+    }
 
     if (req.query.buscar) {
       where.nombre = {

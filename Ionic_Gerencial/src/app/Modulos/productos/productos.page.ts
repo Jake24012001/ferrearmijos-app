@@ -224,7 +224,7 @@ export class ProductosPage {
   }
 
   private async cargarProductos(): Promise<void> {
-    const productos = await firstValueFrom(this.servicio.listar());
+    const productos = await firstValueFrom(this.servicio.listar('', true));
     this.productos = productos.map((producto) => this.aFila(producto));
   }
 

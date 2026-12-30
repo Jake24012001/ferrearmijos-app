@@ -67,7 +67,7 @@
       <!-- FILTROS -->
       <app-filtros
         [etiqueta]="'Estado del producto'"
-        [opciones]="['Todos', 'Activo']"
+        [opciones]="['Todos', 'Activo', 'Inactivo']"
         [valorSeleccionado]="estadoSeleccionado"
         (filtroChange)="filtrarProductos($event)">
       </app-filtros>
