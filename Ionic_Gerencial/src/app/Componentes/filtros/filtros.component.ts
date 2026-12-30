@@ -12,6 +12,8 @@ import {
 import { addIcons } from 'ionicons';
 
 import {
+  chevronDownOutline,
+  chevronUpOutline,
   filterOutline,
   refreshOutline
 } from 'ionicons/icons';
@@ -49,6 +51,8 @@ export class FiltrosComponent {
 
   constructor() {
     addIcons({
+      chevronDownOutline,
+      chevronUpOutline,
       filterOutline,
       refreshOutline
     });
