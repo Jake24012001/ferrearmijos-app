@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -18,7 +18,7 @@ import { AdministracionService, ClienteRegistro } from '../../Servicios/administ
 export class ClientesPage {
   busqueda = ''; mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false;
   error = ''; mensaje = ''; clientes: ClienteFormulario[] = []; clienteSeleccionado: ClienteFormulario | null = null;
-  constructor(private readonly administracion: AdministracionService) {
+  constructor(private readonly administracion: AdministracionService, private readonly cdr: ChangeDetectorRef) {
     addIcons({ addOutline, eyeOutline, createOutline, trashOutline, peopleOutline, personOutline, checkmarkCircleOutline, closeCircleOutline });
   }
   ionViewWillEnter(): void { void this.cargar(); }
@@ -39,7 +39,7 @@ export class ClientesPage {
       await firstValueFrom(this.administracion.guardarCliente(datos, formulario.id));
       this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Cliente guardado.';
     } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar el cliente.'); }
-    finally { this.guardando = false; }
+    finally { this.guardando = false; this.cdr.markForCheck(); }
   }
   async cambiarEstado(cliente: ClienteFormulario): Promise<void> {
     this.error = '';
@@ -47,19 +47,22 @@ export class ClientesPage {
       await firstValueFrom(this.administracion.guardarCliente({ ...this.aRegistro(cliente), activo: !cliente.estado }, cliente.id));
       await this.cargar(); this.mensaje = cliente.estado ? 'Cliente desactivado.' : 'Cliente activado.';
     } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
+    finally { this.cdr.markForCheck(); }
   }
   async eliminarCliente(cliente: ClienteFormulario): Promise<void> {
     if (!cliente.id || !window.confirm(`¿Desactivar al cliente ${cliente.nombres} ${cliente.apellidos}?`)) return;
     try { await firstValueFrom(this.administracion.desactivarCliente(cliente.id)); await this.cargar(); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar el cliente.'); }
+    finally { this.cdr.markForCheck(); }
   }
   cancelarFormulario(): void { this.mostrarFormulario = false; this.clienteSeleccionado = null; }
   cerrarDetalle(): void { this.mostrarDetalle = false; this.clienteSeleccionado = null; }
   private async cargar(): Promise<void> {
     this.cargando = true;
+    this.cdr.markForCheck();
     try { this.clientes = (await firstValueFrom(this.administracion.clientes())).map((c) => this.aFormulario(c)); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar los clientes.'); }
-    finally { this.cargando = false; }
+    finally { this.cargando = false; this.cdr.markForCheck(); }
   }
   private aFormulario(c: ClienteRegistro): ClienteFormulario {
     const palabras = c.nombre.trim().split(/\s+/); const nombres = palabras.shift() ?? ''; const apellidos = palabras.join(' ');

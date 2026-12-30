@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -17,7 +17,7 @@ import { AdministracionService, SucursalRegistro } from '../../Servicios/adminis
 export class SucursalesPage {
   mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false; busqueda = '';
   error = ''; mensaje = ''; sucursalSeleccionada: SucursalFormulario | null = null; sucursales: SucursalFormulario[] = [];
-  constructor(private readonly administracion: AdministracionService) {
+  constructor(private readonly administracion: AdministracionService, private readonly cdr: ChangeDetectorRef) {
     addIcons({ addOutline, eyeOutline, createOutline, trashOutline, businessOutline, locationOutline, checkmarkCircleOutline, closeCircleOutline });
   }
   ionViewWillEnter(): void { void this.cargar(); }
@@ -35,24 +35,27 @@ export class SucursalesPage {
     this.guardando = true; this.error = '';
     try { await firstValueFrom(this.administracion.guardarSucursal(this.aRegistro(s), s.id)); this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Sucursal guardada.'; }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar la sucursal.'); }
-    finally { this.guardando = false; }
+    finally { this.guardando = false; this.cdr.markForCheck(); }
   }
   async cambiarEstado(s: SucursalFormulario): Promise<void> {
     try { await firstValueFrom(this.administracion.guardarSucursal({ ...this.aRegistro(s), activa: !s.estado }, s.id)); await this.cargar(); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
+    finally { this.cdr.markForCheck(); }
   }
   async eliminarSucursal(s: SucursalFormulario): Promise<void> {
     if (!s.id || !window.confirm(`¿Desactivar la sucursal ${s.nombre}?`)) return;
     try { await firstValueFrom(this.administracion.desactivarSucursal(s.id)); await this.cargar(); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar la sucursal.'); }
+    finally { this.cdr.markForCheck(); }
   }
   cancelarFormulario(): void { this.mostrarFormulario = false; this.sucursalSeleccionada = null; }
   cerrarDetalle(): void { this.mostrarDetalle = false; this.sucursalSeleccionada = null; }
   private async cargar(): Promise<void> {
     this.cargando = true;
+    this.cdr.markForCheck();
     try { this.sucursales = (await firstValueFrom(this.administracion.sucursales())).map((s) => this.aFormulario(s)); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar las sucursales.'); }
-    finally { this.cargando = false; }
+    finally { this.cargando = false; this.cdr.markForCheck(); }
   }
   private aFormulario(s: SucursalRegistro): SucursalFormulario {
     return { id: s.id, nombre: s.nombre, direccion: s.direccion ?? '', telefono: s.telefono ?? '', ciudad: s.ciudad ?? '', estado: s.activa };

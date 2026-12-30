@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -19,7 +19,7 @@ export class UsuariosPage {
   usuarios: UsuarioFormulario[] = []; sucursales: SucursalRegistro[] = [];
   usuarioSeleccionado: UsuarioFormulario | null = null; usuarioOriginal: UsuarioFormulario | null = null;
   mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false; busqueda = ''; error = ''; mensaje = '';
-  constructor(private readonly administracion: AdministracionService) { addIcons({ addOutline, peopleOutline, createOutline, eyeOutline, trashOutline, checkmarkCircleOutline, closeCircleOutline }); }
+  constructor(private readonly administracion: AdministracionService, private readonly cdr: ChangeDetectorRef) { addIcons({ addOutline, peopleOutline, createOutline, eyeOutline, trashOutline, checkmarkCircleOutline, closeCircleOutline }); }
   ionViewWillEnter(): void { void this.cargar(); }
   get usuariosFiltrados(): UsuarioFormulario[] {
     const texto = this.busqueda.toLowerCase().trim();
@@ -40,28 +40,31 @@ export class UsuariosPage {
     const datos = { nombre: `${u.nombres} ${u.apellidos}`.trim(), email: u.correo.trim().toLowerCase(), password: u.contrasena || undefined, rol_id: u.rolId ?? 2, sucursal_id: u.sucursalId ?? null, activo: u.estado };
     try { await firstValueFrom(this.administracion.guardarUsuario(datos, u.id)); this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Usuario guardado.'; }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar el usuario.'); }
-    finally { this.guardando = false; }
+    finally { this.guardando = false; this.cdr.markForCheck(); }
   }
   async cambiarEstado(u: UsuarioFormulario): Promise<void> {
     if (!u.id) return;
     try { await firstValueFrom(this.administracion.guardarUsuario({ nombre: `${u.nombres} ${u.apellidos}`.trim(), email: u.correo, rol_id: u.rolId ?? 2, sucursal_id: u.sucursalId ?? null, activo: !u.estado }, u.id)); await this.cargar(); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
+    finally { this.cdr.markForCheck(); }
   }
   async eliminarUsuario(u: UsuarioFormulario): Promise<void> {
     if (!u.id || !window.confirm(`¿Desactivar al usuario ${u.nombres} ${u.apellidos}?`)) return;
     try { await firstValueFrom(this.administracion.desactivarUsuario(u.id)); await this.cargar(); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar el usuario.'); }
+    finally { this.cdr.markForCheck(); }
   }
   cancelarFormulario(): void { this.mostrarFormulario = false; this.usuarioSeleccionado = null; this.usuarioOriginal = null; }
   cerrarDetalle(): void { this.mostrarDetalle = false; this.usuarioSeleccionado = null; }
   private async cargar(): Promise<void> {
     this.cargando = true;
+    this.cdr.markForCheck();
     try {
       const [usuarios, sucursales] = await Promise.all([firstValueFrom(this.administracion.usuarios()), firstValueFrom(this.administracion.sucursales())]);
       this.sucursales = sucursales.filter((s) => s.activa);
       this.usuarios = usuarios.map((u) => this.aFormulario(u));
     } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar los usuarios.'); }
-    finally { this.cargando = false; }
+    finally { this.cargando = false; this.cdr.markForCheck(); }
   }
   private aFormulario(u: UsuarioRegistro): UsuarioFormulario {
     const partes = u.nombre.trim().split(/\s+/); const nombres = partes.shift() ?? ''; const apellidos = partes.join(' ');

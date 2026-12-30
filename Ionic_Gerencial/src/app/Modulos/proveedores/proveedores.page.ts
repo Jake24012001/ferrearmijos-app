@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonBadge, IonButton, IonContent, IonHeader, IonIcon, IonSearchbar, IonTitle, IonToolbar } from '@ionic/angular';
@@ -18,7 +18,7 @@ export class ProveedoresPage {
   busqueda = ''; mostrarFormulario = false; mostrarDetalle = false; cargando = false; guardando = false;
   error = ''; mensaje = ''; proveedorSeleccionado: ProveedorFormulario | null = null; proveedorOriginal: ProveedorFormulario | null = null;
   proveedores: ProveedorFormulario[] = [];
-  constructor(private readonly administracion: AdministracionService) {
+  constructor(private readonly administracion: AdministracionService, private readonly cdr: ChangeDetectorRef) {
     addIcons({ addOutline, eyeOutline, createOutline, trashOutline, businessOutline, peopleOutline, checkmarkCircleOutline, closeCircleOutline });
   }
   ionViewWillEnter(): void { void this.cargar(); }
@@ -39,24 +39,27 @@ export class ProveedoresPage {
       await firstValueFrom(this.administracion.guardarProveedor(this.aRegistro(formulario), formulario.id));
       this.cancelarFormulario(); await this.cargar(); this.mensaje = 'Proveedor guardado.';
     } catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo guardar el proveedor.'); }
-    finally { this.guardando = false; }
+    finally { this.guardando = false; this.cdr.markForCheck(); }
   }
   async cambiarEstado(p: ProveedorFormulario): Promise<void> {
     try { await firstValueFrom(this.administracion.guardarProveedor({ ...this.aRegistro(p), activo: !p.estado }, p.id)); await this.cargar(); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo cambiar el estado.'); }
+    finally { this.cdr.markForCheck(); }
   }
   async eliminarProveedor(p: ProveedorFormulario): Promise<void> {
     if (!p.id || !window.confirm(`¿Desactivar al proveedor ${p.nombre}?`)) return;
     try { await firstValueFrom(this.administracion.desactivarProveedor(p.id)); await this.cargar(); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudo desactivar el proveedor.'); }
+    finally { this.cdr.markForCheck(); }
   }
   cancelarFormulario(): void { this.mostrarFormulario = false; this.proveedorSeleccionado = null; this.proveedorOriginal = null; }
   cerrarDetalle(): void { this.mostrarDetalle = false; this.proveedorSeleccionado = null; }
   private async cargar(): Promise<void> {
     this.cargando = true;
+    this.cdr.markForCheck();
     try { this.proveedores = (await firstValueFrom(this.administracion.proveedores())).map((p) => this.aFormulario(p)); }
     catch (e: unknown) { this.error = this.mensajeDe(e, 'No se pudieron cargar los proveedores.'); }
-    finally { this.cargando = false; }
+    finally { this.cargando = false; this.cdr.markForCheck(); }
   }
   private aFormulario(p: ProveedorRegistro): ProveedorFormulario {
     return { id: p.id, nombre: p.nombre, ruc: p.ruc ?? '', contacto: '', correo: p.email ?? '', telefono: p.telefono ?? '', direccion: p.direccion ?? '', sucursales: [], estado: p.activo };

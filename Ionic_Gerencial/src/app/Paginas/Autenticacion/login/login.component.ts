@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonIcon } from '@ionic/angular';
@@ -18,6 +18,7 @@ import { AuthService } from '../../../Servicios/auth.service';
 export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   correo = '';
   contrasena = '';
@@ -33,6 +34,7 @@ export class LoginComponent {
 
     this.cargando = true;
     this.error = '';
+    this.cdr.markForCheck();
 
     try {
       await firstValueFrom(
@@ -49,6 +51,7 @@ export class LoginComponent {
       }
     } finally {
       this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 }

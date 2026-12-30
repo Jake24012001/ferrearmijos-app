@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonIcon, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -64,7 +64,7 @@ export class ProductosPage {
   productos: ProductoFila[] = [];
   categorias: CategoriaApi[] = [];
 
-  constructor(private readonly servicio: ProductosService) {
+  constructor(private readonly servicio: ProductosService, private readonly cdr: ChangeDetectorRef) {
     addIcons({ cubeOutline, addOutline, trashOutline });
   }
 
@@ -159,6 +159,7 @@ export class ProductosPage {
       this.mensajeError = this.mensajeDe(error, 'No se pudo guardar el producto.');
     } finally {
       this.guardando = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -187,6 +188,7 @@ export class ProductosPage {
       this.mensajeError = this.mensajeDe(error, 'No se pudo desactivar el producto.');
     } finally {
       this.guardando = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -199,6 +201,7 @@ export class ProductosPage {
   private async cargarDatos(): Promise<void> {
     this.cargando = true;
     this.mensajeError = '';
+    this.cdr.markForCheck();
     try {
       this.categorias = await firstValueFrom(this.servicio.listarCategorias());
       await this.cargarProductos();
@@ -216,6 +219,7 @@ export class ProductosPage {
       this.mensajeError = this.mensajeDe(error, 'No se pudieron cargar los productos.');
     } finally {
       this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 

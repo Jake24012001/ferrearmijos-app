@@ -1,6 +1,6 @@
 
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -83,7 +83,7 @@ export class ReportesPage {
   cargando = false;
   error = '';
 
-  constructor(private readonly operaciones: OperacionesService) {
+  constructor(private readonly operaciones: OperacionesService, private readonly cdr: ChangeDetectorRef) {
     addIcons({
       barChartOutline,
       cashOutline,
@@ -101,6 +101,7 @@ export class ReportesPage {
   private async cargar(): Promise<void> {
     this.cargando = true;
     this.error = '';
+    this.cdr.markForCheck();
     try {
       const ventas = await firstValueFrom(this.operaciones.ventas());
       this.registros = ventas.filter((venta) => venta.estado !== 'anulado').map((venta) => ({
@@ -119,6 +120,7 @@ export class ReportesPage {
         : 'No se pudieron cargar los reportes.';
     } finally {
       this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 

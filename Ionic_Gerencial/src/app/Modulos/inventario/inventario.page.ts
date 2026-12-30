@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -58,7 +58,7 @@ export class InventarioPage {
   tipo: 'entrada' | 'salida' = 'entrada';
   motivo = '';
 
-  constructor(private readonly operaciones: OperacionesService) {
+  constructor(private readonly operaciones: OperacionesService, private readonly cdr: ChangeDetectorRef) {
     addIcons({ addOutline, alertCircleOutline, cubeOutline, removeOutline });
   }
 
@@ -88,6 +88,7 @@ export class InventarioPage {
     }
     this.cargando = true;
     this.error = '';
+    this.cdr.markForCheck();
     try {
       const [registros, bajos] = await Promise.all([
         firstValueFrom(this.operaciones.inventario(this.sucursalId)),
@@ -99,6 +100,7 @@ export class InventarioPage {
       this.error = this.mensajeDe(error, 'No se pudo cargar el inventario.');
     } finally {
       this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -133,6 +135,7 @@ export class InventarioPage {
       this.error = this.mensajeDe(error, 'No se pudo registrar el movimiento.');
     } finally {
       this.guardando = false;
+      this.cdr.markForCheck();
     }
   }
 

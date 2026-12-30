@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -64,7 +64,7 @@ export class VentasPage {
   sucursalActual = '';
   usuarioSucursalId = 0;
 
-  constructor(private readonly operaciones: OperacionesService) {
+  constructor(private readonly operaciones: OperacionesService, private readonly cdr: ChangeDetectorRef) {
     addIcons({ addOutline, cartOutline, cashOutline, checkmarkCircleOutline, eyeOutline, timeOutline });
   }
 
@@ -135,6 +135,7 @@ export class VentasPage {
       this.error = this.mensajeDe(error, 'No se pudo registrar la venta.');
     } finally {
       this.guardando = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -151,6 +152,7 @@ export class VentasPage {
   private async cargar(): Promise<void> {
     this.cargando = true;
     this.error = '';
+    this.cdr.markForCheck();
     try {
       const usuario = JSON.parse(localStorage.getItem('usuario') ?? 'null');
       this.vendedorActual = String(usuario?.nombre ?? '');
@@ -179,6 +181,7 @@ export class VentasPage {
       this.error = this.mensajeDe(error, 'No se pudieron cargar los datos de ventas.');
     } finally {
       this.cargando = false;
+      this.cdr.markForCheck();
     }
   }
 
