@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import sequelize, { asegurarBaseDeDatos } from './Config/database';
+import { obtenerSecreto } from './Middleware/auth.middleware';
 import './Models'; // registra modelos y relaciones
 
 import productosRoutes from './Routes/productos.routes';
@@ -44,6 +45,7 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 });
 
 async function iniciar() {
+  obtenerSecreto();
   await asegurarBaseDeDatos(); // crea la base si no existe
   await sequelize.sync(); // crea las tablas si no existen
   app.listen(PORT, '0.0.0.0', () => {
@@ -52,7 +54,7 @@ async function iniciar() {
 }
 
 iniciar().catch((e) => {
-  console.error('No se pudo iniciar el servidor. Revisa los datos de Postgres en el archivo .env:');
+  console.error('No se pudo iniciar el servidor. Revisa Backend/.env y la disponibilidad de PostgreSQL:');
   console.error(e);
   process.exit(1);
 });

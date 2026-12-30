@@ -12,7 +12,13 @@ declare global {
 }
 
 // Se lee al momento de usarse para que dotenv ya haya cargado el .env
-export const obtenerSecreto = () => process.env.JWT_SECRET || 'clave_de_desarrollo';
+export const obtenerSecreto = (): string => {
+  const secreto = process.env.JWT_SECRET?.trim();
+  if (!secreto || secreto.length < 32) {
+    throw new Error('JWT_SECRET debe estar configurado con al menos 32 caracteres en Backend/.env');
+  }
+  return secreto;
+};
 
 export function verificarToken(req: Request, res: Response, next: NextFunction): void {
   const header = req.headers.authorization;
