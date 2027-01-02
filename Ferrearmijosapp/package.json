@@ -15,5 +15,10 @@
   },
   "dependencies": {
     "cors": "^2.8.6"
-  }
+  },
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
